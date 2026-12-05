@@ -218,7 +218,7 @@ td.name small{margin-left:6px;color:var(--up);font-size:11.5px;font-weight:600}
 <section id="pools"><h2>涨停和炸板<small id="pool-note"></small></h2><div class="panel box">
 <div id="pool-kpis" class="lv-kpis"></div><div id="pool-lines" class="pool-lines"></div></div></section>
 <section id="list"><h2>名单股<small id="list-note"></small></h2><div id="list-body"></div></section>
-<footer id="notes"><h2>说明</h2><ul><li>数据：主力资金来自东方财富的分时资金接口，涨停、炸板、跌停来自东财的涨停池，名单股的价格和买卖盘来自腾讯行情。打开页面时取一次，之后在交易时间每分钟取一次（一共 6 个请求）；午休、收盘以后、休市和切到别的标签页时不取。哪一样取不到，最上面会写原因，并把那一样逐步放慢重试，最慢 10 分钟一次。</li><li>只看沪深主板、去掉 ST。主力资金是两市的数减去科创板、创业板，这一项含 ST 股，复盘里的主力净额不含，所以收盘后两边会差几亿（12-04 这里 -425 亿，复盘 -420 亿）。资金图下面的「两市主力」含创业板、科创板，用来和别处看到的两市数对照。</li><li>主力 = 超大单 + 大单，是东财按每笔成交的金额分的，不等于机构。主力、中单、小单加起来约等于 0：主力净卖出多少，中小单就净买入多少。</li><li>资金怎么判断：从这一段的最高（最低）点回头超过 20 亿才算转向；30 分钟进出不到 5 亿算基本没动；最近 30 分钟是之前平均速度的 1.5 倍以上算加快，不到一半算放慢。</li><li>情绪和复盘用同一条规则，只是换成盘中到现在的数：昨天涨停的股今天平均涨 2% 以上、且炸板率不超过 30% 算偏强；平均涨跌低于 0%、或炸板率 45% 以上算偏弱；其余算一般。炸板率 = 炸板 ÷（涨停 + 炸板）。「昨天涨停的」就是名单里的连板和首板，名单不是上一个交易日选的时候不算。</li><li>名单股：现价在涨停价、卖盘是空的算封住；今天碰过涨停价、现在没封住算炸开；封单 = 买一的量 × 买一价。量比 = 今天每分钟的成交量 ÷ 过去 5 天每分钟的平均量。</li><li>「变化」只和这次打开页面以来记下的数比（大约 10 分钟前的那一次；页面开着不到 10 分钟，就和刚打开时比），只在内存里，关掉页面就没了。</li><li>点评是 agent 在午休和收盘后各看一次写的，只描述盘面，不是买卖建议。</li><li>盘中的这些数没有历史数据可以检验，不知道照着它买卖会不会更好。这里只描述盘面，不是买卖信号。</li><li>接口都是东财、腾讯网页自己用的，没有公开文档，随时可能改；请求太频繁也可能被暂时拦住。</li></ul></footer>
+<footer id="notes"><h2>说明</h2><ul><li>数据：主力资金来自东方财富的分时资金接口，涨停、炸板、跌停来自东财的涨停池，名单股的价格和买卖盘来自腾讯行情。打开页面时取一次，之后在交易时间每分钟取一次（一共 6 个请求）；午休、收盘以后、休市和切到别的标签页时不取。哪一样取不到，最上面会写原因，并把那一样逐步放慢重试，最慢 10 分钟一次。</li><li>只看沪深主板、去掉 ST。主力资金是两市的数减去科创板、创业板，这一项含 ST 股，复盘里的主力净额不含，所以收盘后两边会差几亿（12-04 这里 -425 亿，复盘 -420 亿）。资金图下面的「两市主力」含创业板、科创板，用来和别处看到的两市数对照。</li><li>主力 = 超大单 + 大单，是东财按每笔成交的金额分的，不等于机构。主力、中单、小单加起来约等于 0：主力净卖出多少，中小单就净买入多少。</li><li>资金怎么判断：从这一段的最高（最低）点回头超过 20 亿才算转向；30 分钟进出不到 5 亿算基本没动；最近 30 分钟是之前平均速度的 1.5 倍以上算加快，不到一半算放慢。</li><li>情绪和复盘用同一条规则，只是换成盘中到现在的数：昨天涨停的股今天平均涨 2% 以上、且炸板率不超过 30% 算偏强；平均涨跌低于 0%、或炸板率 45% 以上算偏弱；其余算一般。炸板率 = 炸板 ÷（涨停 + 炸板）。「昨天涨停的」就是名单里的连板和首板，名单不是上一个交易日选的、或者腾讯给到今天行情的不到九成时不算。平均涨跌按 0.01%、炸板率按 0.1% 舍入后再比，和复盘一样。</li><li>名单股：现价在涨停价、卖盘是空的算封住；今天碰过涨停价、现在没封住算炸开；封单 = 买一的量 × 买一价。量比 = 今天每分钟的成交量 ÷ 过去 5 天每分钟的平均量。</li><li>「变化」只和这次打开页面以来记下的数比（大约 10 分钟前的那一次；页面开着不到 10 分钟，就和刚打开时比），只在内存里，关掉页面就没了。</li><li>点评是 agent 在午休和收盘后各看一次写的，只描述盘面，不是买卖建议。</li><li>盘中的这些数没有历史数据可以检验，不知道照着它买卖会不会更好。这里只描述盘面，不是买卖信号。</li><li>接口都是东财、腾讯网页自己用的，没有公开文档，随时可能改；请求太频繁也可能被暂时拦住。</li></ul></footer>
 </div>
 </main>
 <script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "online": true};
@@ -326,11 +326,16 @@ async function loadPools() {
     const j = await get(POOL_API + ep + '?ut=' + POOL_UT + '&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=' + sort +
                         '&date=' + date + '&_=' + Date.now());
     const d = (j && j.data) || {}, rows = Array.isArray(d.pool) ? d.pool : [];
+    // 涨停池回包没有 data 就是没取到；炸板、跌停池那天可能真的一只都没有，没有 data 按 0 只算
+    if (k === 'zt' && !(j && j.data)) throw new Error('nodata');
     // 接口偶尔给出有重复、有漏的回包（行数照样等于自报的 tc），这种不认
     if (Number.isFinite(d.tc) && !(rows.length === d.tc && new Set(rows.map(r => r.m + '.' + r.c)).size === d.tc)) {
       throw new Error('dirty ' + name);
     }
-    if (d.qdate && !day) day = isoDay(String(d.qdate));
+    // 三个池子要是同一天的，不然涨停是今天的、跌停是昨天的
+    const qd = d.qdate ? isoDay(String(d.qdate)) : '';
+    if (qd && day && qd !== day) throw new Error('mixed');
+    if (qd) day = qd;
     out[k] = rows.map(r => ({code: (Number(r.m) === 1 ? 'sh' : 'sz') + r.c, name: clean(r.n), boards: Number(r.lbc) || 0,
                              fund: Number(r.fund) || 0, fbt: hhmm(r.fbt)}))
                  .filter(r => isMain(r.code) && tradable(r.name));
@@ -339,7 +344,9 @@ async function loadPools() {
   return {data: out, day};
 }
 
-const listRows = () => (S.data && Array.isArray(S.data.lists)) ? S.data.lists : [];
+const allRows = () => (S.data && Array.isArray(S.data.lists)) ? S.data.lists : [];
+// 名单里今天改名成 ST 的（腾讯给的现名）不算
+const listRows = () => allRows().filter(r => !(S.quotes.gone && S.quotes.gone.has(r.code)));
 function uniqueRows() {
   const seen = new Set();
   return listRows().filter(r => !seen.has(r.code) && seen.add(r.code));
@@ -348,21 +355,28 @@ function uniqueRows() {
 // 腾讯一个请求取全部名单股，GBK 编码。字段：3 现价 4 昨收 5 开盘 6 量（手）9/10 买一价/量 19/20 卖一价/量
 // 30 时间 32 涨幅% 33 最高 47/48 涨停价/跌停价 49 量比
 async function loadQuotes() {
-  const codes = uniqueRows().map(r => r.code);
-  if (!codes.length) return {data: null, day: ''};
+  const codes = [...new Set(allRows().map(r => r.code))];
+  if (!codes.length) return {data: null, day: '', gone: new Set()};
   const text = await get(QQ + codes.join(','), true), q = new Map();
   for (const line of text.split(';')) {
     const i = line.indexOf('="');
     if (i < 0) continue;
-    const v = line.slice(i + 2).split('~'), n = k => Number(v[k]);
+    // 空字段留成缺值，不当成 0
+    const v = line.slice(i + 2).split('~'), n = k => v[k] === '' ? NaN : Number(v[k]);
     if (v.length < 50 || !v[2]) continue;
-    q.set(line.slice(0, i).trim().replace(/^v_/, ''), {price: n(3), pre: n(4), open: n(5), vol: n(6), bid: n(9),
-      bidVol: n(10), askVol: n(20), time: v[30], pct: n(32), high: n(33), up: n(47), down: n(48), vr: n(49)});
+    q.set(line.slice(0, i).trim().replace(/^v_/, ''), {name: clean(v[1]), price: n(3), pre: n(4), open: n(5), vol: n(6),
+      bid: n(9), bidVol: n(10), askVol: n(20), time: v[30], pct: n(32), high: n(33), up: n(47), down: n(48), vr: n(49)});
   }
   if (!q.size) throw new Error('empty');
   let day = '';
   for (const r of q.values()) if (/^\d{14}$/.test(r.time) && r.time.slice(0, 8) > day) day = r.time.slice(0, 8);
-  return {data: q, day: isoDay(day)};
+  // 只留最新那天的报价，日期更早的（比如停牌前的）当作没给；今天改名成 ST 的记下来，名单里不再算它
+  const gone = new Set();
+  for (const [c, r] of q) {
+    if (!String(r.time).startsWith(day)) q.delete(c);
+    else if (!tradable(r.name)) { q.delete(c); gone.add(c); }
+  }
+  return {data: q, day: isoDay(day), gone};
 }
 
 const LOADERS = {flow: loadFlow, pools: loadPools, quotes: loadQuotes};
@@ -375,6 +389,7 @@ function why(e, k) {
   if (e && e.message === 'mismatch') return '两次取到的数对不上，算不出主板';
   if (e && /^dirty /.test(e.message)) return '东财这次给的' + e.message.slice(6) + '不完整（有重复或漏掉的票）';
   if (e && e.message === 'nodata') return '东财没有返回涨停池';
+  if (e && e.message === 'mixed') return '东财这次给的三个池子不是同一天的';
   if (e && e.message === 'empty') return '腾讯没有返回名单股的行情';
   return '连不上' + host + '（可能断网，或者' + host + '暂时拦了这台设备的请求）';
 }
@@ -437,20 +452,24 @@ const share = v => v === null || v === undefined || !Number.isFinite(v) ? '—' 
 const wan = v => v >= 1e8 ? (v / 1e8).toFixed(2) + '亿' : Math.round(v / 1e4) + '万';
 const MOOD_CLASS = {'偏强': 'up', '一般': 'mid', '偏弱': 'down'};
 const pill = m => '<span class="pill ' + (MOOD_CLASS[m] || '') + '">' + m + '</span>';
-const mean = xs => xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : NaN;
+// 只平均有数的（腾讯偶尔给空涨幅）
+function mean(xs) {
+  const v = xs.filter(Number.isFinite);
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN;
+}
 const LISTS = [['ladder', '连板'], ['first', '首板'], ['pullback', '涨停后回调'], ['breakout', '放量突破']];
 
 const EPS = 1e-6;
 // 名单股现在的状态：zt 封住涨停（涨停价上没有卖单）、zb 炸开（今天碰过涨停价、现在没封住）、dt 跌停、none 还没成交
 function state(q) {
-  if (!q || !(q.vol > 0)) return 'none';
+  if (!traded(q)) return 'none';
   if (q.up > 0 && q.price >= q.up - EPS && !(q.askVol > 0)) return 'zt';
   if (q.down > 0 && q.price <= q.down + EPS) return 'dt';
   if (q.up > 0 && q.high >= q.up - EPS) return 'zb';
   return '';
 }
 const seal = q => state(q) === 'zt' ? q.bidVol * 100 * q.bid : 0;   // 元
-const traded = q => !!q && q.vol > 0;
+function traded(q) { return !!q && q.vol > 0 && q.price > 0; }
 
 // 今天盘中的池子和名单状态记一份（只在内存里），留 45 分钟，「变化」拿来比
 function remember(k) {
@@ -494,12 +513,34 @@ function fresh() {
   return n > 0 && ok >= n * 0.8;
 }
 
-const ofList = k => S.quotes.data ? listRows().filter(r => r.list === k).map(r => S.quotes.data.get(r.code)).filter(traded) : [];
+// 复盘（名单、情绪对照）过期了没有：最近一个交易日收盘、16:30 以后还没换成那天的，或者今天开盘后看出名单不是上一个交易日的
+function staleList() {
+  const d = S.data, p = S.pools, now = bj(Date.now());
+  if (!d || !d.day) return '';
+  if (p.day && d.day < p.day && (p.day < now.day || now.min >= 990)) {
+    return md(p.day) + ' 收盘后的复盘还没生成，名单和情绪对照还是 ' + md(d.day) + ' 的';
+  }
+  if (S.quotes.data && S.quotes.day > d.day && !fresh()) {
+    return '名单是 ' + md(d.day) + ' 收盘选的，不是上一个交易日的，上一个交易日的复盘可能没生成';
+  }
+  return '';
+}
 
-// 昨天涨停的（名单里的连板和首板）今天怎么样；名单不是上一个交易日的、或者行情和池子不是同一天时不算
+const ofList = k => S.quotes.data ? listRows().filter(r => r.list === k).map(r => S.quotes.data.get(r.code)).filter(traded) : [];
+// 这几张名单一共几只、腾讯给了几只今天的行情
+function cover(keys) {
+  const codes = new Set(listRows().filter(r => !keys || keys.includes(r.list)).map(r => r.code));
+  const q = S.quotes.data;
+  return {n: codes.size, got: q ? [...codes].filter(c => q.has(c)).length : 0};
+}
+const COVER = 0.9;   // 腾讯给的行情不到九成时，不拿这组股票判断情绪
+
+// 昨天涨停的（名单里的连板和首板）今天怎么样；名单不是上一个交易日的、行情和池子不是同一天、行情缺太多时不算
 function yzt(day) {
   const q = S.quotes;
   if (!q.data || q.day !== day || !fresh()) return null;
+  const c = cover(['ladder', 'first']);
+  if (c.got < c.n * COVER) return null;
   const ladder = ofList('ladder'), first = ofList('first'), all = ladder.concat(first);
   if (!all.length) return null;
   const up = xs => xs.filter(x => state(x) === 'zt').length;
@@ -513,16 +554,27 @@ function yWhy(day) {
   if (!q.data) return q.error ? '名单股行情没取到' : '名单股行情还没取到';
   if (q.day !== day) return '名单股行情和涨停池不是同一天的';
   if (!fresh()) return '名单不是上一个交易日选的，算不出昨天涨停的今天怎么样';
-  return '昨天没有涨停股';
+  const c = cover(['ladder', 'first']);
+  if (!c.n) return '昨天没有涨停股';
+  if (c.got < c.n * COVER) return '昨天涨停的 ' + c.n + ' 只，腾讯只给了 ' + c.got + ' 只今天的行情，先不判断';
+  return '昨天涨停的 ' + c.n + ' 只今天都还没有成交';
 }
 
 function moodOf(avg, rate) {
   if (!Number.isFinite(avg) || rate === null) return '不明';
+  // 和盘后复盘一样按显示的精度判断：平均涨跌到 0.01%，炸板率到 0.1%
+  avg = Math.round(avg * 100) / 100;
+  rate = Math.round(rate * 1000) / 1000;
   const [sa, sr] = CFG.mood.strong, [wa, wr] = CFG.mood.weak;
   if (avg >= sa && rate <= sr) return '偏强';
   if (avg < wa || rate >= wr) return '偏弱';
   return '一般';
 }
+
+// 第几个交易分钟：9:30 是 0，9:31 是 1 … 11:30 是 120，13:01 是 121 … 15:00 是 240
+const tmin = hm => hm <= '09:30' ? 0 : slot(hm) + 1;
+// 第 m 个交易分钟那一行；0 是开盘前（累计 0）。两个接口分钟对不上、这一分钟被丢掉时返回 null
+const rowAt = (rows, m) => m <= 0 ? {hm: '09:30', main: 0} : rows.find(r => tmin(r.hm) === m) || null;
 
 // 之字形：从这一段的最高（最低）点回头超过 TURN 亿才算转向。返回最后这一段的方向（0 = 还没走出来）和起点
 function lastLeg(rows) {
@@ -550,18 +602,20 @@ function flowLines() {
   const n = rows.length, last = rows[n - 1], old = last.day !== today(), lines = [];
   const head = (old ? md(last.day) + (last.hm === '15:00' ? ' 全天' : ' 到 ' + last.hm) : '到 ' + last.hm) +
                ' 主力累计 ' + val(last.main) + '：';
-  const leg = lastLeg(rows);
+  // 9:30 开盘前是 0，从 0 算起，第一分钟就大进大出也看得出来
+  const pts = [{hm: '09:30', main: 0}, ...rows], leg = lastLeg(pts);
   if (!leg.dir) {
-    const vs = rows.map(r => r.main);
+    const vs = pts.map(r => r.main);
     lines.push(head + '进出都不大，一直在 ' + yi(Math.min(...vs)) + ' 到 ' + yi(Math.max(...vs)) + ' 之间。');
   } else if (leg.start === 0) {
     lines.push(head + '开盘起一直净' + way(leg.dir) + '。');
   } else {
-    const from = rows[leg.start];
+    const from = pts[leg.start];
     lines.push(head + from.hm + ' 起转为净' + way(leg.dir) + '，此后' + way(leg.dir) + ' ' + abs1(last.main - from.main) + '。');
   }
-  if (n >= 45) {
-    const back = rows[n - 31], recent = last.main - back.main, before = back.main / (n - 30) * 30;
+  const back = tmin(last.hm) >= 45 ? rowAt(rows, tmin(last.hm) - 30) : null;
+  if (back) {
+    const recent = last.main - back.main, before = back.main / tmin(back.hm) * 30;
     const tag = old ? '最后 30 分钟' : '最近 30 分钟';
     let s;
     if (Math.abs(recent) < CFG.flat) s = tag + '基本没动（' + yi(recent) + '）';
@@ -574,9 +628,8 @@ function flowLines() {
     }
     lines.push(s + '。');
   }
-  let am = null;
-  for (const r of rows) if (r.hm <= '11:30') am = r;
-  if (am && n - rows.indexOf(am) - 1 >= 10) {
+  const am = rowAt(rows, 120);
+  if (am && tmin(last.hm) - 120 >= 10) {
     const pm = last.main - am.main, tag = old ? '下午' : '下午到现在', a = am.main;
     if (Math.abs(pm) < CFG.flat) lines.push(tag + '基本没动（上午' + amt(a) + '）。');
     else if (Math.abs(a) >= CFG.flat && Math.sign(pm) !== Math.sign(a)) lines.push('下午和上午反着来：上午' + amt(a) + '，' + tag + amt(pm) + '。');
@@ -609,11 +662,14 @@ function listLines() {
   if (!d) return ['没有名单数据。'];
   if (!rows.length) return [d.day ? md(d.day) + ' 没有选出名单。' : '还没有复盘，没有名单。'];
   const head = rows.length + ' 只（' + LISTS.map(([k, t]) => [t, listRows().filter(r => r.list === k).length])
-    .filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join('、') + '）';
+    .filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join('、') + '）' +
+    (q.gone && q.gone.size ? '（另有 ' + q.gone.size + ' 只今天改名成了 ST，不算）' : '');
   if (!q.data) return [head + '：' + (q.error ? '行情取不到，' + esc(q.error) : '正在取行情…')];
   if (!(q.day > d.day)) return [head + '是 ' + md(d.day) + ' 收盘选的，下一个交易日开盘后在这里看它们的表现。'];
   const xs = rows.map(r => q.data.get(r.code)).filter(traded), n = st => xs.filter(x => state(x) === st).length;
-  const lines = [head + (fresh() ? '' : '，是 ' + md(d.day) + ' 收盘选的，不是上一个交易日的') + '：涨 ' +
+  const c = cover(null);
+  const lines = [head + (fresh() ? '' : '，是 ' + md(d.day) + ' 收盘选的，不是上一个交易日的') +
+                 (c.got < c.n ? '，腾讯只给了 ' + c.got + ' 只今天的行情' : '') + '：涨 ' +
                  xs.filter(x => x.pct > 0).length + '、跌 ' + xs.filter(x => x.pct < 0).length + '，平均 ' +
                  pc(mean(xs.map(x => x.pct))) + '。'];
   lines.push('封住涨停 ' + n('zt') + ' 只，炸开 ' + n('zb') + ' 只，跌停 ' + n('dt') + ' 只；量比 2 以上 ' +
@@ -645,6 +701,7 @@ function listChanges() {
     const was = b.snap.get(r.code), x = q.get(r.code);
     if (!was || !x) continue;
     const st = state(x);
+    if (st === 'none' || was.st === 'none') continue;     // 没成交或这次缺数，看不出变化
     if (st === was.st) {
       const k = st === 'zt' && was.seal > 0 ? seal(x) / was.seal : 1;
       if (k <= 0.5 || k >= 2) ev.push([r.name, '封单 ' + wan(was.seal) + ' → ' + wan(seal(x)), k < 1 ? 'down' : 'up']);
@@ -694,6 +751,8 @@ function statusBox() {
     return '<li>' + SOURCES[k][0] + '：' + esc(s.error) + again + (got ? '。显示的是 ' + got + ' 取到的数' : '') + '</li>';
   });
   if (CFG.online && S.dataError) errs.push('<li>名单和点评：' + esc(S.dataError) + '</li>');
+  const stale = staleList();
+  if (stale) errs.push('<li>复盘：' + stale + '</li>');
   $('status').className = 'status ' + (errs.length ? 'bad' : live && trading ? 'live' : 'idle');
   $('status-text').textContent = text;
   const at = Math.max(0, ...keys.map(k => S[k].at));
@@ -726,16 +785,16 @@ function kpis() {
   const rows = S.flow.rows, last = rows[rows.length - 1];
   let items = [['主力净额', null, '9:30 起累计'], ['上午', null, '9:30–11:30'], ['下午', null, '13:00–15:00'], ['最近 30 分钟', null, '']];
   if (last) {
-    let am = null;
-    for (const r of rows) if (r.hm <= '11:30') am = r;
-    const pm = am && last.hm > '11:30' ? last.main - am.main : null;
-    const back = rows.length > 30 ? rows[rows.length - 31] : null;
+    // 上午、下午按 11:30 那一分钟分开，最近 30 分钟按交易分钟往回数；要用的那一分钟缺了就写 —，不拿别的分钟顶替
+    const morning = last.hm <= '11:30', am = morning ? last : rowAt(rows, 120);
+    const pm = !morning && am ? last.main - am.main : null;
+    const back = rowAt(rows, tmin(last.hm) - 30);
     // 显示的是以前的交易日时，第一格写明日期，免得当成今天的
     const when = last.day === today() ? '9:30–' + last.hm + ' 累计' : md(last.day) + (last.hm === '15:00' ? ' 全天' : ' 到 ' + last.hm);
     items = [['主力净额', last.main, when],
-             ['上午', am ? am.main : null, am ? '9:30–' + am.hm : '9:30–11:30'],
-             ['下午', pm, pm === null ? '13:00 开始' : '13:00–' + last.hm],
-             ['最近 30 分钟', back ? last.main - back.main : last.main, (back ? back.hm : '9:30') + '–' + last.hm]];
+             ['上午', am ? am.main : null, am ? '9:30–' + am.hm : '缺 11:30 的数'],
+             ['下午', pm, morning ? '13:00 开始' : am ? '13:00–' + last.hm : '缺 11:30 的数'],
+             ['最近 30 分钟', back ? last.main - back.main : null, back ? back.hm + '–' + last.hm : '缺 30 分钟前的数']];
   }
   $('kpis').innerHTML = items.map(([k, v, sub]) =>
     '<div class="kpi"><span class="k">' + k + '</span>' + val(v) + '<small>' + sub + '</small></div>').join('');
@@ -902,7 +961,7 @@ function listBox() {
   body.innerHTML = LISTS.map(([k, t]) => {
     const rows = listRows().filter(r => r.list === k).map(r => ({r, x: q.data ? q.data.get(r.code) : null}));
     if (!rows.length) return '';
-    const key = o => traded(o.x) ? o.x.pct : -1e9;
+    const key = o => traded(o.x) && Number.isFinite(o.x.pct) ? o.x.pct : -1e9;
     rows.sort((a, c) => key(c) - key(a));
     const open = S.open[k] || rows.length <= SHOW + 3, shown = open ? rows : rows.slice(0, SHOW);
     const note = rows.length + ' 只' + (k === 'ladder' ? ' · 板数是 ' + md(d.day) + ' 收盘时的' : '');
