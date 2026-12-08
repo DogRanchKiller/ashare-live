@@ -703,7 +703,7 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
 <body>
 <nav class="site" aria-label="栏目"><div class="site-in"><p class="brand">沪深主板短线</p><p class="side-h">栏目</p><div class="views"><a href="#v=复盘" data-v="复盘">复盘</a><a href="#v=盘中" data-v="盘中" aria-current=page>盘中</a><a href="#v=历史" data-v="历史">历史</a><a href="#v=体检" data-v="体检">体检</a><a href="#v=规则" data-v="规则">规则</a><a href="#v=模拟" data-v="模拟">模拟</a></div><button type="button" class="toc-btn" aria-expanded="false" aria-controls="side-toc">本页</button><div class="side-toc" id="side-toc"><p class="side-h">本页</p><a href="#now">现在的盘面</a><a href="#comments">点评</a><a href="#flow">主板主力资金</a><a href="#pools">涨停和炸板</a><a href="#list">名单股</a><a href="#links">数据链路</a><a href="#notes">说明</a></div></div></nav>
 <main class="wrap" id="main">
-<header class="top"><div><h1>盘中</h1><p>沪深主板的资金、涨停炸板和昨天的名单，交易时间每分钟更新 · 只描述盘面，不是买卖信号</p></div><p class="meta"><span id="made"></span></p></header>
+<header class="top"><div><h1>盘中</h1><p>沪深主板的资金、涨停炸板和昨天的名单，交易时间每 1–2 分钟更新 · 只描述盘面，不是买卖信号</p></div><p class="meta"><span id="made"></span></p></header>
 <form id="gate" class="panel gate" hidden><h2>输入密码</h2>
 <p class="muted">名单和点评是加密的，输对密码才看得到。这台设备记住以后就不用再输。</p>
 <label for="pw" class="sr">密码</label><div class="gate-row"><input id="pw" type="password" autocomplete="current-password" required>
@@ -723,8 +723,8 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
 <section id="pools"><h2>涨停和炸板<small id="pool-note"></small></h2><div class="panel box">
 <div id="pool-kpis" class="lv-kpis"></div><div id="pool-trend" class="pool-trend" hidden></div><div id="pool-lines" class="pool-lines"></div></div></section>
 <section id="list"><h2>名单股<small id="list-note"></small></h2><div id="list-body"></div></section>
-<section id="links"><h2>数据链路<small>这一页从哪里取数，哪一环断了标红</small></h2><div class="panel v3" id="links-3d" data-live="1"><p class="v3-alarm s-idle" role="status">等待取数</p><div class="v3-stage"><canvas tabindex="0" role="img" aria-label="盘中页的数据链路：三路行情和电脑端名单，断了的标红"></canvas><p class="v3-cap" aria-live="polite">拖动可以转 · 点一个圆看详情</p></div><ul class="v3-list"><li class="s-idle"><span class="d"></span><span><strong>东财资金</strong> 没用上 · 每分钟 2 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>东财涨停池</strong> 没用上 · 每分钟 3 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>腾讯行情</strong> 没用上 · 每分钟 1 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>名单和点评</strong> 没用上 · 线上 data.json，输对密码才解得开 · 正在取数…</span></li></ul><script type="application/json" class="v3-data">{"kind":"links","nodes":[{"id":"page","label":"本页","state":"ok","detail":"","pos":[0,0.7,0],"kind":"hub"},{"id":"flow","label":"东财资金","state":"idle","detail":"每分钟 2 个请求 · 正在取数…","pos":[-2.2,0,-0.95],"kind":"src"},{"id":"pools","label":"东财涨停池","state":"idle","detail":"每分钟 3 个请求 · 正在取数…","pos":[-2.2,0,1.5],"kind":"src"},{"id":"quotes","label":"腾讯行情","state":"idle","detail":"每分钟 1 个请求 · 正在取数…","pos":[2.2,0,-0.95],"kind":"src"},{"id":"list","label":"名单和点评","state":"idle","detail":"线上 data.json，输对密码才解得开 · 正在取数…","pos":[2.2,0,1.5],"kind":"src"}],"edges":[["flow","page"],["pools","page"],["quotes","page"],["list","page"]],"layers":[]}</script></div></section>
-<footer id="notes"><h2>说明</h2><ul><li>数据：主力资金来自东方财富的分时资金接口，涨停、炸板、跌停来自东财的涨停池，名单股的价格和买卖盘来自腾讯行情。打开页面时取一次，之后在交易时间每分钟取一次（一共 6 个请求）；午休、收盘以后、休市和切到别的标签页时不取。哪一样取不到，最上面会写原因，并把那一样逐步放慢重试，最慢 10 分钟一次。</li><li>9:25 集合竞价出结果以后，名单股的行情先取一次（只有腾讯 1 个请求，东财照旧 9:30 开始）；9:25–9:30 名单表里的涨跌是竞价涨幅，另有一列竞价成交占昨日成交。</li><li>「现在的盘面」上面一行是上证、深成、创业板指和两市成交额，和名单股在同一个腾讯请求里取，不多发请求。两市成交额是上证指数加深证成指两行的成交额，含 ST 和创业板，不是复盘里的主板成交额，只当大盘背景看。9:30 以后另取一次腾讯的上一交易日分时成交额（2 个请求，每个交易日取到一次就不再取），和上一交易日同一分钟比；午休按 11:30 比，收盘以后是全天比全天。两市不在同一分钟、或上一交易日这一分钟没有数时不比。</li><li>涨停和炸板下面的小图是这个页面打开以后每次取到的涨停、炸板、跌停家数，最多留 45 分钟，只在页面里、不存盘；切到后台或断网时中间没有数，线会断开，不补。</li><li>只看沪深主板、去掉 ST。主力资金是两市的数减去科创板、创业板，这一项含 ST 股，复盘里的主力净额不含，所以收盘后两边会差几亿（12-04 这里 -425 亿，复盘 -420 亿）。资金图下面的「两市主力」含创业板、科创板，用来和别处看到的两市数对照。</li><li>主力 = 超大单 + 大单，是东财按每笔成交的金额分的，不等于机构。主力、中单、小单加起来约等于 0：主力净卖出多少，中小单就净买入多少。</li><li>资金怎么判断：从这一段的最高（最低）点回头超过 20 亿才算转向；30 分钟进出不到 5 亿算基本没动；最近 30 分钟是之前平均速度的 1.5 倍以上算加快，不到一半算放慢。</li><li>情绪和复盘用同一条规则，只是换成盘中到现在的数：昨天涨停的股今天平均涨 2% 以上、且炸板率不超过 30% 算偏强；平均涨跌低于 0%、或炸板率 45% 以上算偏弱；其余算一般。炸板率 = 炸板 ÷（涨停 + 炸板）。「昨天涨停的」就是名单里的连板和首板，名单不是上一个交易日选的、或者腾讯给到今天行情的不到九成时不算。平均涨跌按 0.01%、炸板率按 0.1% 舍入后再比，和复盘一样。</li><li>名单股：现价在涨停价、卖盘是空的算封住；今天碰过涨停价、现在没封住算炸开；封单 = 买一的量 × 买一价。量比 = 今天每分钟的成交量 ÷ 过去 5 天每分钟的平均量。</li><li>「变化」只和这次打开页面以来记下的数比（大约 10 分钟前的那一次；页面开着不到 10 分钟，就和刚打开时比），只在内存里，关掉页面就没了。</li><li>点评是 agent 在午休和收盘后各看一次写的，只描述盘面，不是买卖建议。</li><li>盘中的这些数没有历史数据可以检验，不知道照着它买卖会不会更好。这里只描述盘面，不是买卖信号。</li><li>接口都是东财、腾讯网页自己用的，没有公开文档，随时可能改；请求太频繁也可能被暂时拦住。</li><li>名单、点评和其余栏目是电脑推到网站上的：页面平时 5 分钟看一次网站上有没有新的一版，9:25–9:35 每分钟看一次（电脑 9:26 推竞价后的一版）。页面顶上写着线上这一版几点更新；交易日 9:40 以后还没有今天的新版，最上面会提示，但这一页看不出电脑那边为什么没推。</li></ul></footer>
+<section id="links"><h2>数据链路<small>这一页从哪里取数，哪一环断了标红</small></h2><div class="panel v3" id="links-3d" data-live="1"><p class="v3-alarm s-idle" role="status">等待取数</p><div class="v3-stage"><canvas tabindex="0" role="img" aria-label="盘中页的数据链路：三路行情和电脑端名单，断了的标红"></canvas><p class="v3-cap" aria-live="polite">拖动可以转 · 点一个圆看详情</p></div><ul class="v3-list"><li class="s-idle"><span class="d"></span><span><strong>东财资金</strong> 没用上 · 每 2 分钟 2 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>东财涨停池</strong> 没用上 · 每 2 分钟 3 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>腾讯行情</strong> 没用上 · 每分钟 1 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>名单和点评</strong> 没用上 · 线上 data.json，输对密码才解得开 · 正在取数…</span></li></ul><script type="application/json" class="v3-data">{"kind":"links","nodes":[{"id":"page","label":"本页","state":"ok","detail":"","pos":[0,0.7,0],"kind":"hub"},{"id":"flow","label":"东财资金","state":"idle","detail":"每 2 分钟 2 个请求 · 正在取数…","pos":[-2.2,0,-0.95],"kind":"src"},{"id":"pools","label":"东财涨停池","state":"idle","detail":"每 2 分钟 3 个请求 · 正在取数…","pos":[-2.2,0,1.5],"kind":"src"},{"id":"quotes","label":"腾讯行情","state":"idle","detail":"每分钟 1 个请求 · 正在取数…","pos":[2.2,0,-0.95],"kind":"src"},{"id":"list","label":"名单和点评","state":"idle","detail":"线上 data.json，输对密码才解得开 · 正在取数…","pos":[2.2,0,1.5],"kind":"src"}],"edges":[["flow","page"],["pools","page"],["quotes","page"],["list","page"]],"layers":[]}</script></div></section>
+<footer id="notes"><h2>说明</h2><ul><li>数据：主力资金来自东方财富的分时资金接口，涨停、炸板、跌停来自东财的涨停池，名单股的价格和买卖盘来自腾讯行情。打开页面时取一次，之后在交易时间资金和涨停池每 2 分钟取一次（东财 5 个请求），名单股行情每分钟取一次（腾讯 1 个请求）；午休、收盘以后、休市和切到别的标签页时不取。东财对请求太多的设备会暂时拦住，所以东财的两样取得慢一些。哪一样取不到，最上面会写原因，并把那一样逐步放慢重试：东财最慢 30 分钟一次，腾讯最慢 10 分钟一次。「现在刷新」按一次以后 2 分钟内不能再按。</li><li>9:25 集合竞价出结果以后，名单股的行情先取一次（只有腾讯 1 个请求，东财照旧 9:30 开始）；9:25–9:30 名单表里的涨跌是竞价涨幅，另有一列竞价成交占昨日成交。</li><li>「现在的盘面」上面一行是上证、深成、创业板指和两市成交额，和名单股在同一个腾讯请求里取，不多发请求。两市成交额是上证指数加深证成指两行的成交额，含 ST 和创业板，不是复盘里的主板成交额，只当大盘背景看。9:30 以后另取一次腾讯的上一交易日分时成交额（2 个请求，每个交易日取到一次就不再取），和上一交易日同一分钟比；午休按 11:30 比，收盘以后是全天比全天。两市不在同一分钟、或上一交易日这一分钟没有数时不比。</li><li>涨停和炸板下面的小图是这个页面打开以后每次取到的涨停、炸板、跌停家数，最多留 45 分钟，只在页面里、不存盘；切到后台或断网时中间没有数，线会断开，不补。</li><li>只看沪深主板、去掉 ST。主力资金是两市的数减去科创板、创业板，这一项含 ST 股，复盘里的主力净额不含，所以收盘后两边会差几亿（12-04 这里 -425 亿，复盘 -420 亿）。资金图下面的「两市主力」含创业板、科创板，用来和别处看到的两市数对照。</li><li>主力 = 超大单 + 大单，是东财按每笔成交的金额分的，不等于机构。主力、中单、小单加起来约等于 0：主力净卖出多少，中小单就净买入多少。</li><li>资金怎么判断：从这一段的最高（最低）点回头超过 20 亿才算转向；30 分钟进出不到 5 亿算基本没动；最近 30 分钟是之前平均速度的 1.5 倍以上算加快，不到一半算放慢。</li><li>情绪和复盘用同一条规则，只是换成盘中到现在的数：昨天涨停的股今天平均涨 2% 以上、且炸板率不超过 30% 算偏强；平均涨跌低于 0%、或炸板率 45% 以上算偏弱；其余算一般。炸板率 = 炸板 ÷（涨停 + 炸板）。「昨天涨停的」就是名单里的连板和首板，名单不是上一个交易日选的、或者腾讯给到今天行情的不到九成时不算。平均涨跌按 0.01%、炸板率按 0.1% 舍入后再比，和复盘一样。</li><li>名单股：现价在涨停价、卖盘是空的算封住；今天碰过涨停价、现在没封住算炸开；封单 = 买一的量 × 买一价。量比 = 今天每分钟的成交量 ÷ 过去 5 天每分钟的平均量。</li><li>「变化」只和这次打开页面以来记下的数比（大约 10 分钟前的那一次；页面开着不到 10 分钟，就和刚打开时比），只在内存里，关掉页面就没了。</li><li>点评是 agent 在午休和收盘后各看一次写的，只描述盘面，不是买卖建议。</li><li>盘中的这些数没有历史数据可以检验，不知道照着它买卖会不会更好。这里只描述盘面，不是买卖信号。</li><li>接口都是东财、腾讯网页自己用的，没有公开文档，随时可能改；请求太频繁也可能被暂时拦住。</li><li>名单、点评和其余栏目是电脑推到网站上的：页面平时 5 分钟看一次网站上有没有新的一版，9:25–9:35 每分钟看一次（电脑 9:26 推竞价后的一版）。页面顶上写着线上这一版几点更新；交易日 9:40 以后还没有今天的新版，最上面会提示，但这一页看不出电脑那边为什么没推。</li></ul></footer>
 </div>
 </main>
 <div id="view" class="view" hidden><iframe id="view-f" title="栏目内容"></iframe>
@@ -1159,6 +1159,8 @@ const INDEX = [['sh000001', '上证'], ['sz399001', '深成'], ['sz399006', '创
 // 上一交易日的两市分时成交额（腾讯指数五日分时，上证、深成各 1 个请求），每个交易日取到一次就不再取，只放内存
 const BASE = 'https://web.ifzq.gtimg.cn/appstock/app/day/query?code=';
 const H8 = 8 * 3600e3, DAY = 86400e3, MIN = 60e3;
+// 东财会拦请求太多的设备：资金和池子每 2 分钟取一次，取不到时最慢 30 分钟再试；腾讯的名单行情每分钟一次，最慢 10 分钟
+const EVERY = {flow: 2 * MIN, pools: 2 * MIN, quotes: MIN}, SLOWEST = {flow: 30 * MIN, pools: 30 * MIN, quotes: 10 * MIN};
 const WEEK = '日一二三四五六';
 const SOURCES = {flow: ['资金', '东财'], pools: ['涨停池', '东财'], quotes: ['名单行情', '腾讯']};
 const $ = id => document.getElementById(id);
@@ -1193,7 +1195,7 @@ function nextAt(ms, day, k) {
   }
   if (p === 'pre') return ms < open - early ? open - early : open;
   if (p === 'lunch') return ms - t + 780 * MIN + 5e3;
-  return ms - t % MIN + MIN + 5e3;                             // 下一分钟的第 5 秒
+  return ms - t % EVERY[k] + EVERY[k] + 5e3;                   // 下一个整分钟（东财的两样是整 2 分钟）的第 5 秒
 }
 
 async function get(url, gbk) {
@@ -1375,7 +1377,7 @@ function why(e, k) {
   return '连不上' + host + '（可能断网，或者' + host + '暂时拦了这台设备的请求）';
 }
 
-// 取数中、或者手动刷新后 60 秒内，按钮不能点：连点会超出每分钟 6 个请求，东财会拦
+// 取数中、或者手动刷新后 2 分钟内，按钮不能点：连点会超出东财每 2 分钟 5 个请求，东财会拦
 const lockButton = () => { $('refresh').disabled = Object.keys(LOADERS).some(k => S[k].busy) || Date.now() < S.lock; };
 
 async function run(k) {
@@ -1387,15 +1389,15 @@ async function run(k) {
     const got = await LOADERS[k]();
     if (got.day !== s.day) s.hist = [];
     Object.assign(s, got, {fails: 0, error: '', at: Date.now()});
-    // 切回前台补取过一次的，下一次至少隔 50 秒（不然紧接着又到整分钟点，一分钟里发两轮）；之后回到每分钟第 5 秒
-    s.next = Math.max(nextAt(s.at, s.day, k), s.at + 50e3);
+    // 切回前台补取过一次的，下一次至少隔一轮少 10 秒（不然紧接着又到整点，一轮里发两次）；之后回到整点的第 5 秒
+    s.next = Math.max(nextAt(s.at, s.day, k), s.at + EVERY[k] - 10e3);
     remember(k);
     if (k === 'quotes') wantBase();
   } catch (e) {
     s.fails += 1;
     s.error = why(e, k);
     // 取不到不等于休市：按手上没有数据排下一次，不然 9:35 以后断一次网就要等到下一个交易日
-    s.next = Math.max(nextAt(Date.now(), '', k), Date.now() + Math.min(MIN * 2 ** (s.fails - 1), 10 * MIN));
+    s.next = Math.max(nextAt(Date.now(), '', k), Date.now() + Math.min(EVERY[k] * 2 ** (s.fails - 1), SLOWEST[k]));
   }
   s.busy = false;
   lockButton();
@@ -1423,7 +1425,7 @@ function tick() {
 }
 
 // 线上版多久重取一次 data.json：平时 5 分钟；周一到周五 9:25–9:35（电脑推竞价表）每分钟一次。
-// 取的是 GitHub Pages 上的静态文件，不是行情接口，不占每分钟 6 个请求
+// 取的是 GitHub Pages 上的静态文件，不是行情接口，不算在东财、腾讯的请求里
 function dataEvery(ms) {
   const now = bj(ms);
   return phase(now) !== 'closed' && now.min >= 565 && now.min < 575 ? MIN : 5 * MIN;
@@ -1746,8 +1748,8 @@ function statusBox() {
   const latest = keys.map(k => S[k].day).filter(Boolean).sort().pop() || '', live = latest === now.day;
   let text;
   if (!latest) text = keys.some(k => S[k].busy) ? '正在取数…' : '还没取到数据';
-  else if (live) text = trading ? '交易中，每分钟更新' : p === 'lunch' ? '午休 · 13:00 以后接着更新' :
-                        p === 'pre' ? (auction(S.quotes) ? '集合竞价已出' : '还没开盘') + ' · 9:30 以后每分钟更新' : '已收盘';
+  else if (live) text = trading ? '交易中，名单每分钟、资金和池子每 2 分钟更新' : p === 'lunch' ? '午休 · 13:00 以后接着更新' :
+                        p === 'pre' ? (auction(S.quotes) ? '集合竞价已出' : '还没开盘') + ' · 9:30 开始更新' : '已收盘';
   else if (p === 'pre' || (trading && now.min < 575)) {
     text = (p === 'pre' ? '还没开盘' : '等今天第一分钟的数据') + ' · 先显示 ' + md(latest) + ' 的数据';
   } else if (p === 'closed' || keys.some(k => S[k].day && S[k].at && bj(S[k].at).day === now.day && bj(S[k].at).min >= 575)) {
@@ -1783,7 +1785,7 @@ function sentLate() {
 }
 
 // 数据链路图：每一路取数的结果；名单过期（电脑端盘后没跑出来）或线上 data.json 解不开也算断
-const LINK_RATE = {flow: '每分钟 2 个请求', pools: '每分钟 3 个请求', quotes: '每分钟 1 个请求'};
+const LINK_RATE = {flow: '每 2 分钟 2 个请求', pools: '每 2 分钟 3 个请求', quotes: '每分钟 1 个请求'};
 function linkState(k) {
   const s = S[k], now = bj(Date.now());
   if (k === 'quotes' && !uniqueRows().length) return ['idle', '名单是空的，没有要取的股票'];
@@ -2169,7 +2171,7 @@ box.addEventListener('pointerdown', point);
 // 手指离开屏幕后读数留着，鼠标移出才回到最新一分钟
 box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { S.hover = -1; tip(-1); } });
 $('refresh').addEventListener('click', () => {
-  S.lock = Date.now() + 60e3;
+  S.lock = Date.now() + EVERY.flow;
   refreshAll();
   if (CFG.online && S.key) reloadData();
 });
