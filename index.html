@@ -724,7 +724,7 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
 <div id="pool-kpis" class="lv-kpis"></div><div id="pool-trend" class="pool-trend" hidden></div><div id="pool-lines" class="pool-lines"></div></div></section>
 <section id="list"><h2>名单股<small id="list-note"></small></h2><div id="list-body"></div></section>
 <section id="links"><h2>数据链路<small>这一页从哪里取数，哪一环断了标红</small></h2><div class="panel v3" id="links-3d" data-live="1"><p class="v3-alarm s-idle" role="status">等待取数</p><div class="v3-stage"><canvas tabindex="0" role="img" aria-label="盘中页的数据链路：三路行情和电脑端名单，断了的标红"></canvas><p class="v3-cap" aria-live="polite">拖动可以转 · 点一个圆看详情</p></div><ul class="v3-list"><li class="s-idle"><span class="d"></span><span><strong>东财资金</strong> 没用上 · 每 2 分钟 2 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>东财涨停池</strong> 没用上 · 每 2 分钟 3 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>腾讯行情</strong> 没用上 · 每分钟 1 个请求 · 正在取数…</span></li><li class="s-idle"><span class="d"></span><span><strong>名单和点评</strong> 没用上 · 线上 data.json，输对密码才解得开 · 正在取数…</span></li></ul><script type="application/json" class="v3-data">{"kind":"links","nodes":[{"id":"page","label":"本页","state":"ok","detail":"","pos":[0,0.7,0],"kind":"hub"},{"id":"flow","label":"东财资金","state":"idle","detail":"每 2 分钟 2 个请求 · 正在取数…","pos":[-2.2,0,-0.95],"kind":"src"},{"id":"pools","label":"东财涨停池","state":"idle","detail":"每 2 分钟 3 个请求 · 正在取数…","pos":[-2.2,0,1.5],"kind":"src"},{"id":"quotes","label":"腾讯行情","state":"idle","detail":"每分钟 1 个请求 · 正在取数…","pos":[2.2,0,-0.95],"kind":"src"},{"id":"list","label":"名单和点评","state":"idle","detail":"线上 data.json，输对密码才解得开 · 正在取数…","pos":[2.2,0,1.5],"kind":"src"}],"edges":[["flow","page"],["pools","page"],["quotes","page"],["list","page"]],"layers":[]}</script></div></section>
-<footer id="notes"><h2>说明</h2><ul><li>数据：主力资金来自东方财富的分时资金接口，涨停、炸板、跌停来自东财的涨停池，名单股的价格和买卖盘来自腾讯行情。打开页面时取一次，之后在交易时间资金和涨停池每 2 分钟取一次（东财 5 个请求），名单股行情每分钟取一次（腾讯 1 个请求）；午休、收盘以后、休市和切到别的标签页时不取。东财对请求太多的设备会暂时拦住，所以东财的两样取得慢一些。哪一样取不到，最上面会写原因，并把那一样逐步放慢重试：东财最慢 30 分钟一次，腾讯最慢 10 分钟一次。「现在刷新」按一次以后 2 分钟内不能再按。</li><li>9:25 集合竞价出结果以后，名单股的行情先取一次（只有腾讯 1 个请求，东财照旧 9:30 开始）；9:25–9:30 名单表里的涨跌是竞价涨幅，另有一列竞价成交占昨日成交。</li><li>「现在的盘面」上面一行是上证、深成、创业板指和两市成交额，和名单股在同一个腾讯请求里取，不多发请求。两市成交额是上证指数加深证成指两行的成交额，含 ST 和创业板，不是复盘里的主板成交额，只当大盘背景看。9:30 以后另取一次腾讯的上一交易日分时成交额（2 个请求，每个交易日取到一次就不再取），和上一交易日同一分钟比；午休按 11:30 比，收盘以后是全天比全天。两市不在同一分钟、或上一交易日这一分钟没有数时不比。</li><li>涨停和炸板下面的小图是这个页面打开以后每次取到的涨停、炸板、跌停家数，最多留 45 分钟，只在页面里、不存盘；切到后台或断网时中间没有数，线会断开，不补。</li><li>只看沪深主板、去掉 ST。主力资金是两市的数减去科创板、创业板，这一项含 ST 股，复盘里的主力净额不含，所以收盘后两边会差几亿（12-04 这里 -425 亿，复盘 -420 亿）。资金图下面的「两市主力」含创业板、科创板，用来和别处看到的两市数对照。</li><li>主力 = 超大单 + 大单，是东财按每笔成交的金额分的，不等于机构。主力、中单、小单加起来约等于 0：主力净卖出多少，中小单就净买入多少。</li><li>资金怎么判断：从这一段的最高（最低）点回头超过 20 亿才算转向；30 分钟进出不到 5 亿算基本没动；最近 30 分钟是之前平均速度的 1.5 倍以上算加快，不到一半算放慢。</li><li>情绪和复盘用同一条规则，只是换成盘中到现在的数：昨天涨停的股今天平均涨 2% 以上、且炸板率不超过 30% 算偏强；平均涨跌低于 0%、或炸板率 45% 以上算偏弱；其余算一般。炸板率 = 炸板 ÷（涨停 + 炸板）。「昨天涨停的」就是名单里的连板和首板，名单不是上一个交易日选的、或者腾讯给到今天行情的不到九成时不算。平均涨跌按 0.01%、炸板率按 0.1% 舍入后再比，和复盘一样。</li><li>名单股：现价在涨停价、卖盘是空的算封住；今天碰过涨停价、现在没封住算炸开；封单 = 买一的量 × 买一价。量比 = 今天每分钟的成交量 ÷ 过去 5 天每分钟的平均量。</li><li>「变化」只和这次打开页面以来记下的数比（大约 10 分钟前的那一次；页面开着不到 10 分钟，就和刚打开时比），只在内存里，关掉页面就没了。</li><li>点评是 agent 在午休和收盘后各看一次写的，只描述盘面，不是买卖建议。</li><li>盘中的这些数没有历史数据可以检验，不知道照着它买卖会不会更好。这里只描述盘面，不是买卖信号。</li><li>接口都是东财、腾讯网页自己用的，没有公开文档，随时可能改；请求太频繁也可能被暂时拦住。</li><li>名单、点评和其余栏目是电脑推到网站上的：页面平时 5 分钟看一次网站上有没有新的一版，9:25–9:35 每分钟看一次（电脑 9:26 推竞价后的一版）。页面顶上写着线上这一版几点更新；交易日 9:40 以后还没有今天的新版，最上面会提示，但这一页看不出电脑那边为什么没推。</li></ul></footer>
+<footer id="notes"><h2>说明</h2><ul><li>数据：主力资金来自东方财富的分时资金接口，涨停、炸板、跌停来自东财的涨停池，名单股的价格和买卖盘来自腾讯行情。打开页面时取一次，之后在交易时间资金和涨停池每 2 分钟取一次（东财 5 个请求），名单股行情每分钟取一次（腾讯 1 个请求）；午休、收盘以后、休市和切到别的标签页时不取。东财对请求太多的设备会暂时拦住，所以东财的两样取得慢一些。哪一样取不到，最上面会写原因，并把那一样逐步放慢重试：东财最慢 30 分钟一次，腾讯最慢 10 分钟一次。「现在刷新」按一次以后 2 分钟内不能再按。</li><li>9:25 集合竞价出结果以后，名单股的行情先取一次（只有腾讯 1 个请求，东财照旧 9:30 开始）；9:25–9:30 名单表里的涨跌是竞价涨幅，另有一列竞价成交占昨日成交。</li><li>「现在的盘面」上面一行是上证、深成、创业板指和两市成交额，和名单股在同一个腾讯请求里取，不多发请求。两市成交额是上证指数加深证成指两行的成交额，含 ST 和创业板，不是复盘里的主板成交额，只当大盘背景看。9:30 以后另取一次腾讯的上一交易日分时成交额（2 个请求，每个交易日取到一次就不再取），和上一交易日同一分钟比；午休按 11:30 比，收盘以后是全天比全天。两市不在同一分钟、或上一交易日这一分钟没有数时不比。</li><li>涨停和炸板下面的小图是这个页面打开以后每次取到的涨停、炸板、跌停家数，最多留 45 分钟，只在页面里、不存盘；切到后台或断网时中间没有数，线会断开，不补。</li><li>只看沪深主板、去掉 ST。主力资金是两市的数减去科创板、创业板，这一项含 ST 股，复盘里的主力净额不含，所以收盘后两边会差几亿（12-04 这里 -425 亿，复盘 -420 亿）。资金图下面的「两市主力」含创业板、科创板，用来和别处看到的两市数对照。</li><li>主力 = 超大单 + 大单，是东财按每笔成交的金额分的，不等于机构。主力、中单、小单加起来约等于 0：主力净卖出多少，中小单就净买入多少。</li><li>资金怎么判断：从这一段的最高（最低）点回头超过 20 亿才算转向；30 分钟进出不到 5 亿算基本没动；最近 30 分钟是之前平均速度的 1.5 倍以上算加快，不到一半算放慢。</li><li>情绪和复盘用同一条规则，只是换成盘中到现在的数：昨天涨停的股今天平均涨 2% 以上、且炸板率不超过 30% 算偏强；平均涨跌低于 0%、或炸板率 45% 以上算偏弱；其余算一般。炸板率 = 炸板 ÷（涨停 + 炸板）。「昨天涨停的」就是名单里的连板和首板，名单不是上一个交易日选的、或者腾讯给到今天行情的不到九成时不算。平均涨跌按 0.01%、炸板率按 0.1% 舍入后再比，和复盘一样。</li><li>名单股：现价在涨停价、卖盘是空的算封住；今天碰过涨停价、现在没封住算炸开；封单 = 买一的量 × 买一价。量比 = 今天每分钟的成交量 ÷ 过去 5 天每分钟的平均量。</li><li>「变化」只和这次打开页面以来记下的数比（大约 10 分钟前的那一次；页面开着不到 10 分钟，就和刚打开时比），只在内存里，关掉页面就没了。</li><li>点评是 agent 在午休和收盘后各看一次写的，只描述盘面，不是买卖建议。</li><li>盘中的这些数没有历史数据可以检验，不知道照着它买卖会不会更好。这里只描述盘面，不是买卖信号。</li><li>接口都是东财、腾讯网页自己用的，没有公开文档，随时可能改；请求太频繁也可能被暂时拦住。</li><li>名单、点评和其余栏目是电脑推到网站上的：页面平时 5 分钟看一次网站上有没有新的一版，9:25–9:35 每分钟看一次（电脑 9:26 推竞价后的一版）。页面顶上写着线上这一版几点更新；交易日 9:40 以后还没有今天的新版，最上面会提示，但这一页看不出电脑那边为什么没推。</li><li>页面本身的代码更新以后，开着的页面会自己重新载入一次换成新版，不用再输密码：开盘前、午休、收盘以后马上换；交易时间（9:25–15:00）里正开着看的不打断，等午休、收盘，或者下次刚打开、刚切回这一页时再换。重新载入以后，这一页内存里记下的涨停走势和「变化」对比从头记。</li></ul></footer>
 </div>
 </main>
 <div id="view" class="view" hidden><iframe id="view-f" title="栏目内容"></iframe>
@@ -1142,7 +1142,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "207f7dc4fe8e"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -1410,6 +1410,7 @@ const refreshAll = () => { for (const k in LOADERS) run(k); };
 function tick() {
   lockButton();
   if (document.hidden || !S.ready) return;
+  if (upgrade()) return;          // 线上页正在换新版（live-boot.js）：这一轮不再取数
   const now = Date.now(), clock = bj(now), marketOpen = Object.keys(LOADERS).some(k => S[k].day === clock.day);
   const minute = Math.floor(now / MIN);
   if (minute !== S.statusMinute) { S.statusMinute = minute; statusBox(); }
@@ -2301,6 +2302,24 @@ async function reloadData() {
   if (ok) render();
 }
 
+// 网站上的页面代码换了新版（data.json 里的 shell 和这一页的 CFG.shell 不一样）：自己重新载入换新，密钥记在本机，不用再输密码。
+// 交易时间（9:25–15:00）正开着看的先不换，免得打断、清掉内存里的涨停走势和「变化」对比：开盘前、午休、收盘以后，
+// 或者刚打开、刚切回这一页的 1 分钟内才换。网址带上新版本号，绕开浏览器缓存的旧页面；同一版在这个标签页只试一次，不会来回刷
+const SHELL_TRY = 'ashare-shell-try';
+function upgrade() {
+  const want = S.data && S.data.shell, now = bj(Date.now()), p = phase(now);
+  if (!CFG.shell || !want || want === CFG.shell) return;
+  if (!savedKey()) return;      // 密钥没存住（有的无痕模式存不了）：重新载入会要密码，不换
+  const busy = p === 'am' || p === 'pm' || (p === 'pre' && now.min >= 565);
+  if (busy && !(Date.now() - S.shownAt < MIN)) return;
+  try {
+    if (sessionStorage.getItem(SHELL_TRY) === want) return;
+    sessionStorage.setItem(SHELL_TRY, want);
+  } catch (e) { return; }
+  location.replace(location.pathname + '?v=' + want + location.hash);
+  return true;
+}
+
 function start() {
   S.ready = true;
   if (CFG.online) { $('gate').hidden = true; $('app').hidden = false; route(); }
@@ -2416,6 +2435,9 @@ if (CFG.online) {
   $('view').addEventListener('click', e => {
     if (e.target.id === 'view-retry') { S.pagesStale = true; route(); }
   });
+  // 刚打开、刚切回这一页的时刻：交易时间里只在这之后 1 分钟内换新版（upgrade）
+  S.shownAt = Date.now();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) S.shownAt = Date.now(); });
 }
 
 async function boot() {
