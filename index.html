@@ -1049,6 +1049,9 @@ gap:3px 14px;border-top:1px solid var(--line);padding:10px 0;font-size:14px;over
 #watch-list{flex:1 1 12em;min-width:0}
 #watch-count{color:var(--accent);cursor:pointer;width:fit-content;padding:6px 0;font-size:13px}
 #watch-stocks>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:6px 0;font-size:13px;max-width:34em}
+#watch-stocks small{flex-basis:100%;color:var(--text2);font-size:13px}
+#watch-stocks small span{display:inline-block}
+#watch-stocks small span::before{content:'· '}
 #watch-stocks .watch-links{justify-content:flex-start;gap:24px}
 #watch-stocks a{padding:5px 0;min-width:32px}
 #watch-state[hidden]+#watch-events:empty~.watch-tools{border-top:0}
@@ -1059,6 +1062,8 @@ gap:3px 14px;border-top:1px solid var(--line);padding:10px 0;font-size:14px;over
 @media (max-width:640px){
 #watch{margin-top:22px}.watch-panel{padding:0 14px}
 #watch-count,#watch .btn{min-height:44px;padding-block:11px}
+#watch-stocks small span{display:block}
+#watch-stocks small span::before{content:none}
 #watch-events li{grid-template-columns:3em minmax(0,1fr) auto auto;column-gap:7px}
 #watch-events small{display:block;font-size:12px}.watch-basis{grid-column:1/-1}
 #watch-stocks a{padding:12px 0}}
@@ -1836,7 +1841,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "6a67b5a3bebc"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "15c0ffa892da"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -2104,7 +2109,7 @@ async function run(k, manual = false) {
   try {
     const got = await LOADERS[k]();
     // 盘口只和紧邻的上一次成功回包比。失败、换日、上次没这只股，都不能往前找一条顶替。
-    if (k === 'quotes') s.previous = !s.error && s.data && got.day === s.day ? {at: s.at, data: s.data} : null;
+    if (k === 'quotes') s.previous = !s.error && s.data && got.day === s.day ? {at: s.at, data: s.data, duplicate: s.duplicate} : null;
     if (got.day !== s.day) s.hist = [];
     Object.assign(s, got, {fails: 0, error: '', at: Date.now()});
     // 切回前台补取过一次的，下一次至少隔一轮少 10 秒（不然紧接着又到整点，一轮里发两次）；之后回到整点的第 5 秒
@@ -2234,6 +2239,8 @@ function bookSnapshot(code) {
   const q = S.quotes, x = q.data?.get(code), now = Date.now(), session = bookSession(now);
   if (!x) return {why: q.error ? '这次没取到名单行情' : q.at ? '这次没有这只股票的报价' : '还没取到这只股票的报价'};
   if (q.error) return {x, why: '这次取数失败，显示上次快照'};
+  if (q.duplicate?.has(code)) return {why: '本次报价重复，无法确认盘口'};
+  if (x.suspended) return {x, why: '停牌'};
   if (x.ts > now || x.ts > q.at) return {x, why: '报价晚于本机时间'};
   if (bj(x.ts).day !== bj(now).day) return {x, why: '不是今天的报价'};
   if (session !== '上午' && session !== '下午') return {x, why: session + '，只看快照'};
@@ -2242,7 +2249,8 @@ function bookSnapshot(code) {
   const p = q.previous, prev = p?.data.get(code);
   if (!prev) return {x, why: '等下一次连续报价再比较'};
   if (x.ts <= prev.ts) return {x, why: x.ts === prev.ts ? '报价时间未更新' : '报价时间回退'};
-  if (!traded(prev) || bookSession(prev.ts) !== session || prev.ts > p.at || p.at - prev.ts > BOOK_GAP ||
+  if (p.duplicate?.has(code) || prev.suspended || !traded(prev) || bookSession(prev.ts) !== session ||
+      Math.floor(x.ts / MIN) !== Math.floor(prev.ts / MIN) + 1 || prev.ts > p.at || p.at - prev.ts > BOOK_GAP ||
       q.at <= p.at || q.at - p.at > BOOK_GAP || x.ts - prev.ts > BOOK_GAP) return {x, why: '上次报价不连续'};
   if (x.vol < prev.vol || x.amount < prev.amount) return {x, why: '累计成交数据回退'};
   return {x, prev};
@@ -3095,7 +3103,11 @@ if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(chart)
 
 // —— 线上版：data.json 用密码加密（online.seal），这里一步步对着解开 ——
 const UTF8 = new TextEncoder(), KEY_STORE = 'ashare-live-key';
-const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+function b64(s) {
+  const text = atob(s), bytes = new Uint8Array(text.length);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = text.charCodeAt(i);
+  return bytes;
+}
 const unb64 = b => btoa(String.fromCharCode(...b));
 function cat(...xs) {
   const out = new Uint8Array(xs.reduce((n, x) => n + x.length, 0));
@@ -3117,12 +3129,19 @@ async function unseal(box, raw) {
   const encK = await hmacKey(await hmac(k, UTF8.encode('enc'))), macK = await hmacKey(await hmac(k, UTF8.encode('mac')));
   const nonce = b64(box.nonce), ct = b64(box.data);
   if (!(await crypto.subtle.verify('HMAC', macK, b64(box.tag), cat(nonce, ct)))) return null;
-  const blocks = await Promise.all(Array.from({length: Math.ceil(ct.length / 32)}, (_, i) => {
-    const n = new Uint8Array(4);
-    new DataView(n.buffer).setUint32(0, i);
-    return hmac(encK, cat(nonce, n));
-  }));
-  let plain = ct.map((b, i) => b ^ blocks[i >> 5][i & 31]);
+  // 发现页有三十多万个块，分批解密，避免同时分配几十万个 Promise 和结果数组。
+  const count = Math.ceil(ct.length / 32);
+  for (let first = 0; first < count; first += 512) {
+    const blocks = await Promise.all(Array.from({length: Math.min(512, count - first)}, (_, i) => {
+      const n = new Uint8Array(4);
+      new DataView(n.buffer).setUint32(0, first + i);
+      return hmac(encK, cat(nonce, n));
+    }));
+    for (let i = first * 32; i < Math.min(ct.length, (first + blocks.length) * 32); i++) {
+      ct[i] ^= blocks[(i >> 5) - first][i & 31];
+    }
+  }
+  let plain = ct;
   if (box.z === 'gzip') {     // pages.json 加密前先压缩过（iPhone 要 iOS 16.4 起才有 DecompressionStream）
     if (typeof DecompressionStream !== 'function') throw new Error('gzip');
     const s = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -3146,8 +3165,8 @@ function saveKey(box, raw) {
   } catch (e) { /* 无痕模式存不下：这次照样能看，下次打开再输 */ }
 }
 
-async function fetchBox(name = 'data.json') {
-  const r = await fetch(name + '?' + Date.now(), {cache: 'no-store'});
+async function fetchBox(name = 'data.json', revision = '') {
+  const r = await fetch(name + '?' + (revision ? 'v=' + encodeURIComponent(revision) : Date.now()), {cache: 'no-store'});
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const box = await r.json();
   const isB64 = s => typeof s === 'string' && s.length % 4 === 0 && /^[A-Za-z0-9+\/]+={0,2}$/.test(s);
@@ -3170,13 +3189,16 @@ function take(box, data) {
   Object.assign(S, {box, data, dataError: '', sent: box.sent});
   if (pagesChanged) S.pagesStale = true;
   if (changed) autoRun('quotes');   // 换名单也遵守交易时段和上一轮安排的取数间隔
-  if (pagesChanged && S.ready && S.view) route();   // 正看着别的栏目时换成新版
+  if (S.ready && pagesChanged && viewName() !== '盘中') route();
 }
 
 // 密码换过、或者记住的密钥解不开时回到密码框
 function gate(msg) {
   if ($('book').open) $('book').close();
-  Object.assign(S, {ready: false, key: null, keyFor: '', box: null, pages: null, view: ''});
+  Object.assign(S, {ready: false, key: null, keyFor: '', box: null, data: null, pages: null, view: ''});
+  pageIndex = null;
+  pageLoads.clear();
+  $('view-f').srcdoc = '';
   try { localStorage.removeItem(KEY_STORE); } catch (e) { /* 同上 */ }
   $('view').hidden = true;
   $('main').hidden = false;
@@ -3239,10 +3261,11 @@ function start() {
   if (!S.timer) S.timer = setInterval(tick, 5e3);
 }
 
-// —— 线上版的其余栏目整页加密在 pages.json，第一次点开时取，解开后放进 iframe ——
+// —— 线上栏目：核对同批索引，再按栏目校验码取密文 ——
 const viewLinks = [...document.querySelectorAll('.site a[data-v]')];
 const VIEWS = viewLinks.map(a => a.dataset.v);
-let pagesLoad = null;
+const pageLoads = new Map();
+let pageIndex = null;
 
 function viewName() {
   const m = /^#v=(.+)$/.exec(location.hash);
@@ -3259,24 +3282,73 @@ function pagesWhy(e) {
   return dataWhy(e).replace('data.json', 'pages.json');
 }
 
-// 同一时间只取一次；data.json 换过以后（S.pagesStale）下次点开栏目时重取
-function getPages() {
-  if (S.pages && !S.pagesStale) return Promise.resolve(S.pages);
-  if (!pagesLoad) {
-    pagesLoad = (async () => {
-      const box = await fetchBox('pages.json');
-      if (box.salt + '/' + box.iter !== S.keyFor) throw new Error('key');
-      const got = await unseal(box, S.key);
-      if (!got) throw new Error('tag');
-      // 现在的格式是 {v, pages}，v 要和 data.json 的 pages_v 一样：网站更新到一半时，别把旧栏目当新的。
-      // data.json 隔几分钟才重取一次（dataEvery），对不上时先重取它一次（旧的可能是它）
-      const same = () => !got.pages || got.v === (S.data && S.data.pages_v);
-      if (!same() && await loadData()) render();
-      if (!same()) throw new Error('old');
-      return Object.assign(S, {pages: got.pages || got, pagesStale: false}).pages;
-    })().finally(() => { pagesLoad = null; });
+function sharedLoad(id, load) {
+  if (!pageLoads.has(id)) {
+    const task = load().finally(() => { if (pageLoads.get(id) === task) pageLoads.delete(id); });
+    pageLoads.set(id, task);
   }
-  return pagesLoad;
+  return pageLoads.get(id);
+}
+
+async function openPageBox(box, key, tag) {
+  if (key !== S.key || box.salt + '/' + box.iter !== S.keyFor || (tag && box.tag !== tag)) throw new Error('old');
+  const got = await unseal(box, key);
+  if (!got) throw new Error('tag');
+  return got;
+}
+
+async function readPage(v, tag, key) {
+  const name = 'page-' + v + '.json', url = name + '?v=' + encodeURIComponent(tag);
+  let cache;
+  try {
+    cache = await caches.open('ashare-pages-v1');
+    const hit = await cache.match(url);
+    if (hit) return await openPageBox(await hit.json(), key, tag);
+  } catch (e) { /* 缓存不可用或损坏，重新取密文 */ }
+  const box = await fetchBox(name, tag), got = await openPageBox(box, key, tag);
+  if (!got.pages || typeof got.pages[v] !== 'string') throw new Error('format');
+  if (cache && key === S.key && pageIndex?.tags?.[v] === tag) {
+    try {
+      await cache.put(url, new Response(JSON.stringify(box)));
+      const current = new URL(url, location.href);
+      for (const req of await cache.keys(name, {ignoreSearch: true})) {
+        if (req.url !== current.href && pageIndex?.tags?.[v] === tag) await cache.delete(req);
+      }
+    } catch (e) { /* 空间不足时仍可看本次已验证的内容 */ }
+  }
+  return got;
+}
+
+async function getPages(v) {
+  const key = S.key, version = S.data?.pages_v;
+  if (!version) return {};
+  const current = () => key === S.key && version === S.data?.pages_v;
+  if (pageIndex?.v !== version) {
+    const next = await sharedLoad('index/' + version, async () => {
+      let box;
+      try { box = await fetchBox('pages-index.json'); }
+      catch (e) {
+        // 回到只提供旧整包的站点时仍能阅读。新版分栏缺失不触发整包下载。
+        if (e.message !== 'HTTP 404' || S.data?.shell === CFG.shell) throw e;
+        box = await fetchBox('pages.json');
+      }
+      const index = await openPageBox(box, key);
+      if (index.v !== version) throw new Error('old');
+      if (!index.tags && !index.pages) throw new Error('format');
+      return index;
+    });
+    if (!current()) throw new Error('old');
+    pageIndex = next;
+  }
+  if (pageIndex.pages) return pageIndex.pages;
+  const tag = pageIndex.tags[v];
+  if (!tag) return {};
+  if (S.pages?.[v]?.tag === tag) return S.pages[v].pages;
+  const got = await sharedLoad(v + '/' + tag, () => readPage(v, tag, key));
+  if (!current()) throw new Error('old');
+  S.pages ??= {};
+  S.pages[v] = {tag, pages: got.pages};
+  return got.pages;
 }
 
 // 换版前记下正在读的地方：窗口顶上落在哪一节（带 id 的 section、footer）、往下读了多少；换版后回到同一节的同一处。
@@ -3313,22 +3385,19 @@ async function route() {
   };
   // 有旧内容时先留着，取到新版再换；没有才显示「正在取」
   if (S.view !== v) { frame(false); msg.textContent = '正在取「' + v + '」…'; }
+  const key = S.key, version = S.data?.pages_v;
+  const current = () => S.ready && key === S.key && viewName() === v && version === S.data?.pages_v;
   let pages;
   try {
-    pages = await getPages();
+    pages = await getPages(v);
   } catch (e) {
-    if (e.message === 'key') return gate('密码换过了，请输入新密码。');
-    // 网站更新到一半：手上有上一版就接着显示，下次点开栏目再取
-    if (e.message === 'old' && S.pages && S.pages[v]) {
-      S.pagesStale = true;
-      if (S.view === v && !f.hidden) return;
-      pages = S.pages;
-    } else {
-      if (viewName() === v) fail(pagesWhy(e) + '。');
-      return;
-    }
+    if (!current()) return;
+    if (e.message === 'old' && !S.dataBusy) await reloadData();
+    if (current()) fail(pagesWhy(e) + '。');
+    return;
   }
-  if (viewName() !== v) return;      // 等的时候又点了别的栏目
+  if (!current()) return;
+  S.pagesStale = false;
   if (!pages[v]) return fail('网站上还没有「' + v + '」这一页，等下一次更新。');
   // 推送以后正看着的这一栏：内容没变就不重载；变了换成新版，再回到原来读的那一节（不然会跳回顶上）
   const same = S.view === v && !f.hidden;
