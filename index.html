@@ -1146,14 +1146,11 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
 .btn:hover{background:rgba(255,255,255,.17)}
 .status ul li.go a{border-radius:6px}
 .gate input{border:0;border-radius:6px;padding:5px 10px;font-size:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
-.gate .btn{padding:5px 16px;color:#fff;background:var(--pick)}
-.gate .btn:hover{background:#0a6cf0}}
+.gate .btn,.gate .btn:hover{padding:5px 16px;color:var(--on-pri);background:var(--pri)}}
 @media (min-width:641px) and (hover:hover) and (pointer:fine) and (prefers-color-scheme:light){
 .btn{background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.16),0 .5px 1.5px rgba(0,0,0,.1)}
 .btn:hover{background:#f6f6f6}
-.gate input{background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.22)}
-.gate .btn{background:var(--pick)}
-.gate .btn:hover{background:#0a6cf0}}
+.gate input{background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.22)}}
 </style>
 </head>
 <body>
@@ -1839,7 +1836,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "7940d79e5d2d"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "6a67b5a3bebc"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
