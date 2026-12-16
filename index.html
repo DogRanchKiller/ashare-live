@@ -135,7 +135,7 @@ tbody tr.first:first-child>*{border-top:0}
 /* 主按钮：白字配深一点的蓝（--pri），深浅色都过 4.5:1 */
 .more.pri,.more.pri:hover{background:var(--pri);color:#fff}
 .more.pri:hover{filter:brightness(1.1)}
-.jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:18px;padding:0}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px;padding:0}
 .jump .k{color:var(--text3);font-size:11.5px;white-space:nowrap;margin-right:4px}
 .jump button{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border:0;border-radius:var(--r2);
   background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--text3);font:inherit;font-size:13px;cursor:pointer}
@@ -497,6 +497,8 @@ dialog.adv{width:min(640px,calc(100vw - 32px))}
 .doc .tbl{margin:12px 0}
 .doc td.name,.doc th.name{white-space:normal;min-width:7em;max-width:22em}
 .doc .audit-checks :is(th,td){text-align:left;vertical-align:top}
+@media(max-width:799px){.doc>.fold:has(.audit-checks){scroll-margin-top:60px}}
+.doc .more:has(+.audit-checks)[aria-pressed=true]{background:var(--accent-bg);color:var(--accent)}
 .doc .audit-checks :is(th,td):last-child{width:100%;white-space:normal;overflow-wrap:anywhere}
 .doc:has(.audit-checks)>.fold>p{margin:8px 0;max-width:46em;overflow-wrap:anywhere}
 .doc:has(.audit-checks)>.fold>p:has(>b:only-child){margin-top:20px}
@@ -543,9 +545,9 @@ h2 small{display:block;flex-basis:auto;margin-top:4px;text-align:left;font-size:
 .t5:not(.open) li:nth-child(n+4){display:none}
 .t5 .t5-more{display:inline-block}
 .days{padding:12px 0 0}.days ol{gap:2px 14px;flex-wrap:wrap}.days li{font-size:12.5px;gap:4px}.days .d{font-size:12px}.days .d small{display:none}
-.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 0 14px}
-.jump .k{grid-column:1/-1}
-.jump button{min-height:40px;justify-content:space-between;padding:0 12px;border-radius:var(--r2);font-size:13px}
+.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.jump .k{display:none}
+.jump button{min-height:44px;justify-content:center;padding:0 2px;gap:4px;font-size:13px}
 .trend th,.trend td{padding:7px 4px;font-size:13px}.trend tbody th{white-space:normal;word-break:keep-all;width:4em;padding-left:12px}
 th,td{padding:9px 10px}
 td.name,th.name{position:sticky;left:0;z-index:1;background:var(--bg)}
@@ -687,7 +689,11 @@ dialog.card{width:100%;max-width:none;margin:auto 0 0;border-radius:16px 16px 0 
 .close-stats b{display:block;font-size:24px;line-height:1.4;font-weight:600;white-space:nowrap}
 .breadth-strip{display:flex;gap:2px;height:4px;overflow:hidden;border-radius:4px}
 .breadth-strip i{background:currentColor}
-.breadth-strip+.close-tools{margin-top:2px}
+#mood>.close-stats{padding:6px 0 9px;border:0;flex-wrap:nowrap;font-variant-numeric:tabular-nums}
+#mood>.close-stats>div{flex:none}
+.sector-more{border-top:1px solid var(--line);min-width:0}
+.sector-more>summary{color:var(--accent);font-size:14px;line-height:22px;padding:11px 0;cursor:pointer}
+@media(pointer:coarse){.jump button{min-height:44px}}
 .close-tools{display:flex;justify-content:space-between;align-items:center;gap:0 14px;flex-wrap:wrap;font-size:13px}
 .close-tools .recap-research{padding:0;gap:0 16px}
 .close-tools a,.list-options summary,.market-more summary{min-height:42px;line-height:42px;color:var(--accent);cursor:pointer}
@@ -754,7 +760,6 @@ dialog.card{width:100%;max-width:none;margin:auto 0 0;border-radius:16px 16px 0 
 .close-stats b{font-size:19px}
 .close-stats>div>span{font-size:12px}
 .close-tools .recap-research{gap:0 12px}
-.close-tools [data-shortcut=发现]{display:none}
 #lists .lt{gap:0 10px;margin-bottom:2px}
 #lists .all-columns{display:none}
 #lists h2{margin-bottom:0;gap:3px 10px;flex-wrap:wrap}
@@ -933,6 +938,9 @@ html{scrollbar-color:rgba(0,0,0,.26) transparent}
 .views .tool-list a{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;min-height:44px;height:auto;font-size:15px;border-radius:var(--r2)}
 .views .tool-list a[aria-current=page]{color:var(--accent);background:var(--accent-bg);box-shadow:none}
 .embed .views a.local{display:none}
+@media(min-width:340px) and (max-width:799px){
+.tool-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(348px,calc(100vw - 32px));gap:2px}
+.views .tool-list a{gap:8px;padding-inline:8px}}
 @media(max-width:640px){
 .more-views summary{height:var(--tab);flex-direction:column;gap:3px;font-size:11px;line-height:1.1;padding:0}
 .more-views summary::before{font-size:17px;line-height:24px}
@@ -1260,19 +1268,24 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
   const names = {个股分析:'个股分析', 行情问答:'行情问答', 盘中跟踪:'盘中跟踪', 消息中心:'消息中心', 自动运行:'自动运行',
     明日:'明日候选', 决策:'投资决策', 模拟:'模拟账户', 体检:'名单体检', 规则:'规则实验', 因子:'因子研究'};
   const wide = matchMedia('(min-width:800px)');
+  const daily = new Set(['个股分析', '消息中心', '决策']);
   function group() {
-    for (const link of views.querySelectorAll(':scope > a')) {
+    for (const link of views.querySelectorAll('a[data-v]')) {
       const name = names[link.dataset.v];
       if (!name) continue;
-      link.textContent = name;
-      tools.append(link);
+      if (link.textContent !== name) link.textContent = name;
+      const direct = wide.matches && daily.has(link.dataset.v);
+      if (direct && link.parentElement !== views) views.insertBefore(link, extra);
+      if (!direct && link.parentElement !== tools) tools.append(link);
     }
     extra.hidden = !tools.querySelector(document.documentElement.classList.contains('embed') ? 'a:not(.local)' : 'a');
     extra.classList.toggle('current', !!tools.querySelector('[aria-current=page]'));
   }
   views.append(extra);
-  group();
-  const layout = () => { extra.open = wide.matches && extra.classList.contains('current'); };
+  const layout = () => {
+    group();
+    extra.open = wide.matches && extra.classList.contains('current');
+  };
   layout();
   wide.addEventListener('change', layout);
   // 线上路由会补齐旧存档缺少的链接，并在外层切换当前页。
@@ -1343,6 +1356,38 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
       const nodes = [];
       for (let el = heading.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) nodes.push(el);
       fold(heading, nodes);
+    }
+    const checks = doc.querySelector('.audit-checks');
+    if (checks) {
+      const rows = [...checks.querySelectorAll('tbody tr')];
+      const pending = rows.filter(row => row.cells[1].textContent === '待核');
+      const heading = checks.closest('details').querySelector('summary h2');
+      const count = document.createElement('small');
+      count.textContent = `已核 ${rows.length - pending.length} / ${rows.length}`;
+      heading.append(count);
+      if (pending.length) {
+        const filter = document.createElement('button');
+        filter.className = 'more';
+        filter.textContent = `只看待核 ${pending.length} 项`;
+        filter.setAttribute('aria-pressed', 'false');
+        filter.onclick = () => {
+          const on = filter.getAttribute('aria-pressed') !== 'true';
+          filter.setAttribute('aria-pressed', String(on));
+          for (const row of rows) row.hidden = on && !pending.includes(row);
+          checks.closest('details').open = true;
+          checks.closest('details').scrollIntoView({block:'start'});
+          filter.focus({preventScroll:true});
+        };
+        checks.before(filter);
+        const jump = document.createElement('button');
+        jump.className = 'more';
+        jump.textContent = '查看待核明细';
+        jump.onclick = () => {
+          filter.setAttribute('aria-pressed','false');
+          filter.click();
+        };
+        doc.querySelector('p').after(jump);
+      }
     }
   }
   // 页内链接、浏览器前进后退、线上 srcdoc 都要先展开目标，再定位。
@@ -1916,7 +1961,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "e16a1972d1d1"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "ef4b147c367a"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
