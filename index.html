@@ -937,9 +937,13 @@ html{scrollbar-color:rgba(0,0,0,.26) transparent}
 .tool-list{position:absolute;right:16px;top:calc(100% + 6px);padding:6px;width:220px;max-height:calc(100dvh - 80px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 28px var(--line2)}
 .views .tool-list a{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;min-height:44px;height:auto;font-size:15px;border-radius:var(--r2)}
 .views .tool-list a[aria-current=page]{color:var(--accent);background:var(--accent-bg);box-shadow:none}
+.tool-group:empty{display:none}
+.tool-group::before{content:attr(aria-label);grid-column:1/-1;display:block;font-size:12px;font-weight:600;padding:8px 9px 3px;color:var(--text2)}
+.tool-group+.tool-group{border-top:1px solid var(--line);margin-top:4px}
 .embed .views a.local{display:none}
 @media(min-width:340px) and (max-width:799px){
-.tool-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(348px,calc(100vw - 32px));gap:2px}
+.tool-list{width:min(348px,calc(100vw - 32px))}
+.tool-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
 .views .tool-list a{gap:8px;padding-inline:8px}}
 @media(max-width:640px){
 .more-views summary{height:var(--tab);flex-direction:column;gap:3px;font-size:11px;line-height:1.1;padding:0}
@@ -1067,6 +1071,33 @@ body:has(#gate:not([hidden])) :is(.site,#main>.top){display:none}
 #main .gate input,#main .gate button{min-height:44px;font-size:16px}
 #main .gate-msg:empty{display:none}
 #app h2{margin-bottom:10px}
+#brief{margin-top:12px}
+#brief-lead{font-size:16px;margin:0 0 16px;line-height:1.65}
+#brief-alert:not(:empty){padding:10px 14px;margin:0 0 16px;background:var(--mid-bg);border-radius:var(--r);font-size:14px}
+#brief-alert p{margin:3px 0}
+#brief-alert summary{cursor:pointer;line-height:44px}
+.brief-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--fill);padding:3px;border-radius:var(--r)}
+#brief button{font:inherit;border:0;background:transparent;cursor:pointer;min-height:44px;color:var(--text);padding:0 2px;border-radius:var(--r2)}
+#brief button[aria-pressed=true]{font-weight:650;background:var(--sel);box-shadow:0 1px 4px var(--line2)}
+#brief-count,#brief-rule{font-size:13px;color:var(--text2);margin:10px 2px}
+#brief-groups{padding:0 16px}
+#brief-groups details+details,.brief-stock{border-top:1px solid var(--hair)}
+#brief-groups summary{display:flex;align-items:center;gap:10px;min-height:51px;list-style:none;cursor:pointer}
+#brief-groups summary::-webkit-details-marker{display:none}
+#brief-groups summary strong{font-weight:560;margin-right:auto}
+#brief-groups summary span,.brief-stock small,.brief-stock p{font-size:13px;color:var(--text2);font-weight:400}
+#brief-groups summary b{white-space:nowrap;font-size:14px;font-weight:500;color:var(--accent)}
+#brief-groups summary::after{content:'';width:7px;height:7px;flex:none;border:solid var(--text3);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:3px}
+#brief-groups details[open]>summary::after{transform:rotate(45deg)}
+.brief-stock{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;padding:0 0 10px 12px}
+.brief-stock a,.brief-stock>b{font-weight:550;line-height:44px;margin-right:auto}
+.brief-stock a{color:var(--accent)}
+.brief-stock>span{font-size:13px}
+.brief-stock p{margin:0;flex-basis:100%}
+#brief #brief-more{display:block;color:var(--accent);font-size:14px;width:100%}
+#brief #brief-more:not([hidden])+#brief-rule{margin-top:0}
+@media(max-width:480px){.brief-tabs{font-size:13px}#brief-groups{padding:0 12px}.brief-stock{padding-left:6px}#brief-lead{font-size:15px}}
+@media(max-width:350px){.brief-tabs{grid-template-columns:repeat(2,1fr)}}
 #app .close-stats{padding:16px 18px}
 .close-links{display:flex;justify-content:space-between;padding:0 18px;font-size:14px}
 .close-links a,.comments summary{line-height:44px;color:var(--accent);cursor:pointer;font-size:14px}
@@ -1225,14 +1256,24 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
-<nav class="site" aria-label="栏目"><div class="site-in"><p class="brand">沪深主板</p><p class="side-h">日常</p><div class="views"><a href="#v=复盘" data-v="复盘">复盘</a><a href="#v=盘中" data-v="盘中" aria-current=page>盘中</a><a href="#v=发现" data-v="发现">发现</a><a href="#v=历史" data-v="历史">历史</a><a href="#v=个股分析" data-v="个股分析">个股分析</a><a href="#v=模拟" data-v="模拟">模拟</a><a href="#v=体检" data-v="体检">体检</a><a href="#v=规则" data-v="规则">规则</a><a href="#v=因子" data-v="因子">因子</a></div><button type="button" class="toc-btn" aria-expanded="false" aria-controls="side-toc">本页</button><div class="side-toc" id="side-toc"><p class="side-h">本页</p><a href="#now">现在的盘面</a><a href="#comments">点评</a><a href="#flow">主板主力资金</a><a href="#pools">涨停和炸板</a><a href="#list">名单股</a><a href="#links">数据链路</a><a href="#notes">说明</a></div></div></nav>
+<nav class="site" aria-label="栏目"><div class="site-in"><p class="brand">沪深主板</p><p class="side-h">日常</p><div class="views"><a href="#v=复盘" data-v="复盘">复盘</a><a href="#v=盘中" data-v="盘中" aria-current=page>盘中</a><a href="#v=发现" data-v="发现">发现</a><a href="#v=历史" data-v="历史">历史</a><a href="#v=个股分析" data-v="个股分析">个股分析</a><a href="#v=模拟" data-v="模拟">模拟</a><a href="#v=体检" data-v="体检">体检</a><a href="#v=规则" data-v="规则">规则</a><a href="#v=因子" data-v="因子">因子</a></div><button type="button" class="toc-btn" aria-expanded="false" aria-controls="side-toc">本页</button><div class="side-toc" id="side-toc"><p class="side-h">本页</p><a href="#brief">行业观察</a><a href="#now">现在的盘面</a><a href="#comments">点评</a><a href="#flow">主板主力资金</a><a href="#pools">涨停和炸板</a><a href="#list">名单股</a><a href="#links">数据链路</a><a href="#notes">说明</a></div></div></nav>
 <main class="wrap" id="main">
-<header class="top"><div><h1>盘中</h1></div><p class="meta"><span id="made"></span></p></header>
+<header class="top"><div><h1 id="brief-title">每日简报</h1></div><p class="meta"><span id="made"></span></p></header>
 <form id="gate" class="panel gate" hidden><h2>沪深主板</h2>
 <p class="muted">输入密码查看盘中行情和复盘。解锁后这台设备会记住。</p>
 <label for="pw" class="sr">密码</label><div class="gate-row"><input id="pw" type="password" autocomplete="current-password" required>
 <button type="submit" id="pw-go" class="btn">打开</button></div><p id="gate-msg" class="gate-msg" role="alert"></p></form>
 <div id="app" hidden>
+<section id="brief" aria-label="每日简报" hidden>
+<p id="brief-lead"></p><div id="brief-alert" role="status"></div>
+<div class="brief-tabs" role="group" aria-label="观察方向">
+<button type="button" data-kind="short" aria-pressed="true">短线强势</button>
+<button type="button" data-kind="pull" aria-pressed="false">回调突破</button>
+<button type="button" data-kind="trend" aria-pressed="false">趋势波段</button>
+<button type="button" data-kind="value" aria-pressed="false">中长期价值</button></div>
+<p id="brief-count"></p><div class="panel" id="brief-groups"></div>
+<button type="button" id="brief-more" aria-expanded="false" aria-controls="brief-groups" hidden></button>
+<p id="brief-rule"></p></section>
 <div id="status" class="status idle"><span class="dot" aria-hidden="true"></span><span id="status-text">正在取数…</span>
 <span id="status-at" class="at"></span><button type="button" id="refresh" class="btn">现在刷新</button><ul id="status-errs" hidden></ul></div>
 <noscript><p class="warn">这个页面要在浏览器里开着 JavaScript 才能取数。</p></noscript>
@@ -1265,18 +1306,29 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
   extra.className = 'more-views';
   extra.innerHTML = '<summary>更多</summary><div class="tool-list"></div>';
   const tools = extra.lastElementChild;
-  const names = {个股分析:'个股分析', 行情问答:'行情问答', 盘中跟踪:'盘中跟踪', 消息中心:'消息中心', 自动运行:'自动运行',
+  const names = {盘中:'简报', 历史:'历史', 个股分析:'个股分析', 行情问答:'行情问答', 盘中跟踪:'盘中跟踪', 消息中心:'消息中心', 自动运行:'自动运行',
     明日:'明日候选', 决策:'投资决策', 模拟:'模拟账户', 体检:'名单体检', 规则:'规则实验', 因子:'因子研究'};
   const wide = matchMedia('(min-width:800px)');
-  const daily = new Set(['个股分析', '消息中心', '决策']);
+  const home = views.querySelector('a[data-v="盘中"]');
+  if (home) views.prepend(home);
+  const folders = new Map();
+  for (const [title, pages] of [['跟踪与回看', ['消息中心','盘中跟踪','历史','行情问答']],
+                                ['深入研究', ['明日','决策','因子','规则']],
+                                ['检验与运行', ['模拟','体检','自动运行']]]) {
+    const section = document.createElement('div');
+    section.className = 'tool-group';
+    section.setAttribute('role', 'group');
+    section.setAttribute('aria-label', title);
+    tools.append(section);
+    for (const page of pages) folders.set(page, section);
+  }
   function group() {
     for (const link of views.querySelectorAll('a[data-v]')) {
       const name = names[link.dataset.v];
       if (!name) continue;
       if (link.textContent !== name) link.textContent = name;
-      const direct = wide.matches && daily.has(link.dataset.v);
-      if (direct && link.parentElement !== views) views.insertBefore(link, extra);
-      if (!direct && link.parentElement !== tools) tools.append(link);
+      const folder = folders.get(link.dataset.v);
+      if (folder && link.parentElement !== folder) folder.append(link);
     }
     extra.hidden = !tools.querySelector(document.documentElement.classList.contains('embed') ? 'a:not(.local)' : 'a');
     extra.classList.toggle('current', !!tools.querySelector('[aria-current=page]'));
@@ -1330,7 +1382,7 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
   if (!box) return;
   const secondary = {
     复盘: 'ladder fate relay hot trend rules track notes',
-    盘中: 'list links notes',
+    盘中: 'now flow pools list links notes',
     明日: 'audit env why track ledger notes',
     历史: 'duel mine links status',
     因子: 'market library combos attribution method',
@@ -1961,7 +2013,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "ef4b147c367a"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "c42c6152d9ea"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -2274,7 +2326,7 @@ function tick() {
   const now = Date.now(), clock = bj(now), marketOpen = Object.keys(LOADERS).some(k => S[k].day === clock.day);
   if (S.book) bookBox();
   const minute = Math.floor(now / MIN);
-  if (minute !== S.statusMinute) { S.statusMinute = minute; statusBox(); S.watch?.render(); }
+  if (minute !== S.statusMinute) { S.statusMinute = minute; statusBox(); S.watch?.render(); briefView(); }
   if (marketOpen && ['am','pm'].includes(phase(clock))) {
     for (const k in LOADERS) {
       const s = S[k];
@@ -3164,9 +3216,11 @@ function listBox() {
 function render() {
   const d = S.data;
   // 线上版另写这一版几点更新（GitHub Pages 给的 Last-Modified）：名单、点评是哪天的，和网站最近一次更新分开看
-  $('made').textContent = [d && d.day ? '名单 ' + md(d.day) + (d.made ? ' · 生成于 ' + d.made : '') : '',
+  const made = d?.brief && d.made?.startsWith(d.day.slice(5) + ' ') ? d.made.slice(6) : d?.made;
+  $('made').textContent = [d && d.day ? '名单 ' + md(d.day) + (made ? ' · 生成于 ' + made : '') : '',
                            CFG.online && S.sent > 0 ? '线上这一版 ' + stamp(S.sent) + ' 更新' : ''].filter(Boolean).join(' · ');
   statusBox();
+  briefView();
   judgeBox();
   commentsBox();
   kpis();
@@ -3220,6 +3274,272 @@ $('book').addEventListener('close', () => {
 });
 document.addEventListener('visibilitychange', tick);
 if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(chart)).observe(box);
+// 两页用同一组盘后计算值；只有最后的文字与数字格式在浏览器里生成。
+function dailyChange(values) {
+  if (!values) return {title: '日线缺失或与快照不符', brief: '日线待核实', lines: []};
+  const [, , , , low, priorLow, volume, r20, high20, low20, order, side, before, priorSide, broke] = values;
+  const px = n => n == null ? '—' : n.toFixed(2);
+  const position = side == null ? '5 日线数据不足' : side === 0 ? '收在 5 日线' : side > 0 ?
+    (priorSide != null && priorSide <= 0 ? '收盘站上 5 日线' : '收在 5 日线上方') :
+    (priorSide != null && priorSide >= 0 ? '收盘跌破 5 日线' : '收在 5 日线下方');
+  const direction = !order ? '20 日历史不足' : before && order !== before ? `均线由${before}转为${order}` : `均线${order}`;
+  const brief = [before && order && order !== before ? `转为${order}` : '',
+    side != null && priorSide != null && side !== priorSide ? position : '', broke ? '跌破前低' : ''].filter(Boolean).join(' · ');
+  const lines = [
+    [5, 10, 20, 60].map((n, i) => `MA${n} ${px(values[i])}`).join('　'),
+    [low != null ? `最低 ${px(low)}` : '最低价缺数', priorLow != null ? `前低 ${px(priorLow)}` : '前低缺数',
+     broke && '跌破前低', volume != null ? `成交量为前 5 日均量的 ${px(volume)} 倍` : '前 5 日量不可比'].filter(Boolean).join(' · '),
+    [r20 != null && `近 20 日 ${r20 > 0 ? '+' : ''}${r20.toFixed(2)}%`,
+     high20 != null && low20 != null && `此前 20 日区间 ${px(low20)} 至 ${px(high20)}`].filter(Boolean).join(' · ')
+  ].filter(Boolean);
+  return {title: `${direction} · ${position}`, brief: brief || (!order || !before ? '历史不足，排列不可比' : `${order} · ${position}`), lines};
+}
+
+function changeDetail(values, esc) {
+  const {title, lines} = dailyChange(values);
+  return `<div class="day-change"><strong>${esc(title)}</strong>${lines.map(t => `<div>${esc(t)}</div>`).join('')}</div>`;
+}
+
+function trackedRows(held, watch, quote, esc) {
+  const codes = [...new Set([...held, ...watch])];
+  if (!codes.length) return '';
+  const links = codes.map(code => {
+    const {name, pct, values, decimals = 2} = quote(code);
+    const tags = [held.includes(code) && '持仓', watch.includes(code) && '关注'].filter(Boolean).join(' · ');
+    const change = pct == null ? '缺当日行情' : dailyChange(values).brief;
+    const move = pct == null ? '—' : `${pct > 0 ? '+' : ''}${pct.toFixed(decimals)}%`;
+    return `<button type="button" data-tracked="${code}"><span><b>${esc(name || code.slice(2))}</b> ${tags}</span>` +
+      `<span class="${pct > 0 ? 'up' : pct < 0 ? 'down' : ''}">${move}</span><span>${esc(change)}</span></button>`;
+  });
+  return `<div class="daily-track">${links.join('')}</div>`;
+}
+
+// 关注与持仓独立。修改关注时始终读最新对象，不能把另一页保存的样本覆盖回去。
+const FOLLOW_KEY = 'ashare.discover.v1';
+const ADV_KEY = 'ashare-holdings';
+const followCode = c => typeof c === 'string' && /^(sh60[0135]|sz00[0-3])\d{3}$/.test(c);
+function followCodes(store) {
+  return Array.isArray(store?.watch) ? [...new Set(store.watch.filter(followCode))] : [];
+}
+function toggleFollow(codes, code) {
+  const remove = codes.includes(code);
+  const update = list => remove ? list.filter(c => c !== code) : [...new Set([...list, code])];
+  try {
+    const store = JSON.parse(localStorage.getItem(FOLLOW_KEY) || '{}');
+    if (store && typeof store === 'object' && !Array.isArray(store)) {
+      store.watch = update(followCodes(store));
+      localStorage.setItem(FOLLOW_KEY, JSON.stringify(store));
+      return {codes: store.watch, saved: true};
+    }
+  } catch { /* 存储受限时保留本页的跟踪，并由页面标明尚未保存。 */ }
+  return {codes: update(codes), saved: false};
+}
+
+// 收盘依据只在换批或换方向时重排。盘中只更新数字，保留展开位置和焦点。
+const briefView = (() => {
+  const root = $('brief'), box = $('brief-groups'), more = $('brief-more');
+  const labels = Object.fromEntries(LISTS), events = new Map(), bids = new Map();
+  let kind = 'short', source, day, expanded = false, lastAlert = '', lastQuote = 0;
+
+  function basis(row) {
+    const x = row.basis[0];
+    if (kind === 'trend') return `收盘 ${p2(row.close)} ＞ 20 日线 ${p2(x.ma20)} ＞ 60 日线 ${p2(x.ma60)} · 近 20 日跑赢同行 ${p2(x.peer)} 个百分点`;
+    if (kind === 'value') return `${esc(x.period)} ${esc(x.label || '净利润')} ${wan(x.profit)}，同比 ${pc(x.yoy)} · ${esc(x.published)} 披露 · 市盈率 ${p2(x.pe)} 倍（${esc(x.source || '来源待核')}）`;
+    return row.basis.map(o => o.list === 'ladder' ? `连板 · ${o.boards} 板` : labels[o.list]).join('、') + ` · 收盘 ${p2(row.close)}`;
+  }
+
+  function groups(b) {
+    const items = b.groups[kind], c = b.cover, n = items.reduce((a, g) => a + g.rows.length, 0);
+    const rules = {short: '首板和连板', pull: '涨停后回调和放量突破', trend: '收盘高于 20 日线，20 日线高于 60 日线，近 20 日跑赢其他同行',
+      value: '已披露利润为正、同比增长且市盈率为正。正市盈率不代表低估'};
+    const missing = !c.total && ['trend','value'].includes(kind) || kind === 'short' && b.poolMissing;
+    const coverage = kind === 'value' ? `市盈率覆盖 ${c.pe}/${c.total} 只，缺 ${c.total - c.pe} 只` :
+      kind === 'trend' ? `可比 ${c.trend}/${c.total} 只` : '按入选数排列';
+    $('brief-count').textContent = missing ? (kind === 'short' ? '涨停池缺失，短线名单待核' : '缺少同日个股资料，暂不能筛选') :
+      `${items.length} 个行业 · ${n} 只　${coverage}`;
+    $('brief-rule').textContent = `${rules[kind]}。${kind === 'value' ? `可核利润及同比 ${c.reports} 只，其中 ${c.both} 只有市盈率。` : ''}${b.fallback ? '行业含补充资料。' : ''}仅供观察，效果待验证。`;
+    box.hidden = !items.length;
+    box.innerHTML = items.map((g, i) => `<details${i >= 5 ? ' hidden' : ''}><summary><strong>${esc(g.industry)}</strong>` +
+      `<span data-sector="${i}"></span><b>${g.rows.length} 只</b></summary>` + g.rows.map(r => {
+        const href = CFG.online ? '#v=个股分析' : '个股分析.html#' + r.code;
+        const name = `${esc(r.name)} <small>${esc(r.code.slice(2))}</small>`;
+        return `<div class="brief-stock">${r.detail ? `<a href="${href}" data-stock="${esc(r.code)}">${name}</a>` : `<b>${name}</b>`}` +
+          `<span data-quote="${esc(r.code)}"></span><p>${basis(r)}</p></div>`;
+      }).join('') + '</details>').join('');
+    more.hidden = items.length <= 5;
+    expanded = false;
+    toggleMore();
+  }
+
+  function toggleMore() {
+    const items = source.groups[kind];
+    for (const el of box.querySelectorAll('details:nth-child(n+6)')) el.hidden = !expanded;
+    more.textContent = expanded ? '收起行业' : `查看全部 ${items.length} 个行业`;
+    more.setAttribute('aria-expanded', String(expanded));
+  }
+
+  function priorities(b) {
+    const tags = new Map(allRows().map(r => [r.code, '四榜']));
+    try {
+      const read = key => JSON.parse(localStorage.getItem(key) || '{}');
+      const picks = read('ashare-picks:' + b.day)?.picks;
+      if (Array.isArray(picks)) for (const c of picks) if (tags.has(c)) tags.set(c, '已选');
+      for (const c of followCodes(read(FOLLOW_KEY))) tags.set(c, '关注');
+      for (const c of Object.keys(read(ADV_KEY))) if (followCode(c)) tags.set(c, '持仓');
+    } catch { tags.set('', '本设备的关注或持仓读取不完整'); }
+    return tags;
+  }
+
+  function changes(b, now, active, live, tags) {
+    const p = S.pools, f = S.flow, q = S.quotes, time = Date.now();
+    const add = (code, what, at, name) => {
+      const key = code + what;
+      if (!events.has(key)) events.set(key, {code, what, at, name});
+    };
+    if (b.target === day && q.day === day && q.at <= time && !q.error && lastQuote !== q.at) {
+      lastQuote = q.at;
+      for (const r of allRows()) {
+        const x = q.data?.get(r.code);
+        if (q.duplicate?.has(r.code)) continue;
+        if (q.excluded?.has(r.code)) add(r.code, '名称已不符合观察范围', q.at, r.name);
+        else if (x?.suspended && x.ts <= q.at && bj(x.ts).day === day) add(r.code, '停牌，暂停对照', q.at, r.name);
+      }
+      for (const [code, x] of live) {
+        const {prev} = bookSnapshot(code);
+        if (!prev || !tags.has(code)) continue;
+        const old = state(prev), next = state(x);
+        if (old === 'unk' || next === 'unk' || old === next) continue;
+        if (next === 'dt') add(code, '跌停', x.ts, x.name);
+        else if (old === 'zt') add(code, '炸板', x.ts, x.name);
+        else if (next === 'zt') add(code, old === 'zb' ? '回封' : '封住涨停', x.ts, x.name);
+      }
+      for (const r of allRows()) {
+        const x = live.get(r.code), t = x && r.trigger && trigNow(r.trigger, x);
+        if (t && ((x.open > 0 && cents(x.open) < t.price) || (x.low > 0 && cents(x.low) <= t.cut)))
+          add(r.code, '已到昨晚的观察条件', x.ts, r.name);
+      }
+    }
+    for (const e of S.watch?.events?.values() || []) {
+      if (active && bj(e.at).day === day && ['跌破昨低','尾盘急跌'].includes(e.kind)) add(e.code, e.kind, e.at, e.name);
+    }
+    if (active && p.day === day && !p.error && p.data && p.at <= time && time - p.at < 3 * MIN) {
+      for (const [pool, what] of [['dt','跌停'], ['zb','炸板']]) {
+        for (const x of p.data[pool]) if (tags.has(x.code)) add(x.code, what, p.at, x.name);
+      }
+      // 同一行业表、两次独立快照，只有涨停家数的唯一领先行业发生更替才提示。
+      const before = base('pools');
+      if (before && bookSession(before.at) === bookSession(p.at)) {
+        const leader = codes => {
+          const counts = new Map();
+          for (const code of codes) {
+            const name = b.industries[code];
+            if (!name) return '';
+            counts.set(name, (counts.get(name) || 0) + 1);
+          }
+          const [a, z] = [...counts].sort((a, b) => b[1] - a[1]);
+          return a && a[1] > (z?.[1] || 1) ? a[0] : '';
+        };
+        const old = leader(before.snap.zt), next = leader(p.data.zt.map(x => x.code));
+        if (old && next && old !== next) add('', `涨停家数领先行业由${old}变为${next}`, p.at, '');
+      }
+    }
+    if (active && !f.error && f.day === day && f.rows.length && f.at <= time && time - f.at < 3 * MIN) {
+      const rows = [{main:0, hm:'09:30'}, ...f.rows], end = rows.at(-1), leg = lastLeg(rows);
+      const at = Date.parse(day + 'T' + end.hm + ':00+08:00');
+      if (leg.start && at <= time && time - at < 4 * MIN)
+        add('', `主板主力资金自 ${rows[leg.start].hm} 转为净${way(leg.dir)}`, at, '');
+    }
+    const notices = [];
+    if (tags.has('')) notices.push(tags.get(''));
+    if (!b.target) notices.push('下一交易日待核，暂不对照实时行情。');
+    else if (day > b.target || (day === b.target && now.min >= 990)) notices.push('收盘名单未更新，以下只供回看。请重新打开最新版。');
+    else if (sentLate()) notices.push(sentLate());
+    if (active) for (const k of srcKeys()) {
+      if (S[k].fails >= 2) notices.push(`${SOURCES[k][0]}连续取数失败，相关变化暂不能核对`);
+    }
+    const rank = c => ({持仓:0, 关注:1, 已选:2, 四榜:4})[tags.get(c)] ?? 3;
+    for (const [code, tag] of [...tags].sort(([a], [b]) => rank(a) - rank(b))) {
+      const r = b.risks[code];
+      if (r && rank(code) < 2 && day <= b.target) notices.push(`${b.day.slice(5)} ${tag} · ${r[0]} 收盘 ${p2(r[1])}，低于前低 ${p2(r[2])}`);
+    }
+    for (const e of [...events.values()].sort((a, b) => rank(a.code) - rank(b.code) || b.at - a.at)) {
+      if (!e.code || tags.has(e.code)) notices.push(`${hm(e.at)} ${e.code ? tags.get(e.code) + ' · ' + e.name + ' ' : ''}${e.what}`);
+    }
+    const html = notices.map(n => `<p>${esc(n)}</p>`);
+    const text = html.slice(0, 2).join('') + (html.length > 2 ? `<details><summary>另有 ${html.length - 2} 条重要变化</summary>${html.slice(2).join('')}</details>` : '');
+    if (text !== lastAlert) {
+      const el = $('brief-alert'), open = el.querySelector('details')?.open;
+      el.innerHTML = text;
+      if (open && el.querySelector('details')) el.querySelector('details').open = true;
+      lastAlert = text;
+    }
+  }
+
+  function render() {
+    const b = S.data?.brief;
+    root.hidden = !b || b.day !== S.data.day;
+    if (root.hidden) { $('brief-title').textContent = '盘中'; return; }
+    const now = bj(Date.now()), p = phase(now), q = S.quotes, session = bookSession(Date.now());
+    if (day !== now.day || source?.day !== b.day) {
+      day = now.day; events.clear(); bids.clear(); lastQuote = 0;
+    }
+    if (source !== b) {
+      const changed = source?.day !== b.day || source.poolMissing !== b.poolMissing || source.fallback !== b.fallback ||
+        JSON.stringify(source.cover) !== JSON.stringify(b.cover) || JSON.stringify(source.groups) !== JSON.stringify(b.groups);
+      source = b;
+      if (changed) groups(b);
+    }
+    const target = day === b.target, active = target && ['am','pm'].includes(p), pre = target && p === 'pre';
+    const headline = pre ? '竞价对照' : active ? '盘中跟踪' : target && p === 'lunch' ? '午间简报' :
+      day > b.day && (!b.target || day >= b.target) ? '收盘回看' : '收盘简报';
+    $('brief-title').textContent = headline;
+    const live = new Map(), tags = priorities(b);
+    if (target && now.min >= 565) {
+      for (const [code, pct] of Object.entries(b.auction)) bids.set(code, pct);
+      if (!q.error && q.day === day && q.at <= Date.now() && q.data && fresh()) {
+        for (const [code, x] of q.data) {
+          if (q.duplicate?.has(code) || x.suspended || !traded(x) || !(x.amount > 0) || !Number.isFinite(x.pct) ||
+              !Number.isFinite(x.ts) || x.ts > q.at || bj(x.ts).day !== day || bookSession(x.ts) !== session) continue;
+          if (pre && auction(q)) bids.set(code, x.pct);
+          if (active && Date.now() - x.ts <= BOOK_GAP) live.set(code, x);
+        }
+      }
+    }
+    changes(b, now, active, live, tags);
+    const items = b.groups[kind], rows = items.flatMap(g => g.rows), count = rows.length;
+    const saved = rows.filter(r => bids.has(r.code)), valid = rows.filter(r => live.has(r.code));
+    const last = own(b.day), num = x => Number.isFinite(x) ? x : '—';
+    let lead = `上涨 ${num(b.up)} 家，下跌 ${num(b.down)} 家，涨停 ${num(last?.zt)} 家。`;
+    if (pre) lead = saved.length ? `竞价可比 ${saved.length}/${count} 只，${saved.filter(r => bids.get(r.code) > 0).length} 只高开。` : '等待今天的有效竞价，先看上次收盘依据。';
+    else if (active) lead = `${valid.length ? `${hm(q.at)} 报价 ${valid.length}/${count} 只，${valid.filter(r => live.get(r.code).pct > 0).length} 只上涨。` : '暂无有效实时报价。'}${saved.length ? `竞价可比 ${saved.length} 只。` : ''}` +
+      (kind === 'trend' || kind === 'value' ? (CFG.online ? '实时行情仅覆盖四榜。' : '实时行情仅覆盖四榜及本机关注、持仓。') : '');
+    else if (target) lead = p === 'lunch' ? '午休中，13:00 继续跟踪。' : '今日已收盘，等待新的收盘简报。';
+    else if (b.target && day < b.target) lead += ` ${md(b.target)} 看竞价。`;
+    $('brief-lead').textContent = lead;
+    for (const el of box.querySelectorAll('[data-sector]')) {
+      const members = items[+el.dataset.sector].rows;
+      const values = members.map(r => active ? live.get(r.code)?.pct : bids.get(r.code)).filter(Number.isFinite);
+      el.textContent = values.length ? `${values.filter(v => v > 0).length}/${values.length} ${active ? '上涨' : '高开'}` : '';
+    }
+    for (const el of box.querySelectorAll('[data-quote]')) {
+      const code = el.dataset.quote, x = live.get(code);
+      const text = [bids.has(code) && '竞价 ' + pc(bids.get(code)), active && (x ? hm(x.ts) + ' ' + pc(x.pct) : '暂无实时报价')].filter(Boolean).join(' · ');
+      if (el.innerHTML !== text) el.innerHTML = text;
+    }
+  }
+  root.addEventListener('click', e => {
+    const stock = e.target.closest('[data-stock]');
+    if (stock && CFG.online) $('view-f').dataset.stock = stock.dataset.stock;
+    const tab = e.target.closest('button[data-kind]');
+    if (tab && kind !== tab.dataset.kind) {
+      kind = tab.dataset.kind;
+      for (const btn of root.querySelectorAll('[data-kind]')) btn.setAttribute('aria-pressed', String(btn === tab));
+      groups(source); render();
+    }
+    if (e.target === more) { expanded = !expanded; toggleMore(); }
+  });
+  return render;
+})();
 
 // —— 线上版：data.json 用密码加密（online.seal），这里一步步对着解开 ——
 const UTF8 = new TextEncoder(), KEY_STORE = 'ashare-live-key';
@@ -3495,8 +3815,11 @@ async function route() {
   $('main').hidden = v !== '盘中';
   view.hidden = v === '盘中';
   document.title = v;
-  if (v === '盘中') return;
-  if (S.view === v && !S.pagesStale && !f.hidden) return;     // iframe 里就是这一页
+  if (v === '盘中') { briefView(); return; }
+  if (S.view === v && !S.pagesStale && !f.hidden) {
+    if (v === '个股分析' && f.dataset.stock) f.contentWindow.dispatchEvent(new Event('hashchange'));
+    return;
+  }
   // iframe 里的页面自带栏目，显示时铺满窗口；取数中或取不到时让出外层的栏目，好切到别处
   const frame = on => { f.hidden = !on; view.classList.toggle('wait', !on); };
   const fail = text => {
