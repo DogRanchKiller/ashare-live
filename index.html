@@ -2013,7 +2013,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "c42c6152d9ea"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "2dd3b952d0a5"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -3565,7 +3565,7 @@ async function derive(pw, salt, iter) {
 }
 
 // 密钥不对、或者文件不完整时返回 null
-async function unseal(box, raw) {
+async function unseal(box, raw, progress) {
   const k = await hmacKey(raw);
   const encK = await hmacKey(await hmac(k, UTF8.encode('enc'))), macK = await hmacKey(await hmac(k, UTF8.encode('mac')));
   const nonce = b64(box.nonce), ct = b64(box.data);
@@ -3573,6 +3573,7 @@ async function unseal(box, raw) {
   // 发现页有三十多万个块，分批解密，避免同时分配几十万个 Promise 和结果数组。
   const count = Math.ceil(ct.length / 32);
   for (let first = 0; first < count; first += 512) {
+    if (progress && first % 16384 === 0) progress(`正在解密 ${Math.floor(first * 100 / count)}%`);
     const blocks = await Promise.all(Array.from({length: Math.min(512, count - first)}, (_, i) => {
       const n = new Uint8Array(4);
       new DataView(n.buffer).setUint32(0, first + i);
@@ -3583,6 +3584,7 @@ async function unseal(box, raw) {
     }
   }
   let plain = ct;
+  if (progress) progress('正在展开行情');
   if (box.z === 'gzip') {     // pages.json 加密前先压缩过（iPhone 要 iOS 16.4 起才有 DecompressionStream）
     if (typeof DecompressionStream !== 'function') throw new Error('gzip');
     const s = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
@@ -3606,18 +3608,73 @@ function saveKey(box, raw) {
   } catch (e) { /* 无痕模式存不下：这次照样能看，下次打开再输 */ }
 }
 
-async function fetchBox(name = 'data.json', revision = '') {
-  const r = await fetch(name + '?' + (revision ? 'v=' + encodeURIComponent(revision) : Date.now()), {cache: 'no-store'});
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  const box = await r.json();
+async function downloadBox(url, split, progress) {
+  const controller = new AbortController();
+  // 同网址的分段请求可能排队。只在整个下载都没有进展时中止。
+  let size = 0, total = 0, sent, timer;
+  const reset = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => controller.abort(), 30000);
+  };
+  async function part(start, end) {
+    const headers = split ? {Range: `bytes=${start}-${end}`} : {};
+    const r = await fetch(start ? url + '&part=' + start : url, {cache: 'no-store', signal: controller.signal, headers});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    if (!start) sent = Date.parse(r.headers.get('Last-Modified') || '');
+    if (r.status === 206) {
+      const range = r.headers.get('Content-Range') || '';
+      if (!start) total = Number(range.split('/')[1]);
+      end = Math.min(end, total - 1);
+      if (!split || !Number.isSafeInteger(total) || total < 1 || range !== `bytes ${start}-${end}/${total}`) throw new Error('format');
+    } else {
+      if (start) throw new Error('old');
+      if (!r.headers.get('Content-Encoding')) total = Number(r.headers.get('Content-Length'));
+    }
+    reset();
+    if (!r.body?.getReader) return r.blob();
+    const reader = r.body.getReader(), chunks = [];
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      reset();
+      chunks.push(value);
+      size += value.byteLength;
+      if (progress) progress(`已下载 ${total ? Math.floor(size * 100 / total) + '%' : (size / 1e6).toFixed(1) + ' MB'}`);
+    }
+    const blob = new Blob(chunks);
+    if (r.status === 206 && blob.size !== end - start + 1) throw new Error('format');
+    return blob;
+  }
+  reset();
+  try {
+    // 首段确认站点支持 Range。返回整包时直接使用，仍由原流程核对版本和完整性。
+    const first = await part(0, 131071), parts = [first];
+    if (split && first.size < total) {
+      const step = Math.ceil((total - first.size) / 3), rest = [];
+      for (let i = first.size; i < total; i += step) rest.push(part(i, i + step - 1));
+      parts.push(...await Promise.all(rest));
+    }
+    return {box: await new Response(new Blob(parts)).json(), sent};
+  } catch (e) {
+    if (controller.signal.aborted) throw new Error('stalled');
+    controller.abort();
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+
+async function fetchBox(name = 'data.json', revision = '', progress) {
+  const url = name + '?' + (revision ? 'v=' + encodeURIComponent(revision) : Date.now());
+  const split = ['page-发现.json', 'page-个股分析.json'].includes(name);
+  const {box, sent} = await downloadBox(url, split, progress);
   const isB64 = s => typeof s === 'string' && s.length % 4 === 0 && /^[A-Za-z0-9+\/]+={0,2}$/.test(s);
   if (!box || box.v !== 1 || !(Number.isInteger(box.iter) && box.iter > 0) || ![undefined, 'gzip'].includes(box.z) ||
       !['salt', 'nonce', 'data', 'tag'].every(k => isB64(box[k]))) throw new Error('format');
-  box.sent = Date.parse(r.headers.get('Last-Modified') || '');     // 网站部署这一版的时间；没有这个头是 NaN
+  box.sent = sent;
   return box;
 }
 
 function dataWhy(e) {
+  if (e?.message === 'stalled') return '连续 30 秒没有收到数据，请检查网络后重试';
   if (e && /^HTTP /.test(e.message)) return 'data.json 取不到（' + e.message + '）';
   if (e instanceof SyntaxError || (e && e.message === 'format')) return 'data.json 的格式不对';
   return '连不上网站，取不到 data.json';
@@ -3731,22 +3788,27 @@ function sharedLoad(id, load) {
   return pageLoads.get(id);
 }
 
-async function openPageBox(box, key, tag) {
+async function openPageBox(box, key, tag, progress) {
   if (key !== S.key || box.salt + '/' + box.iter !== S.keyFor || (tag && box.tag !== tag)) throw new Error('old');
-  const got = await unseal(box, key);
+  const got = await unseal(box, key, progress);
   if (!got) throw new Error('tag');
   return got;
 }
 
 async function readPage(v, tag, key) {
   const name = 'page-' + v + '.json', url = name + '?v=' + encodeURIComponent(tag);
+  const progress = text => {
+    if (key !== S.key || pageIndex?.tags?.[v] !== tag || viewName() !== v || !$('view-f').hidden) return;
+    const msg = $('view-msg'), next = `${v} · ${text}。可先切回简报。`;
+    if (msg.textContent !== next) msg.textContent = next;
+  };
   let cache;
   try {
     cache = await caches.open('ashare-pages-v1');
     const hit = await cache.match(url);
-    if (hit) return await openPageBox(await hit.json(), key, tag);
+    if (hit) return await openPageBox(await hit.json(), key, tag, progress);
   } catch (e) { /* 缓存不可用或损坏，重新取密文 */ }
-  const box = await fetchBox(name, tag), got = await openPageBox(box, key, tag);
+  const box = await fetchBox(name, tag, progress), got = await openPageBox(box, key, tag, progress);
   if (!got.pages || typeof got.pages[v] !== 'string') throw new Error('format');
   if (cache && key === S.key && pageIndex?.tags?.[v] === tag) {
     try {
@@ -3760,7 +3822,7 @@ async function readPage(v, tag, key) {
   return got;
 }
 
-async function getPages(v) {
+async function getPages(v, expectedTag) {
   const key = S.key, version = S.data?.pages_v;
   if (!version) return {};
   const current = () => key === S.key && version === S.data?.pages_v;
@@ -3783,6 +3845,7 @@ async function getPages(v) {
   }
   if (pageIndex.pages) return pageIndex.pages;
   const tag = pageIndex.tags[v];
+  if (expectedTag && expectedTag !== tag) throw new Error('old');
   if (!tag) return {};
   if (S.pages?.[v]?.tag === tag) return S.pages[v].pages;
   const got = await sharedLoad(v + '/' + tag, () => readPage(v, tag, key));
@@ -3828,7 +3891,7 @@ async function route() {
     msg.innerHTML = esc(text) + ' <button type="button" class="btn" id="view-retry">再试一次</button>';
   };
   // 有旧内容时先留着，取到新版再换；没有才显示「正在取」
-  if (S.view !== v) { frame(false); msg.textContent = `正在打开${v}…` + (['发现','个股分析'].includes(v) ? ' 首次需下载并解密全市场行情，可先切换栏目。' : ''); }
+  if (S.view !== v) { frame(false); msg.textContent = `正在打开${v}… 可先切回简报。`; }
   const key = S.key, version = S.data?.pages_v;
   const current = () => S.ready && key === S.key && viewName() === v && version === S.data?.pages_v;
   let pages;
