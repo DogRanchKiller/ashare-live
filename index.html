@@ -205,7 +205,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:6px}
 .side-toc a:hover{background:var(--fill2);text-decoration:none}
 .side-toc a[aria-current=location]{background:var(--fill);font-weight:600}
 main [id]{scroll-margin-top:64px}
-@media (min-width:1240px),(min-width:800px) and (hover:hover) and (pointer:fine){
+@media (min-width:800px){
 body{padding-left:var(--side)}
 .site{position:fixed;top:0;bottom:0;left:0;width:var(--side);overflow-y:auto;scrollbar-width:thin;background:#0d0d0f;border:0;border-right:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
 .site-in{display:block;height:auto;max-width:none;padding:26px 12px 28px}
@@ -219,7 +219,7 @@ body{padding-left:var(--side)}
 .side-toc a{padding:5px 10px;border-radius:6px;color:var(--text3);font-size:12.5px}
 .side-toc a[aria-current=location]{background:var(--fill2);color:var(--text);font-weight:600}
 main [id]{scroll-margin-top:24px}}
-.embed .local{display:none}
+.embed .local{display:none!important}
 .gray{color:var(--text2)}
 .lt{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:18px}
 .tabs{display:inline-flex;gap:2px;padding:2px;background:var(--fill2);border-radius:9px;max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -496,6 +496,10 @@ dialog.adv{width:min(640px,calc(100vw - 32px))}
 .doc ul{padding-left:20px}
 .doc .tbl{margin:12px 0}
 .doc td.name,.doc th.name{white-space:normal;min-width:7em;max-width:22em}
+.doc .audit-checks :is(th,td){text-align:left;vertical-align:top}
+.doc .audit-checks :is(th,td):last-child{width:100%;white-space:normal;overflow-wrap:anywhere}
+.doc:has(.audit-checks)>.fold>p{margin:8px 0;max-width:46em;overflow-wrap:anywhere}
+.doc:has(.audit-checks)>.fold>p:has(>b:only-child){margin-top:20px}
 @media (max-width:759px){.brand{display:none}}
 @media (max-width:1000px){.two{grid-template-columns:1fr}}
 @media (max-width:640px){
@@ -800,13 +804,14 @@ dialog.card::backdrop{background:rgba(0,0,0,.28)}
 .pplot .ya{background:rgba(255,255,255,.9)}
 .pchart polyline.mirror{stroke:#8944ab}.pchart polyline.hs300{stroke:#8f6f00}
 .legend i.mirror{background:#8944ab}.legend i.hs300{background:#8f6f00}}
-@media (prefers-color-scheme:light) and (min-width:1240px),(prefers-color-scheme:light) and (min-width:800px) and (hover:hover) and (pointer:fine){
+@media (prefers-color-scheme:light) and (min-width:800px){
 .site{background:#ececf1}
 .views a[aria-current=page]{box-shadow:none}
 .side-toc{background:none;box-shadow:none}}
 
 .wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
-@media (max-width:1239px){.site-in{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+@media (max-width:799px){.site-in{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+@media (min-width:800px) and (max-width:1239px) and (pointer:coarse){:root{--side:184px}.wrap{padding-inline:20px}}
 @media (max-width:640px){
 :root{--tab:50px}
 body{padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom,0px))}
@@ -827,7 +832,7 @@ font-size:11px;font-weight:500;line-height:1.1;-webkit-tap-highlight-color:trans
 @media (max-width:640px) and (prefers-color-scheme:light){
 .site{background:rgba(242,242,247,.94)}
 .views{background:rgba(249,249,250,.86)}}
-@media (min-width:1240px),(min-width:800px) and (hover:hover) and (pointer:fine){
+@media (min-width:800px){
 .views a{gap:10px}
 .views a::before{content:"";flex:none;width:18px;height:18px;background:var(--accent);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}}
 
@@ -840,6 +845,10 @@ font-size:11px;font-weight:500;line-height:1.1;-webkit-tap-highlight-color:trans
 .views a[data-v="发现"]{--tile:#147992}
 .views a[data-v="个股分析"]{--tile:#7551bd}
 .views a[data-v="决策"]{--tile:#4260bd}
+.views a[data-v="行情问答"]{--tile:#147992}
+.views a[data-v="消息中心"]{--tile:#0066cc}
+.views a[data-v="盘中跟踪"]{--tile:#5e5ce6}
+.views a[data-v="自动运行"]{--tile:#018578}
 @media (min-width:641px) and (hover:hover) and (pointer:fine){
 html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.26) transparent}
 .tbl,.hchart,.site,.side-toc{scrollbar-width:thin}
@@ -929,7 +938,7 @@ html{scrollbar-color:rgba(0,0,0,.26) transparent}
 .more-views summary::before{font-size:17px;line-height:24px}
 .tool-list{top:auto;bottom:calc(100% + 8px);right:max(10px,env(safe-area-inset-right));max-height:calc(100dvh - 130px - env(safe-area-inset-bottom))}
 .site .side-toc a{padding-block:12px}}
-@media (min-width:1240px),(min-width:800px) and (hover:hover) and (pointer:fine){
+@media (min-width:800px){
 .site .brand{font-size:16px;margin:0 10px 16px}
 .site .views>a,.more-views summary,.site .tool-list a{justify-content:flex-start;min-height:36px;gap:10px;padding:7px 8px;font-size:14px}
 .more-views summary{border-radius:var(--r2)}
@@ -963,6 +972,25 @@ html{scrollbar-color:rgba(0,0,0,.26) transparent}
 .site .brand{font-size:15px}
 .site .views>a,.more-views summary{font-size:12px}
 html{scroll-padding-bottom:calc(var(--tab) + 8px + env(safe-area-inset-bottom,0px))}}
+.skip-content{position:fixed;z-index:1000;top:8px;left:12px;padding:10px 16px;background:var(--panel);color:var(--accent);border:1px solid var(--line2);border-radius:var(--r2);font:inherit}
+.skip-content:not(:focus){transform:translateY(-160%)}
+.wrap :is(.hist a,.note a),.hist-wrap p a,.wrap footer a,#rules a[data-v],.desk :is(p,td,li) a,dialog.card a{display:inline-flex;align-items:center;min-height:28px}
+.wrap .hist a{min-width:36px;justify-content:center}
+.wrap :is(th,td){font-variant-numeric:tabular-nums}
+.wrap .tbl[data-kb]{overscroll-behavior-inline:contain;scrollbar-color:var(--text3) transparent}
+.wrap .tbl[data-kb]:focus-visible{outline:2px solid var(--accent)}
+dialog.card{overscroll-behavior:contain;scroll-padding-block:74px 18px}
+dialog.card .card-top{position:sticky;top:0;z-index:4;background:var(--panel);padding-block:8px}
+@media (pointer:coarse){
+.site :is(.views>a,.tool-list a,.side-toc a,.more-views summary,.toc-btn),.wrap :is(.pick-hit,.stock-name,.all-columns,.check,.more,summary,.actions a,.hist a,.note a,footer a),.hist-wrap p a,#rules a[data-v],.desk :is(p,td,li) a,dialog.card :is(.more,a,.x){min-height:44px}
+.wrap :is(.pick-hit,.hist a),dialog.card .x{min-width:44px}
+.wrap :is(.all-columns,.check){align-items:center}
+.wrap :is(input[type=search],input[type=number],input[type=text],textarea,select){font-size:16px}
+}
+.views a[data-v="行情问答"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20d%3D%27M3%204h18v13H10l-5%204v-4H3zM7%209h10m-10%204h6%27/%3E%3C/svg%3E")}
+.views a[data-v="盘中跟踪"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20d%3D%27M2%2012h5l3-8%204%2016%203-8h5%27/%3E%3C/svg%3E")}
+.views a[data-v="消息中心"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20d%3D%27M5%2011a7%207%200%200%201%2014%200v3l2%203H3l2-3zM10%2020q2%202%204%200%27/%3E%3C/svg%3E")}
+.views a[data-v="自动运行"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M7%2012l4%204%206-8%27/%3E%3C/g%3E%3C/svg%3E")}
 .views a[data-v="个股分析"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20d%3D%27M5%208v12M12%203v14M19%206v14M3%2011h4v5H3zM10%206h4v7h-4zM17%2010h4v6h-4z%27/%3E%3C/svg%3E")}
 .views a[data-v="复盘"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7.5%202.5h9A2.5%202.5%200%200%201%2019%205v14a2.5%202.5%200%200%201-2.5%202.5h-9A2.5%202.5%200%200%201%205%2019V5a2.5%202.5%200%200%201%202.5-2.5zM8.5%207.2h7v1.7h-7zm0%204h7v1.7h-7zm0%204h4.5v1.7H8.5z%27/%3E%3C/svg%3E")}
 .views a[data-v="明日"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%277.6%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%272.8%27/%3E%3Cpath%20d%3D%27M12%201.8v3.4M12%2018.8v3.4M1.8%2012h3.4M18.8%2012h3.4%27/%3E%3C/g%3E%3C/svg%3E")}
@@ -1229,8 +1257,9 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
   extra.className = 'more-views';
   extra.innerHTML = '<summary>更多</summary><div class="tool-list"></div>';
   const tools = extra.lastElementChild;
-  const names = {个股分析:'个股分析', 明日:'明日候选', 决策:'投资决策', 模拟:'模拟账户', 体检:'名单体检', 规则:'规则实验', 因子:'因子研究'};
-  const wide = matchMedia('(min-width:1240px),(min-width:800px) and (hover:hover) and (pointer:fine)');
+  const names = {个股分析:'个股分析', 行情问答:'行情问答', 盘中跟踪:'盘中跟踪', 消息中心:'消息中心', 自动运行:'自动运行',
+    明日:'明日候选', 决策:'投资决策', 模拟:'模拟账户', 体检:'名单体检', 规则:'规则实验', 因子:'因子研究'};
+  const wide = matchMedia('(min-width:800px)');
   function group() {
     for (const link of views.querySelectorAll(':scope > a')) {
       const name = names[link.dataset.v];
@@ -1261,13 +1290,29 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
     if (e.relatedTarget && !extra.contains(e.relatedTarget) && !wide.matches) extra.open = false;
   });
   const page = views.querySelector('[aria-current=page]')?.dataset.v;
+  const main = document.querySelector('main');
+  if (main) {
+    const skip = document.createElement('button');
+    skip.className = 'skip-content';
+    skip.textContent = '跳到正文';
+    skip.onclick = () => {
+      const content = main.hidden ? document.getElementById('view') : main;
+      content.tabIndex = -1;
+      content.focus();
+    };
+    nav.before(skip);
+  }
   // 手机上滚过标题后，顶栏仍能辨认当前栏目，尤其是从「更多」打开的页面。
   const brand = nav.querySelector('.brand'), phone = matchMedia('(max-width:640px)');
   if (brand && page) {
     const title = brand.textContent;
-    const label = () => { brand.textContent = phone.matches ? `${title} · ${names[page] || page}` : title; };
+    const label = () => {
+      const current = views.querySelector('[aria-current=page]')?.dataset.v || page;
+      brand.textContent = phone.matches ? `${title} · ${names[current] || current}` : title;
+    };
     label();
     phone.addEventListener('change', label);
+    new MutationObserver(label).observe(views, {subtree:true, attributes:true, attributeFilter:['aria-current']});
   }
   if (!box) return;
   const secondary = {
@@ -1871,7 +1916,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "17e0e2ad67da"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "e16a1972d1d1"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -3134,6 +3179,7 @@ if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(chart)
 // —— 线上版：data.json 用密码加密（online.seal），这里一步步对着解开 ——
 const UTF8 = new TextEncoder(), KEY_STORE = 'ashare-live-key';
 function b64(s) {
+  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s);
   const text = atob(s), bytes = new Uint8Array(text.length);
   for (let i = 0; i < bytes.length; i++) bytes[i] = text.charCodeAt(i);
   return bytes;
@@ -3414,7 +3460,7 @@ async function route() {
     msg.innerHTML = esc(text) + ' <button type="button" class="btn" id="view-retry">再试一次</button>';
   };
   // 有旧内容时先留着，取到新版再换；没有才显示「正在取」
-  if (S.view !== v) { frame(false); msg.textContent = '正在取「' + v + '」…'; }
+  if (S.view !== v) { frame(false); msg.textContent = `正在打开${v}…` + (['发现','个股分析'].includes(v) ? ' 首次需下载并解密全市场行情，可先切换栏目。' : ''); }
   const key = S.key, version = S.data?.pages_v;
   const current = () => S.ready && key === S.key && viewName() === v && version === S.data?.pages_v;
   let pages;
@@ -3423,7 +3469,7 @@ async function route() {
   } catch (e) {
     if (!current()) return;
     if (e.message === 'old' && !S.dataBusy) await reloadData();
-    if (current()) fail(pagesWhy(e) + '。');
+    if (current()) fail(window.navigator?.onLine === false ? '网络已断开，恢复连接后会自动重试。' : pagesWhy(e) + '。');
     return;
   }
   if (!current()) return;
@@ -3455,6 +3501,11 @@ if (CFG.online) {
     }
   });
   addEventListener('hashchange', () => { if (S.ready) route(); });
+  addEventListener('online', async () => {
+    if (!S.ready || !$('view-retry')) return;
+    await reloadData();
+    if ($('view-retry') && S.ready) route();
+  });
   $('view').addEventListener('click', e => {
     if (e.target.id === 'view-retry') { S.pagesStale = true; route(); }
   });
