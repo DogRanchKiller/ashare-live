@@ -1066,13 +1066,42 @@ dialog.card .card-top{position:sticky;top:0;z-index:4;background:var(--panel);pa
 body:has(#gate:not([hidden])){padding:0}
 body:has(#gate:not([hidden])) :is(.site,#main>.top){display:none}
 #main:has(#gate:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr);min-height:85dvh;place-items:center}
-#main .gate{width:100%;padding:26px;border:1px solid var(--line);margin:0}
-#main .gate h2{font-size:23px}
+#main .gate{width:100%;max-width:408px;padding:32px 24px 24px;border:1px solid var(--line);margin:0;text-align:center;border-radius:22px}
+#main .gate h2{display:block;font-size:25px;margin:12px 0 4px}
+#main .gate-icon{color:var(--pri)}
+#main .gate .muted{font-size:14px;color:var(--text2)}
+#main .gate small{display:block;color:var(--text2);font-size:12px;margin-top:16px}
+#main .gate-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:24px 0 0}
+#main .gate-row>*{border-radius:11px;padding:12px 14px}
+#main .gate .btn{background:var(--pri);color:var(--on-pri);font-weight:600}
 #main .gate input,#main .gate button{min-height:44px;font-size:16px}
 #main .gate-msg:empty{display:none}
 #app h2{margin-bottom:10px}
-#brief{margin-top:12px}
-#brief-lead{font-size:16px;margin:0 0 16px;line-height:1.65}
+#opening,.view-msg:not(:empty){display:grid;justify-items:center;gap:16px;padding:clamp(40px,18vh,180px) 20px 20px;color:var(--text2)}
+body:has(#opening:not([hidden])) :is(.site,#main>.top){display:none}
+#opening .btn,.view-msg .btn,#sync .btn{margin:0;min-height:44px}
+#sync{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:var(--mid-bg);border-radius:var(--r);font-size:13px;margin-top:10px}
+#brief{margin-top:18px}
+#brief-lead{font-size:14px;color:var(--text2);margin:10px 2px 16px;line-height:1.55}
+#brief-lead:empty,.brief-overview:has(#breadth[hidden]):has(#brief-lead:empty):has(#brief-alert:empty){display:none}
+#breadth{border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.breadth-label{font-size:13px;font-weight:550;margin-bottom:12px}
+.breadth-counts{display:grid;grid-template-columns:repeat(3,1fr);color:var(--text2);font-size:13px}
+.breadth-counts strong{display:block;font-size:clamp(22px,6.4vw,29px);line-height:1.35;font-weight:630;letter-spacing:-.03em;color:var(--text)}
+.breadth-counts .up{color:var(--up)}.breadth-counts .down{color:var(--down)}
+.breadth-counts>div:nth-child(2){text-align:center}.breadth-counts>div:last-child{text-align:right}
+.breadth-bar{display:flex;height:6px;border-radius:4px;overflow:hidden;gap:2px;margin-top:14px}
+.breadth-bar i{background:var(--up)}.breadth-bar::after{content:'';background:var(--down);flex:1}
+.breadth-detail{display:none}
+#brief .sector-list h2{margin:0 0 10px;font-size:19px;font-weight:620}
+#brief .sector-list{min-width:0}
+@media(min-width:1060px){
+ #brief{display:grid;grid-template-columns:minmax(284px,2fr) minmax(400px,3fr);gap:24px;align-items:start}
+ #breadth{padding:20px} .breadth-counts strong{font-size:25px}
+ .breadth-detail{display:block;margin:22px 0 0}
+ .breadth-detail div{display:flex;justify-content:space-between;font-size:14px;padding:12px 0;border-top:1px solid var(--hair)}
+ .breadth-detail dt{color:var(--text2)}.breadth-detail dd{margin:0;font-weight:560}
+}
 #brief-alert:not(:empty){padding:10px 14px;margin:0 0 16px;background:var(--mid-bg);border-radius:var(--r);font-size:14px}
 #brief-alert p{margin:3px 0}
 #brief-alert summary{cursor:pointer;line-height:44px}
@@ -1085,6 +1114,10 @@ body:has(#gate:not([hidden])) :is(.site,#main>.top){display:none}
 #brief-groups summary{display:flex;align-items:center;gap:10px;min-height:51px;list-style:none;cursor:pointer}
 #brief-groups summary::-webkit-details-marker{display:none}
 #brief-groups summary strong{font-weight:560;margin-right:auto}
+#brief-groups{counter-reset:industry}
+#brief-groups summary::before{counter-increment:industry;content:counter(industry,decimal-leading-zero);color:var(--text3);font-size:12px;font-weight:500}
+#brief-groups details[open] summary::before{color:var(--accent)}
+#brief-groups details[open] .brief-stock{padding-left:24px}
 #brief-groups summary span,.brief-stock small,.brief-stock p{font-size:13px;color:var(--text2);font-weight:400}
 #brief-groups summary b{white-space:nowrap;font-size:14px;font-weight:500;color:var(--accent)}
 #brief-groups summary::after{content:'';width:7px;height:7px;flex:none;border:solid var(--text3);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:3px}
@@ -1096,7 +1129,7 @@ body:has(#gate:not([hidden])) :is(.site,#main>.top){display:none}
 .brief-stock p{margin:0;flex-basis:100%}
 #brief #brief-more{display:block;color:var(--accent);font-size:14px;width:100%}
 #brief #brief-more:not([hidden])+#brief-rule{margin-top:0}
-@media(max-width:480px){.brief-tabs{font-size:13px}#brief-groups{padding:0 12px}.brief-stock{padding-left:6px}#brief-lead{font-size:15px}}
+@media(max-width:480px){.brief-tabs{font-size:13px}#brief-groups{padding:0 12px}.brief-stock{padding-left:6px}#main #brief-title{font-size:26px}#main .top .meta{margin:0;font-size:12px;color:var(--text2)}#status .btn{min-height:44px}}
 @media(max-width:350px){.brief-tabs{grid-template-columns:repeat(2,1fr)}}
 #app .close-stats{padding:16px 18px}
 .close-links{display:flex;justify-content:space-between;padding:0 18px;font-size:14px}
@@ -1259,13 +1292,20 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
 <nav class="site" aria-label="栏目"><div class="site-in"><p class="brand">沪深主板</p><p class="side-h">日常</p><div class="views"><a href="#v=复盘" data-v="复盘">复盘</a><a href="#v=盘中" data-v="盘中" aria-current=page>盘中</a><a href="#v=发现" data-v="发现">发现</a><a href="#v=历史" data-v="历史">历史</a><a href="#v=个股分析" data-v="个股分析">个股分析</a><a href="#v=模拟" data-v="模拟">模拟</a><a href="#v=体检" data-v="体检">体检</a><a href="#v=规则" data-v="规则">规则</a><a href="#v=因子" data-v="因子">因子</a></div><button type="button" class="toc-btn" aria-expanded="false" aria-controls="side-toc">本页</button><div class="side-toc" id="side-toc"><p class="side-h">本页</p><a href="#brief">行业观察</a><a href="#now">现在的盘面</a><a href="#comments">点评</a><a href="#flow">主板主力资金</a><a href="#pools">涨停和炸板</a><a href="#list">名单股</a><a href="#links">数据链路</a><a href="#notes">说明</a></div></div></nav>
 <main class="wrap" id="main">
 <header class="top"><div><h1 id="brief-title">每日简报</h1></div><p class="meta"><span id="made"></span></p></header>
-<form id="gate" class="panel gate" hidden><h2>沪深主板</h2>
-<p class="muted">输入密码查看盘中行情和复盘。解锁后这台设备会记住。</p>
-<label for="pw" class="sr">密码</label><div class="gate-row"><input id="pw" type="password" autocomplete="current-password" required>
-<button type="submit" id="pw-go" class="btn">打开</button></div><p id="gate-msg" class="gate-msg" role="alert"></p></form>
+<div id="opening" role="status"><span id="opening-text">正在打开简报…</span>
+<button type="button" class="btn" id="opening-retry" hidden>重新连接</button></div>
+<form id="gate" class="panel gate" hidden>
+<svg class="gate-icon" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="currentColor"/>
+<path d="M12 37 23 25 31 31 44 16 M33 16H44V27" fill="none" stroke="var(--on-pri)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>
+<h2>沪深主板</h2><p class="muted">解锁后查看每日简报、行情与复盘</p>
+<label for="pw" class="sr">访问密码</label><div class="gate-row"><input id="pw" type="password" placeholder="访问密码" autocomplete="current-password" required>
+<button type="submit" id="pw-go" class="btn">打开简报</button></div><p id="gate-msg" class="gate-msg" role="alert"></p>
+<small>这台设备会记住密码，回访时可先看已保存的简报。</small></form>
 <div id="app" hidden>
-<section id="brief" aria-label="每日简报" hidden>
-<p id="brief-lead"></p><div id="brief-alert" role="status"></div>
+<div id="sync" hidden><span id="sync-state" role="status"></span><button id="sync-retry" type="button" class="btn" hidden>重试</button></div><section id="brief" aria-label="每日简报" hidden>
+<div class="brief-overview"><div id="breadth" class="panel" hidden></div>
+<p id="brief-lead"></p><div id="brief-alert" role="status"></div></div>
+<div class="sector-list"><h2>行业观察</h2>
 <div class="brief-tabs" role="group" aria-label="观察方向">
 <button type="button" data-kind="short" aria-pressed="true">短线强势</button>
 <button type="button" data-kind="pull" aria-pressed="false">回调突破</button>
@@ -1273,7 +1313,7 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
 <button type="button" data-kind="value" aria-pressed="false">中长期价值</button></div>
 <p id="brief-count"></p><div class="panel" id="brief-groups"></div>
 <button type="button" id="brief-more" aria-expanded="false" aria-controls="brief-groups" hidden></button>
-<p id="brief-rule"></p></section>
+<p id="brief-rule"></p></div></section>
 <div id="status" class="status idle"><span class="dot" aria-hidden="true"></span><span id="status-text">正在取数…</span>
 <span id="status-at" class="at"></span><button type="button" id="refresh" class="btn">现在刷新</button><ul id="status-errs" hidden></ul></div>
 <noscript><p class="warn">这个页面要在浏览器里开着 JavaScript 才能取数。</p></noscript>
@@ -2013,7 +2053,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "2dd3b952d0a5"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "0def041095c3"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -3217,8 +3257,17 @@ function render() {
   const d = S.data;
   // 线上版另写这一版几点更新（GitHub Pages 给的 Last-Modified）：名单、点评是哪天的，和网站最近一次更新分开看
   const made = d?.brief && d.made?.startsWith(d.day.slice(5) + ' ') ? d.made.slice(6) : d?.made;
+  const published = CFG.online && S.sent > 0;
+  const sameDay = d?.brief && published && bj(S.sent).day === d.day;
   $('made').textContent = [d && d.day ? '名单 ' + md(d.day) + (made ? ' · 生成于 ' + made : '') : '',
-                           CFG.online && S.sent > 0 ? '线上这一版 ' + stamp(S.sent) + ' 更新' : ''].filter(Boolean).join(' · ');
+                           sameDay ? '更新于 ' + hm(S.sent) : published ? '线上这一版 ' + stamp(S.sent) + ' 更新' : ''].filter(Boolean).join(' · ');
+  if (CFG.online) {
+    const offline = window.navigator?.onLine === false;
+    $('sync').hidden = !S.cached && !S.dataError && !offline;
+    $('sync-state').textContent = (offline ? '当前离线' : S.dataError ? '更新失败' : '正在更新') +
+      ` · 显示 ${d?.day || ''} 保存的简报`;
+    $('sync-retry').hidden = !S.dataError && !offline;
+  }
   statusBox();
   briefView();
   judgeBox();
@@ -3339,7 +3388,7 @@ function toggleFollow(codes, code) {
 const briefView = (() => {
   const root = $('brief'), box = $('brief-groups'), more = $('brief-more');
   const labels = Object.fromEntries(LISTS), events = new Map(), bids = new Map();
-  let kind = 'short', source, day, expanded = false, lastAlert = '', lastQuote = 0;
+  let kind = 'short', source, day, expanded = false, lastAlert = '', lastQuote = 0, lastBreadth = '';
 
   function basis(row) {
     const x = row.basis[0];
@@ -3509,12 +3558,25 @@ const briefView = (() => {
     const items = b.groups[kind], rows = items.flatMap(g => g.rows), count = rows.length;
     const saved = rows.filter(r => bids.has(r.code)), valid = rows.filter(r => live.has(r.code));
     const last = own(b.day), num = x => Number.isFinite(x) ? x : '—';
-    let lead = `上涨 ${num(b.up)} 家，下跌 ${num(b.down)} 家，涨停 ${num(last?.zt)} 家。`;
+    const breadth = $('breadth');
+    breadth.hidden = target && (pre || active || p === 'lunch');
+    if (!breadth.hidden) {
+      const split = Number.isFinite(b.up) && Number.isFinite(b.down) && b.up + b.down > 0;
+      const stats = [['上涨', b.up, 'up'], ['下跌', b.down, 'down'], ['涨停', last?.zt, '']];
+      const html = `<div class="breadth-label">${md(b.day)} 收盘 · 家数</div><div class="breadth-counts">` +
+        stats.map(([label, n, color]) => `<div>${label}<strong class="${color}">${num(n).toLocaleString('zh-CN')}</strong></div>`).join('') + '</div>' +
+        (split ? `<div class="breadth-bar" aria-hidden="true"><i style="width:${100 * b.up / (b.up + b.down)}%"></i></div>` : '') +
+        `<dl class="breadth-detail"><div><dt>炸板</dt><dd>${num(last?.zb)} 家</dd></div>` +
+        `<div><dt>炸板率</dt><dd>${Number.isFinite(last?.zb_rate) ? (100 * last.zb_rate).toFixed(1) + '%' : '—'}</dd></div>` +
+        `<div><dt>跌停</dt><dd>${num(last?.dt)} 家</dd></div></dl>`;
+      if (lastBreadth !== html) { breadth.innerHTML = html; lastBreadth = html; }
+    }
+    let lead = '';
     if (pre) lead = saved.length ? `竞价可比 ${saved.length}/${count} 只，${saved.filter(r => bids.get(r.code) > 0).length} 只高开。` : '等待今天的有效竞价，先看上次收盘依据。';
     else if (active) lead = `${valid.length ? `${hm(q.at)} 报价 ${valid.length}/${count} 只，${valid.filter(r => live.get(r.code).pct > 0).length} 只上涨。` : '暂无有效实时报价。'}${saved.length ? `竞价可比 ${saved.length} 只。` : ''}` +
       (kind === 'trend' || kind === 'value' ? (CFG.online ? '实时行情仅覆盖四榜。' : '实时行情仅覆盖四榜及本机关注、持仓。') : '');
     else if (target) lead = p === 'lunch' ? '午休中，13:00 继续跟踪。' : '今日已收盘，等待新的收盘简报。';
-    else if (b.target && day < b.target) lead += ` ${md(b.target)} 看竞价。`;
+    else if (b.target && day < b.target) lead = `${md(b.target)} 看竞价`;
     $('brief-lead').textContent = lead;
     for (const el of box.querySelectorAll('[data-sector]')) {
       const members = items[+el.dataset.sector].rows;
@@ -3674,17 +3736,29 @@ async function fetchBox(name = 'data.json', revision = '', progress) {
 }
 
 function dataWhy(e) {
+  if (window.navigator?.onLine === false) return '当前离线，连接恢复后会自动更新';
+  if (e?.message === 'gzip') return '请使用支持解压的浏览器（iPhone 需 iOS 16.4 或以上）';
   if (e?.message === 'stalled') return '连续 30 秒没有收到数据，请检查网络后重试';
   if (e && /^HTTP /.test(e.message)) return 'data.json 取不到（' + e.message + '）';
   if (e instanceof SyntaxError || (e && e.message === 'format')) return 'data.json 的格式不对';
   return '连不上网站，取不到 data.json';
 }
 
-function take(box, data) {
+// 保存已通过校验的密文。入口和索引各保留一份，回访仍须解密核验。
+async function cachedBox(name, box) {
+  try {
+    const store = await caches.open('ashare-brief-v1');
+    if (box) await store.put(name, new Response(JSON.stringify(box)));
+    else return await (await store.match(name))?.json();
+  } catch (e) { /* 无痕模式或空间不足时直接联网 */ }
+}
+
+function take(box, data, cached = false) {
   const codes = d => d && Array.isArray(d.lists) ? d.lists.map(r => r.code).join() : '';
   const changed = S.ready && codes(S.data) !== codes(data);
   const pagesChanged = !S.data || S.data.pages_v !== data.pages_v;   // pages_v：pages.json 内容的摘要
-  Object.assign(S, {box, data, dataError: '', sent: box.sent});
+  Object.assign(S, {box, data, dataError: '', sent: box.sent, cached});
+  if (!cached) cachedBox('data.json', box);
   if (pagesChanged) S.pagesStale = true;
   if (changed) autoRun('quotes');   // 换名单也遵守交易时段和上一轮安排的取数间隔
   if (S.ready && pagesChanged && viewName() !== '盘中') route();
@@ -3692,6 +3766,7 @@ function take(box, data) {
 
 // 密码换过、或者记住的密钥解不开时回到密码框
 function gate(msg) {
+  $('opening').hidden = true;
   if ($('book').open) $('book').close();
   Object.assign(S, {ready: false, key: null, keyFor: '', box: null, data: null, pages: null, view: ''});
   pageIndex = null;
@@ -3712,7 +3787,7 @@ async function loadData() {
     const box = await fetchBox();
     if (S.keyFor !== box.salt + '/' + box.iter) { gate('密码换过了，请输入新密码。'); return false; }
     if (S.box && ['data', 'nonce', 'tag'].every(k => box[k] === S.box[k])) {
-      Object.assign(S, {dataError: '', sent: box.sent});
+      Object.assign(S, {dataError: '', sent: box.sent, cached: false});
       return true;
     }
     const data = await unseal(box, S.key);
@@ -3720,7 +3795,7 @@ async function loadData() {
     else if (S.box) S.dataError = '新的 data.json 校验不过，先用之前的';
     else { gate('记住的密码解不开，请重新输入。'); return false; }
   } catch (e) {
-    S.dataError = dataWhy(e) + '，' + hm(Date.now() + dataEvery(Date.now())) + ' 自动再试';
+    S.dataError = dataWhy(e) + (window.navigator?.onLine === false ? '' : '，' + hm(Date.now() + dataEvery(Date.now())) + ' 自动再试');
   }
   return true;
 }
@@ -3730,7 +3805,12 @@ async function reloadData() {
   S.dataBusy = true;
   const ok = await loadData();
   S.dataBusy = false;
-  if (ok) render();
+  if (ok && S.ready) render();
+  else if (ok && S.data) start();
+  else if (ok) {
+    $('opening-text').textContent = S.dataError;
+    $('opening-retry').hidden = false;
+  }
 }
 
 // 网站上的页面代码换了新版（data.json 里的 shell 和这一页的 CFG.shell 不一样）：自己重新载入换新，密钥记在本机，不用再输密码。
@@ -3739,7 +3819,7 @@ async function reloadData() {
 const SHELL_TRY = 'ashare-shell-try';
 function upgrade() {
   const want = S.data && S.data.shell, now = bj(Date.now()), p = phase(now);
-  if (!CFG.shell || !want || want === CFG.shell) return;
+  if (S.cached || !CFG.shell || !want || want === CFG.shell) return;
   if (!savedKey()) return;      // 密钥没存住（有的无痕模式存不了）：重新载入会要密码，不换
   const busy = p === 'am' || p === 'pm' || (p === 'pre' && now.min >= 565);
   if (busy && !(Date.now() - S.shownAt < MIN)) return;
@@ -3753,7 +3833,7 @@ function upgrade() {
 
 function start() {
   S.ready = true;
-  if (CFG.online) { $('gate').hidden = true; $('app').hidden = false; route(); }
+  if (CFG.online) { $('opening').hidden = $('gate').hidden = true; $('app').hidden = false; route(); }
   render();
   for (const k in LOADERS) autoRun(k);
   if (!S.timer) S.timer = setInterval(tick, 5e3);
@@ -3828,6 +3908,13 @@ async function getPages(v, expectedTag) {
   const current = () => key === S.key && version === S.data?.pages_v;
   if (pageIndex?.v !== version) {
     const next = await sharedLoad('index/' + version, async () => {
+      const saved = await cachedBox('pages-index.json');
+      if (saved) {
+        try {
+          const index = await openPageBox(saved, key);
+          if (index.v === version && index.tags) return index;
+        } catch (e) { /* 换密或损坏时取线上索引 */ }
+      }
       let box;
       try { box = await fetchBox('pages-index.json'); }
       catch (e) {
@@ -3838,6 +3925,7 @@ async function getPages(v, expectedTag) {
       const index = await openPageBox(box, key);
       if (index.v !== version) throw new Error('old');
       if (!index.tags && !index.pages) throw new Error('format');
+      if (index.tags && current()) cachedBox('pages-index.json', box);
       return index;
     });
     if (!current()) throw new Error('old');
@@ -3932,8 +4020,14 @@ if (CFG.online) {
     }
   });
   addEventListener('hashchange', () => { if (S.ready) route(); });
+  $('opening-retry').addEventListener('click', () => {
+    $('opening-text').textContent = '正在重新连接…';
+    $('opening-retry').hidden = true;
+    reloadData();
+  });
+  $('sync-retry').addEventListener('click', reloadData);
   addEventListener('online', async () => {
-    if (!S.ready || !$('view-retry')) return;
+    if (!S.key || (!S.dataError && !$('view-retry'))) return;
     await reloadData();
     if ($('view-retry') && S.ready) route();
   });
@@ -3957,19 +4051,33 @@ async function boot() {
     $('pw').disabled = $('pw-go').disabled = true;      // 不然输了密码，解密那一步出错会报成「连不上网站」
     return;
   }
+  if (window.navigator?.serviceWorker) {
+    window.navigator.serviceWorker.register('brief-worker.js').catch(() => {});
+  }
   const k = savedKey();
   if (!k) return gate('');
-  Object.assign(S, {key: b64(k.key), keyFor: k.salt + '/' + k.iter});
-  if (await loadData()) start();
+  try { Object.assign(S, {key: b64(k.key), keyFor: k.salt + '/' + k.iter}); }
+  catch (e) { return gate('请重新输入密码。'); }
+  const box = await cachedBox('data.json');
+  if (box && S.keyFor === box.salt + '/' + box.iter) {
+    const data = await unseal(box, S.key).catch(() => null);
+    if (data?.shell === CFG.shell) {
+      take(box, data, true);
+      start();
+    }
+  }
+  await reloadData();
 }
 
 $('gate') && $('gate').addEventListener('submit', async e => {
   e.preventDefault();
   const go = $('pw-go'), msg = $('gate-msg');
   go.disabled = true;
-  msg.textContent = '正在解密…';
+  msg.textContent = '正在连接…';
   try {
-    const box = await fetchBox(), raw = await derive($('pw').value, box.salt, box.iter), data = await unseal(box, raw);
+    const box = await fetchBox('data.json', '', text => { msg.textContent = text; });
+    msg.textContent = '正在解锁…';
+    const raw = await derive($('pw').value, box.salt, box.iter), data = await unseal(box, raw);
     if (!data) {
       msg.textContent = '密码不对。确认没输错的话，可能是网站上的数据文件坏了，过几分钟再试。';
     } else {
@@ -3981,14 +4089,17 @@ $('gate') && $('gate').addEventListener('submit', async e => {
       start();
     }
   } catch (err) {
-    msg.textContent = dataWhy(err) + '，过一会儿再试。';
+    msg.textContent = window.navigator?.onLine === false ? '当前离线，请联网后再次打开。' : dataWhy(err) + '，请重试。';
   }
   go.disabled = false;
 });
 
 boot().catch(e => {
   $('status-text').textContent = '页面出错了：' + e.message;
-  if (CFG.online) $('gate-msg').textContent = '页面出错了：' + e.message;
+  if (CFG.online) {
+    $('opening-text').textContent = '简报未能打开，请重新加载。';
+    $('opening-retry').hidden = false;
+  }
 });
 </script>
 </body>
