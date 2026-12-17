@@ -1,5 +1,5 @@
 // 只加速本目录的主文档。名单、栏目、外部行情继续走页面自己的校验和刷新流程。
-const root = self.registration.scope, version = '40979b3d9eaf';
+const root = self.registration.scope, version = '019862fabc39';
 const index = root + 'index.html', name = 'ashare-shell-' + root;
 self.addEventListener('install', event => event.waitUntil((async () => {
   const matches = async r => r.ok && (await r.clone().text()).includes(`"shell": "${version}"`);
