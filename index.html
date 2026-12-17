@@ -1014,6 +1014,99 @@ dialog.card .card-top{position:sticky;top:0;z-index:4;background:var(--panel);pa
 .views a[data-v="规则"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M3%205.2c2.9-1.4%205.9-1.3%208.1.5v14.1c-2.3-1.5-5.2-1.6-8.1-.5zM21%205.2c-2.9-1.4-5.9-1.3-8.1.5v14.1c2.3-1.5%205.2-1.6%208.1-.5z%27/%3E%3C/svg%3E")}
 .views a[data-v="模拟"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3.5%206h17a2%202%200%200%201%202%202v8a2%202%200%200%201-2%202h-17a2%202%200%200%201-2-2V8a2%202%200%200%201%202-2zM12%209.2a2.8%202.8%200%201%200%200%205.6%202.8%202.8%200%200%200%200-5.6zM5.5%2011a1%201%200%201%200%200%202%201%201%200%200%200%200-2zm13%200a1%201%200%201%200%200%202%201%201%200%200%200%200-2z%27/%3E%3C/svg%3E")}
 .views a[data-v="因子"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.5%27%20stroke-linecap%3D%27round%27%20d%3D%27M5%2019V9M12%2019V4M19%2019v-6%27/%3E%3C/svg%3E")}
+/* 轻量入口、完整报告和本机单页共用同一组暮光颜色。 */
+:root{--tw-bg:#1d2130;--tw-card:#2b3146;--tw-ink:#f6f6ff;--tw-sub:#c8cde2;--tw-line:#e4e7ff27;--tw-focus:#474d6b;--tw-accent:#d6d7ff;--tw-glow:#7775ca29;--tw-up:#ffb7c8;--tw-down:#6af0de;--tw-gold:#ffddb5;--tw-dim:#07091888;--pri:#6056bc}
+@media(prefers-color-scheme:light){:root{--tw-bg:#f3f4fa;--tw-card:#fff;--tw-ink:#181c32;--tw-sub:#545b77;--tw-line:#171c3821;--tw-focus:#e6e6fe;--tw-accent:#4942aa;--tw-glow:#b3acf02b;--tw-up:#ba2445;--tw-down:#007558;--tw-gold:#87491b}}
+:root{--bg:var(--tw-bg);--panel:var(--tw-card);--panel2:color-mix(in srgb,var(--panel),var(--tw-accent) 6%);--panel3:var(--tw-focus);
+ --line:var(--tw-line);--line2:color-mix(in srgb,var(--tw-sub) 32%,transparent);--hair:var(--line);
+ --text:var(--tw-ink);--text2:var(--tw-sub);--text3:color-mix(in srgb,var(--text2) 90%,var(--panel));
+ --accent:var(--tw-accent);--accent-bg:var(--tw-glow);--fill:var(--tw-glow);--fill2:var(--tw-line);--sel:var(--tw-focus);
+ --up:var(--tw-up);--down:var(--tw-down);--mid:var(--tw-gold);--r:17px;--r2:10px}
+body{background:radial-gradient(ellipse 80% 520px at 15% 0,var(--tw-glow),transparent),var(--bg);min-height:100dvh}
+body :focus-visible{outline-color:var(--accent)}
+body .site,body .site .tool-list{background:var(--panel)}
+body .site-in .brand{color:var(--text);font-size:15px;font-weight:700}
+.tw-nav-home,.tw-nav a{display:inline-flex;align-items:center;justify-content:center;color:var(--text2);gap:4px}
+.tw-nav-home{min-height:44px;font-size:16px;letter-spacing:1px;font-weight:700;color:var(--text)}
+.tw-nav-home svg,.tw-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.tw-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border-top:1px solid var(--line);padding:4px 0 calc(5px + env(safe-area-inset-bottom))}
+.site .tw-nav a{min-height:46px;flex-direction:column;font-size:11px;gap:3px}
+.site .tw-nav a[aria-current]{color:var(--text);font-weight:700}
+.site-in:has(.tw-nav-home) .brand{font-size:13px;color:var(--text2)}
+@media(max-width:799px){
+ body .site{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+ body .site .side-toc,body .site .views{background:var(--panel)}
+ .site-in:has(.tw-nav-home) .views{display:none}
+ body:has(.site .tw-nav):not(:has(#twilight:not([hidden]))){--tab:56px;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom))}
+ body .site .brand{display:block}
+ .wrap .top h1,body #main #brief-title{font-size:21px;font-weight:700}
+ .wrap .top p{margin-top:4px}
+}
+@media(min-width:800px){
+ .site .tw-nav{position:static;grid-template-columns:1fr 1fr;border:0;padding:0;gap:3px;margin-bottom:18px;background:none}
+ .site .tw-nav a{flex-direction:row;background:var(--tw-glow);border-radius:10px;min-height:38px;font-size:13px}
+ .site .tw-nav a:hover,.site .tw-nav a[aria-current]{background:var(--sel)}
+ .site .tw-nav-home{margin-bottom:8px}
+ .site-in:has(.tw-nav-home) :is(.brand,.views>a[data-v="复盘"]){display:none}
+ body .site .views a{min-height:36px;border-radius:10px}
+ body .site .views a[aria-current=page]{background:var(--sel);color:var(--text)}
+ .site .side-toc a{min-height:30px}
+}
+.wrap .panel,.wrap .tbl,.wrap .seg,.wrap .tabs,.wrap .brief-tabs{box-shadow:inset 0 0 0 1px var(--line)}
+.wrap :is(.tabs button[aria-selected=true],.seg input:checked+span,.brief-tabs button[aria-pressed=true]){background:var(--sel);color:var(--text);box-shadow:none}
+.wrap :is(.tabs,.seg,.brief-tabs){border-radius:13px;padding:4px;background:var(--panel)}
+.wrap :is(.tabs button,.seg span,.brief-tabs button){border-radius:9px}
+.wrap>section:has(>details.fold),#app>section:has(>details.fold),article.doc>details.fold{margin-top:12px;padding:0 15px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.wrap details.fold[open]{padding-bottom:12px}
+.wrap details.fold>summary h2{font-size:16px}
+.wrap .warn,#main .status.bad{color:var(--mid);background:color-mix(in srgb,var(--mid) 10%,var(--panel))}
+#main #status{padding:5px 12px;margin-top:12px;border-color:var(--line);border-radius:var(--r)}
+#main #status .btn{border-radius:var(--r2)}
+#main #brief-groups{border-radius:var(--r);overflow:hidden}
+#main .sector-list h2{font-size:17px}
+#mood>.close-stats,#mood>.breadth-strip{order:-1}
+#mood>.close-stats{gap:0;justify-content:stretch}
+#mood>.close-stats>div{flex:1;text-align:center}
+#mood>.close-stats>div+div{border-left:1px solid var(--line)}
+#mood .focus-title{margin-top:10px;font-size:13px}
+#mood .market-extras{border-top:1px solid var(--line)}
+.market-extras>summary,.screen-notes>summary{font-size:14px;line-height:42px;color:var(--accent);cursor:pointer}
+#mood:has(~ #lists .tabs) .jump{display:none}
+#lists .list .tbl{border-radius:var(--r)}
+#lists :is(.pick-cb,.all-columns input){width:24px;height:24px;accent-color:var(--pri)}
+#lists .lt .tabs button[aria-selected=true]{color:var(--text)}
+#lists .lt .tabs button[aria-selected=true] b{color:var(--accent)}
+main.discover .modes{margin-top:12px}
+main.discover #finder{margin-top:10px}
+main.discover #found .metrics{gap:0;margin:10px 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:12px 0;text-align:center;font-size:12px}
+main.discover #found .metrics>*+*{border-left:1px solid var(--line)}
+main.discover #found .metrics strong{font-size:20px}
+main.discover #found .screen-notes{margin:0;padding:0;border:0}
+main.discover #finder .find-within{margin:4px 0 8px}
+main.discover #results .tbl{background:var(--panel);border-radius:var(--r)}
+main.discover #results .tbl :is(th,td):first-child{padding-left:10px;background:var(--panel)}
+main.discover #results .tbl[data-kb] th:first-child{background:var(--panel)}
+main.discover #results .tbl :is(th,td):last-child{padding-right:10px}
+main.discover input::placeholder{color:var(--text3);opacity:1}
+.stock-page .stock-layout{gap:14px;align-items:start;margin-top:12px}
+.stock-page #analysis .stock-layout section{padding:15px;margin:0;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
+.stock-page .stock-layout>div{min-width:0;display:grid;gap:12px}
+.stock-page #analysis #peer-view{grid-column:1/-1;margin:0;min-width:0}
+.stock-page #analysis .stock-lead{margin-top:12px}
+@media(max-width:980px){.stock-page .stock-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:640px){
+ .wrap .top{gap:8px}
+ #mood>.close-stats b{font-size:18px}
+ #mood>.close-stats span{font-size:12px}
+ #lists .lt .tabs button{min-height:42px}
+ .wrap #lists{margin-top:16px;padding-top:0;border-top:0}
+ main.discover #found .metrics{font-size:11px}
+ main.discover #finder .find-within input{width:100%}
+ .stock-page #analysis .stock-layout section{padding:12px}
+ .stock-page #analysis #candle-period{width:min(55%,185px);min-width:150px;border-radius:12px;background:var(--bg)}
+ .stock-page #analysis #candle-period span{display:block;min-width:44px;padding:10px 2px}
+}
+.stock-page #analysis #entry-panel .stock-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .v3{position:relative;overflow:hidden;background:radial-gradient(130% 100% at 50% 0%,#232326 0%,var(--panel) 62%)}
 .v3-stage{position:relative}
@@ -1288,8 +1381,6 @@ box-shadow:inset 0 .5px 0 rgba(255,255,255,.1),0 .5px 1px rgba(0,0,0,.35)}
 .gate input{background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.22)}}
 body:has(#twilight:not([hidden])){padding:0;margin:0;background:var(--tw-bg)}
 body:has(#twilight:not([hidden])) .site{display:none}
-:root{--tw-bg:#1d2130;--tw-card:#2b3146;--tw-ink:#f6f6ff;--tw-sub:#c8cde2;--tw-line:#e4e7ff27;--tw-focus:#474d6b;--tw-accent:#d6d7ff;--tw-glow:#7775ca29;--tw-up:#ffb7c8;--tw-down:#6af0de;--tw-gold:#ffddb5;--tw-dim:#07091888}
-@media(prefers-color-scheme:light){:root{--tw-bg:#f3f4fa;--tw-card:#fff;--tw-ink:#181c32;--tw-sub:#545b77;--tw-line:#171c3821;--tw-focus:#e6e6fe;--tw-accent:#4942aa;--tw-glow:#b3acf02b;--tw-up:#ba2445;--tw-down:#007558;--tw-gold:#87491b}}
 #twilight{min-height:100dvh;background:radial-gradient(ellipse at 20% 0,var(--tw-glow),transparent 53%),var(--tw-bg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--tw-ink)}
 #twilight :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:5px;border:none;padding:0;background:none;font:inherit;color:var(--tw-accent);text-decoration:none;cursor:pointer;min-height:36px;border-radius:10px;margin:0}
 #twilight :is(button,a):hover{background:var(--tw-glow)}
@@ -1331,7 +1422,6 @@ body:has(#twilight:not([hidden])) .site{display:none}
 #twilight .tw-links,#twilight .tw-pages,#tw-sync{font-size:13px;color:var(--tw-sub)}
 #twilight .tw-pages{border-top:1px solid var(--tw-line);margin-top:4px;font-size:12px}
 #twilight .tw-pages button{min-width:52px}
-#twilight nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--tw-card);border-top:1px solid var(--tw-line);padding:4px 0 calc(5px + env(safe-area-inset-bottom))}
 #twilight nav a{color:var(--tw-sub);min-height:46px;flex-direction:column;gap:3px;font-size:11px}
 #twilight nav a[aria-current]{color:var(--tw-ink);font-weight:700}
 #twilight dialog{padding:20px;width:min(94vw,440px);max-height:85dvh;margin:auto}
@@ -1371,7 +1461,9 @@ body:has(#twilight:not([hidden])) .site{display:none}
 <button type="submit" id="pw-go" class="btn">打开简报</button></div><p id="gate-msg" class="gate-msg" role="alert"></p>
 <small>这台设备会记住密码，回访时可先看已保存的简报。</small></form>
 <div id="app" hidden>
-<div id="sync" hidden><span id="sync-state" role="status"></span><button id="sync-retry" type="button" class="btn" hidden>重试</button></div><section id="brief" aria-label="每日简报" hidden>
+<div id="sync" hidden><span id="sync-state" role="status"></span><button id="sync-retry" type="button" class="btn" hidden>重试</button></div><div id="status" class="status idle"><span class="dot" aria-hidden="true"></span><span id="status-text">正在取数…</span>
+<span id="status-at" class="at"></span><button type="button" id="refresh" class="btn">现在刷新</button><ul id="status-errs" hidden></ul></div>
+<section id="brief" aria-label="每日简报" hidden>
 <div class="brief-overview"><div id="breadth" class="panel" hidden></div>
 <p id="brief-lead"></p><div id="brief-alert" role="status"></div></div>
 <div class="sector-list"><h2>行业观察</h2>
@@ -1383,8 +1475,6 @@ body:has(#twilight:not([hidden])) .site{display:none}
 <p id="brief-count"></p><div class="panel" id="brief-groups"></div>
 <button type="button" id="brief-more" aria-expanded="false" aria-controls="brief-groups" hidden></button>
 <p id="brief-rule"></p></div></section>
-<div id="status" class="status idle"><span class="dot" aria-hidden="true"></span><span id="status-text">正在取数…</span>
-<span id="status-at" class="at"></span><button type="button" id="refresh" class="btn">现在刷新</button><ul id="status-errs" hidden></ul></div>
 <noscript><p class="warn">这个页面要在浏览器里开着 JavaScript 才能取数。</p></noscript>
 <section id="now"><h2><span id="now-title">现在的盘面</span><small>只描述盘面，不是买卖信号</small></h2>
 <div id="idx" class="panel idx" hidden></div><dl id="judge" class="panel judge"></dl></section>
@@ -1480,14 +1570,25 @@ body:has(#twilight:not([hidden])) .site{display:none}
   // 手机上滚过标题后，顶栏仍能辨认当前栏目，尤其是从「更多」打开的页面。
   const brand = nav.querySelector('.brand'), phone = matchMedia('(max-width:640px)');
   if (brand && page) {
-    const title = brand.textContent;
     const label = () => {
       const current = views.querySelector('[aria-current=page]')?.dataset.v || page;
-      brand.textContent = phone.matches ? `${title} · ${names[current] || current}` : title;
+      const name = current === '复盘' ? '完整复盘' : names[current] || current;
+      brand.textContent = nav.querySelector('.tw-nav-home') ? name : phone.matches ? `UMA · ${name}` : 'UMA';
     };
     label();
     phone.addEventListener('change', label);
     new MutationObserver(label).observe(views, {subtree:true, attributes:true, attributeFilter:['aria-current']});
+  }
+  if (page === '复盘') {
+    const sectors = main.querySelector('#mood .focus-industries');
+    const tools = main.querySelector('#mood .close-tools');
+    if (sectors && tools) {
+      const details = document.createElement('details');
+      details.className = 'market-extras';
+      details.innerHTML = '<summary>行业与市场详情</summary>';
+      sectors.before(details);
+      details.append(sectors, tools);
+    }
   }
   if (!box) return;
   const secondary = {
@@ -2123,7 +2224,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "7fd4021f376d"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "85c56101ae94"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -3684,6 +3785,23 @@ const twilight = (() => {
     查看:'M2 12Q12-4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0', 隐藏:'M3 3l18 18M2 12q4-7 9-7M14 5q5 2 8 7l-3 4M2 12q6 10 14 6'
   };
   const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+  const navigation = v => `<nav class="tw-nav" aria-label="主要栏目">${['总览','资产','复盘','AI助手'].map(k=>`<a href="#v=${k}" ${v===k?'aria-current="page"':''}>${icon(k)}${k==='AI助手'?'AI 助手':k}</a>`).join('')}</nav>`;
+  function connect(doc, page) {
+    if (doc.querySelector('.tw-nav-home')) return;
+    const brand = doc.querySelector('.site .brand');
+    const home = doc.createElement('a');
+    home.className = 'tw-nav-home';
+    home.href = '#v=总览';
+    home.setAttribute('aria-label','返回总览');
+    home.innerHTML = icon('返回')+' UMA';
+    brand.before(home);
+    brand.textContent = page === '复盘' ? '完整复盘' : page;
+    brand.insertAdjacentHTML('afterend', navigation(page));
+    // srcdoc 由 embed.js 把 data-v 跳转交给外层，独立简报直接用锚点。
+    if (doc !== document) {
+      for (const a of doc.querySelectorAll('.tw-nav a, .tw-nav-home')) a.dataset.v = a.getAttribute('href').slice(3);
+    }
+  }
   const link = (k, text = k) => `<a href="#v=${k}">${text}</a>`;
   const shade = n => n > 0 ? 'tw-up' : n < 0 ? 'tw-down' : '';
   const signed = (n, pct = false) => {
@@ -3809,7 +3927,7 @@ const twilight = (() => {
       <button class="tw-circle" data-action="mask" aria-label="隐藏数值" aria-pressed="${concealed}">${icon(concealed?'隐藏':'查看')}</button><a class="tw-circle" href="#v=消息" aria-label="消息">${icon('消息')}</a></header>
       <div class="tw-line tw-heading">${v==='总览'?'':`<a href="#v=总览" aria-label="返回总览">${icon('返回')}</a>`}<h1>${title}</h1><span>${label}　● 已收盘</span></div>
       <div role="status" id="tw-sync" hidden></div><div id="tw-body"></div></div>
-      <nav aria-label="主要栏目">${['总览','资产','复盘','AI助手'].map(k=>`<a href="#v=${k}" ${v===k?'aria-current="page"':''}>${icon(k)}${k==='AI助手'?'AI 助手':k}</a>`).join('')}</nav><dialog id="tw-dialog" aria-labelledby="tw-title"></dialog>`;
+      ${navigation(v)}<dialog id="tw-dialog" aria-labelledby="tw-title"></dialog>`;
     if (v === '复盘') review();
     else {
       $('tw-body').innerHTML = other();
@@ -3853,7 +3971,7 @@ const twilight = (() => {
     }
     if (d.action === 'tomorrow') dialog('竞价核对',`<p>${esc(source.brief?.target || '下一交易日')} 开盘前，先核对竞价日期和覆盖情况，再看名单股的竞价涨幅、竞价成交占昨日成交比例，以及同行业上涨家数。</p>${link('盘中','查看竞价与盘中简报 →')}`);
   });
-  return {show,sync};
+  return {show,sync,connect};
 })();
 
 // —— 线上版：data.json 用密码加密（online.seal），这里一步步对着解开 ——
@@ -4261,6 +4379,7 @@ async function route() {
   if (CFG.online) {
     if (!quick && $('tw-dialog')?.open) $('tw-dialog').close();
     $('twilight').hidden = !quick;
+    if (!quick && S.data?.lists?.some(r => 'pct' in r)) twilight.connect(document, '盘中');
   }
   $('main').hidden = v !== '盘中';
   view.hidden = v === '盘中';
@@ -4316,6 +4435,7 @@ if (CFG.online) {
   $('view-f').addEventListener('load', () => {
     const nav = $('view-f').contentDocument.querySelector('.site .views');
     if (!nav) return;
+    if (S.data?.lists?.some(r => 'pct' in r)) twilight.connect(nav.ownerDocument, S.view);
     for (const a of viewLinks) {
       if (nav.querySelector(`[data-v="${a.dataset.v}"]`)) continue;
       const link = a.cloneNode(true), style = getComputedStyle(a);
