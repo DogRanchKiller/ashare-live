@@ -1015,8 +1015,8 @@ dialog.card .card-top{position:sticky;top:0;z-index:4;background:var(--panel);pa
 .views a[data-v="模拟"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3.5%206h17a2%202%200%200%201%202%202v8a2%202%200%200%201-2%202h-17a2%202%200%200%201-2-2V8a2%202%200%200%201%202-2zM12%209.2a2.8%202.8%200%201%200%200%205.6%202.8%202.8%200%200%200%200-5.6zM5.5%2011a1%201%200%201%200%200%202%201%201%200%200%200%200-2zm13%200a1%201%200%201%200%200%202%201%201%200%200%200%200-2z%27/%3E%3C/svg%3E")}
 .views a[data-v="因子"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.5%27%20stroke-linecap%3D%27round%27%20d%3D%27M5%2019V9M12%2019V4M19%2019v-6%27/%3E%3C/svg%3E")}
 /* 轻量入口、完整报告和本机单页共用同一组暮光颜色。 */
-:root{--tw-bg:#1d2130;--tw-card:#2b3146;--tw-ink:#f6f6ff;--tw-sub:#c8cde2;--tw-line:#e4e7ff27;--tw-focus:#474d6b;--tw-accent:#d6d7ff;--tw-glow:#7775ca29;--tw-up:#ffb7c8;--tw-down:#6af0de;--tw-gold:#ffddb5;--tw-dim:#07091888;--pri:#6056bc}
-@media(prefers-color-scheme:light){:root{--tw-bg:#f3f4fa;--tw-card:#fff;--tw-ink:#181c32;--tw-sub:#545b77;--tw-line:#171c3821;--tw-focus:#e6e6fe;--tw-accent:#4942aa;--tw-glow:#b3acf02b;--tw-up:#ba2445;--tw-down:#007558;--tw-gold:#87491b}}
+:root{--tw-bg:#0d101a;--tw-card:#161a28;--tw-ink:#f5f5fc;--tw-sub:#a2a9be;--tw-line:#ffffff14;--tw-soft:#ffffff09;--tw-accent:#b7baff;--tw-glow:#554a9b22;--tw-up:#ff858d;--tw-down:#59d9ad;--tw-gold:#f7cca2;--tw-dim:#07091888;--pri:#6056bc;--tw-focus:color-mix(in srgb,var(--tw-accent) 11%,var(--tw-card))}
+@media(prefers-color-scheme:light){:root{--tw-bg:#f3f4f9;--tw-card:#fff;--tw-ink:#171933;--tw-sub:#64697e;--tw-line:#1a173014;--tw-soft:#2529680a;--tw-accent:#5752c6;--tw-glow:#b7b3fc33;--tw-up:#c3354b;--tw-down:#08785c;--tw-gold:#8c4f24}}
 :root{--bg:var(--tw-bg);--panel:var(--tw-card);--panel2:color-mix(in srgb,var(--panel),var(--tw-accent) 6%);--panel3:var(--tw-focus);
  --line:var(--tw-line);--line2:color-mix(in srgb,var(--tw-sub) 32%,transparent);--hair:var(--line);
  --text:var(--tw-ink);--text2:var(--tw-sub);--text3:color-mix(in srgb,var(--text2) 90%,var(--panel));
@@ -1031,7 +1031,7 @@ body .site-in .brand{color:var(--text);font-size:15px;font-weight:700}
 .tw-nav-home svg,.tw-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .tw-nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);border-top:1px solid var(--line);padding:4px 0 calc(5px + env(safe-area-inset-bottom))}
 .site .tw-nav a{min-height:46px;flex-direction:column;font-size:11px;gap:3px}
-.site .tw-nav a[aria-current]{color:var(--text);font-weight:700}
+.site .tw-nav a[aria-current]{color:var(--accent);font-weight:600}
 .site-in:has(.tw-nav-home) .brand{font-size:13px;color:var(--text2)}
 @media(max-width:799px){
  body .site{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -1396,9 +1396,10 @@ body:has(#twilight:not([hidden])) .site{display:none}
 #twilight header{height:54px;position:static}
 #twilight .tw-brand{font-size:16px;font-weight:800;letter-spacing:2px;color:var(--tw-ink);margin-right:auto}
 #twilight .tw-brand svg{width:28px;height:24px;fill:currentColor;stroke:none}
-#twilight .tw-circle{width:34px;min-height:34px;border:1px solid var(--tw-line);border-radius:50%;background:var(--tw-glow);color:var(--tw-ink)}
+#twilight .tw-circle{width:34px;min-height:34px;border:1px solid var(--tw-line);border-radius:50%;background:var(--tw-soft);color:var(--tw-ink)}
+#twilight [data-action=tools]{font-size:13px;color:var(--tw-sub);min-width:40px}
 #twilight .tw-heading{height:46px;padding-bottom:9px;gap:4px}
-#twilight .tw-heading a{width:32px;color:var(--tw-ink)}
+#twilight .tw-heading>a{width:32px;color:var(--tw-ink)}
 #twilight .tw-heading span{font-size:12px;margin-left:auto;color:var(--tw-sub);white-space:nowrap}
 #twilight .tw-card,#twilight dialog{border:1px solid var(--tw-line);border-radius:18px;background:var(--tw-card);padding:14px;color:var(--tw-ink);min-width:0}
 #twilight .tw-stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:10px 0;background:linear-gradient(118deg,var(--tw-glow),transparent),var(--tw-card);font-size:12px;color:var(--tw-sub)}
@@ -1408,7 +1409,7 @@ body:has(#twilight:not([hidden])) .site{display:none}
 #twilight .tw-list{padding:10px 13px}
 #twilight .tw-filter{display:flex;justify-content:space-between;gap:2px}
 #twilight .tw-filter button{font-size:13px;padding:0 7px;color:var(--tw-sub);white-space:nowrap}
-#twilight .tw-filter button[aria-pressed=true]{color:var(--tw-ink);background:var(--tw-focus);font-weight:600}
+#twilight .tw-filter button[aria-pressed=true]{color:var(--tw-accent);background:var(--tw-focus);font-weight:600}
 #twilight .tw-stock{display:grid;grid-template-columns:1.18fr .9fr 1.1fr 1.1fr;min-height:55px;gap:3px;align-items:center;text-align:right;color:var(--tw-ink);width:100%;border-radius:0;border-bottom:1px solid var(--tw-line);font-size:clamp(12px,3.6vw,14px);font-weight:550}
 #twilight .tw-stock>span:first-child,#twilight .tw-result>span:first-child{text-align:left}
 #twilight .tw-stock b{font-weight:600;overflow-wrap:anywhere}
@@ -1423,19 +1424,75 @@ body:has(#twilight:not([hidden])) .site{display:none}
 #twilight .tw-pages{border-top:1px solid var(--tw-line);margin-top:4px;font-size:12px}
 #twilight .tw-pages button{min-width:52px}
 #twilight nav a{color:var(--tw-sub);min-height:46px;flex-direction:column;gap:3px;font-size:11px}
-#twilight nav a[aria-current]{color:var(--tw-ink);font-weight:700}
+#twilight nav a[aria-current]{color:var(--tw-accent);font-weight:600}
 #twilight dialog{padding:20px;width:min(94vw,440px);max-height:85dvh;margin:auto}
 #twilight dialog::backdrop{background:var(--tw-dim)}#twilight dialog button[aria-label]{width:36px}
 #twilight .tw-price{font-size:16px;margin:12px 0}#twilight .tw-price b{font-size:26px}
 #twilight .tw-primary{width:100%;background:var(--tw-focus);color:var(--tw-ink);min-height:44px}
 #twilight.tw-mask .tw-value,#twilight.tw-mask .tw-bars{visibility:hidden}
+#twilight.tw-mask .tw-overview{display:grid;align-content:center;justify-items:center;min-height:140px}
+#twilight.tw-mask .tw-overview>.tw-line,#twilight.tw-mask #tw-trend{display:none}
+#twilight.tw-mask .tw-overview:before{content:'••••••';font-size:30px;letter-spacing:5px;color:var(--tw-ink)}
+#twilight.tw-mask .tw-overview:after{content:'数值已隐藏，轻点顶部眼睛显示'}
+#twilight.tw-mask #tw-portfolio .tw-stock{grid-template-columns:1fr auto}
+#twilight.tw-mask #tw-portfolio .tw-stock>span:not(:first-child){display:none}
+#twilight.tw-mask #tw-portfolio button.tw-stock:after{content:'••••';letter-spacing:3px;color:var(--tw-sub)}
 #twilight .tw-result{width:100%;min-height:52px;color:var(--tw-ink);border-bottom:1px solid var(--tw-line);border-radius:0}
-#twilight .tw-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#twilight .tw-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 #twilight .tw-menu a{background:var(--tw-glow);min-height:44px}
 #tw-search{border:1px solid var(--tw-line);border-radius:11px;padding:10px 12px;width:100%;background:var(--tw-bg);color:var(--tw-ink);font-size:16px;margin:10px 0}
 #tw-sync{padding:5px 0 12px}#tw-sync button{margin-left:8px}#tw-side{display:none}
+#twilight{--tw-sky:#1c2032;--tw-lilac:#bd91ff;--tw-wave:#8b9fff;--tw-ice:#72e3ef;--tw-mark:#dcffff;--tw-mist:.34;--tw-bloom:#518afa12;--tw-shadow:#080e2410}
+@media(prefers-color-scheme:light){#twilight{--tw-sky:#faf7f6;--tw-lilac:#9253dc;--tw-wave:#5867e7;--tw-ice:#0085b5;--tw-mark:#fff;--tw-mist:.22}}
+#twilight .tw-board{display:grid;gap:11px;grid-template-columns:minmax(0,1fr)}
+#twilight .tw-board>.tw-card{margin:0;box-shadow:0 10px 35px var(--tw-shadow)}
+#twilight .tw-overview{padding:13px 16px 12px;background:radial-gradient(ellipse at 94% 80%,var(--tw-bloom),transparent 62%),linear-gradient(130deg,var(--tw-glow),transparent 65%),var(--tw-card);color:var(--tw-sub);font-size:13px}
+#twilight .tw-period{display:flex;background:var(--tw-soft);padding:3px;border-radius:10px;gap:2px}
+#twilight .tw-period button{min-height:28px;width:42px;color:var(--tw-sub);font-size:12px;border-radius:7px}
+#twilight .tw-period button[aria-pressed=true]{background:var(--tw-line);color:var(--tw-ink);font-weight:600}
+#tw-amount{font-size:36px;letter-spacing:-1.4px;font-weight:600;color:var(--tw-ink);line-height:1.15;margin:4px 0}
+#tw-amount span{font-size:.72em;letter-spacing:-.8px;color:var(--tw-sub)}
+#tw-change{min-height:23px;font-size:12px;flex-wrap:wrap}
+#tw-change .tw-value{font-weight:600}
+#twilight .tw-chart{display:block;width:100%;height:100px;margin:7px 0 6px;overflow:visible;stroke:none;touch-action:pan-y;user-select:none;cursor:crosshair;border-radius:8px}
+#twilight .tw-axis{font-size:11px}
+#twilight .tw-brief{position:relative;isolation:isolate;display:flex;align-items:stretch;flex-direction:column;gap:0;overflow:hidden;padding:0;background:var(--tw-sky);color:var(--tw-gold)}
+#twilight .tw-art{position:absolute;inset:0;z-index:-1;mask-image:linear-gradient(90deg,transparent 21%,#0004 51%,#000 100%)}
+#twilight .tw-art svg{position:absolute;top:0;left:36%;width:75%;height:100%;stroke:none}
+#twilight .tw-note{padding:11px 15px 8px;background:linear-gradient(90deg,var(--tw-sky) 4%,transparent);font-size:12px}
+#twilight .tw-note h2{font-size:16px;margin:3px 0 4px;text-wrap:balance;line-height:1.5}
+#twilight .tw-note p{display:none}
+#twilight .tw-note span{display:inline-flex;align-items:center;min-height:31px;font-size:13px;font-weight:600}
+#twilight #tw-portfolio{padding:3px 14px}
+#twilight #tw-portfolio>.tw-line{font-size:13px}
+#twilight .tw-shelves{display:flex;gap:14px}
+#twilight .tw-shelves button{position:relative;color:var(--tw-sub);font-size:15px;font-weight:600;min-height:40px;gap:4px}
+#twilight .tw-shelves [aria-pressed=true]{color:var(--tw-ink)}
+#twilight .tw-shelves [aria-pressed=true]::after{content:'';position:absolute;bottom:0;width:18px;height:3px;background:var(--tw-accent);border-radius:3px}
+#twilight #tw-portfolio .tw-stock{min-height:50px;font-size:13px}
+#twilight #tw-portfolio .tw-label{min-height:25px;font-size:11px}
+#twilight #tw-portfolio button.tw-stock:last-of-type{border:0}
+#twilight #tw-portfolio .tw-stock b{font-size:14px;font-weight:500}
+#twilight .tw-bars i:nth-child(2){opacity:.7}
+#twilight .tw-context p{color:var(--tw-sub)}
+@media(max-width:365px){#twilight .tw-shelves{gap:8px}#twilight .tw-heading span{font-size:10px}#twilight .tw-note h2{font-size:15px}#twilight .tw-period button{width:37px}}
 @media(max-width:360px){#twilight .tw-wrap{padding-inline:10px}#twilight .tw-list{padding-inline:9px}#twilight .tw-filter button{padding-inline:4px}#twilight .tw-heading span{font-size:11px}#twilight h1{font-size:19px}}
 @media(min-width:900px){
+ #twilight .tw-brand{font-size:21px;gap:9px}#twilight .tw-brand svg{width:36px;height:36px}
+ #twilight .tw-board{grid-template-columns:minmax(0,1.74fr) minmax(288px,1fr);gap:18px}
+ #twilight .tw-board>*{border-radius:22px}
+ #twilight .tw-overview{padding:21px 26px 18px;font-size:14px}
+ #tw-amount{font-size:clamp(39px,4.6vw,55px);margin:7px 0 8px}
+ #tw-change{font-size:15px}#twilight .tw-chart{height:clamp(132px,19vh,209px)}
+ #twilight .tw-art{position:relative;flex:1;min-height:110px;mask-image:none}
+ #twilight .tw-art svg{left:0;width:100%}
+ #twilight .tw-note{background:none;padding:6px 22px 20px}
+ #twilight .tw-note h2{font-size:20px}
+ #twilight .tw-note p{display:block;font-size:14px;color:var(--tw-sub)}
+ #twilight .tw-note span{padding:0 16px;background:var(--tw-gold);color:var(--tw-bg);border-radius:12px;min-height:38px}
+ #twilight #tw-portfolio{grid-column:1/-1;padding:12px 26px}
+ #twilight #tw-portfolio .tw-stock{font-size:15px;min-height:60px}#twilight #tw-portfolio .tw-label{font-size:13px;min-height:36px}
+ #twilight .tw-shelves{gap:22px}#twilight .tw-shelves button{font-size:16px}
  #twilight .tw-wrap{max-width:1160px;padding:14px 36px 48px}#twilight header{height:60px;border-bottom:1px solid var(--tw-line)}
  #twilight nav{position:absolute;top:19px;bottom:auto;margin:auto;width:450px;border:0;background:none;padding:0}
  #twilight nav a{font-size:15px;flex-direction:row;gap:8px}#twilight nav a[aria-current]{background:var(--tw-glow)}
@@ -2224,7 +2281,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "85c56101ae94"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "40979b3d9eaf"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -3813,6 +3870,7 @@ const twilight = (() => {
   const read = key => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
   let section, source, filter = 'turn', offset = 0, selected, concealed = false, directory, query = '', limit = 20;
   let watch = followCodes(read(FOLLOW_KEY)), temporary = false;
+  let period = 20, shelf;
   const unique = () => [...new Map(source.lists.map(r => [r.code, r])).values()];
   const turns = () => unique().filter(r => r.net_am * r.net_pm < 0);
   const company = r => `<span><b>${esc(r.name)}</b><small>${esc(r.code.slice(2))}</small></span>`;
@@ -3884,14 +3942,126 @@ const twilight = (() => {
       if (list.day !== data.day) throw Error('old');
       directory = Object.entries(list.rows).map(([code,[name,industry,pct,close]]) => ({code,name,industry,pct,close}));
       host.textContent = '';
-      results();
+      if ($('tw-search')) results();
+      else portfolio();
     } catch { if (host.isConnected) host.innerHTML = '<button data-action="directory">目录未取到，点此重试</button>'; }
   }
+  function sunset() {
+    let ridges = '';
+    ['#aa7790','#846283','#544973','#343256','#1c2032'].forEach((fill,i) => {
+      const points = [];
+      for (let x=-2; x<=402; x+=2) {
+        const y=83+i*12+Math.sin(x/54+i*1.8)*15+Math.cos(x/28+i*2.1)*6+Math.sin(x/8+i)*1.5+Math.cos(x*1.48)*.64;
+        points.push(`${x},${y.toFixed(2)}`);
+      }
+      ridges += `<path d="M${points.join(' ')}L402 155H-2Z" fill="${fill}" stroke="#ffd9b6" stroke-opacity=".45" stroke-width=".65"/>`;
+    });
+    const stars = Array.from({length:55},(_,i)=>`<circle cx="${i*83.97%400}" cy="${i*i*7.85%69}" r="${i%4===0?.85:.43}" fill="#fff" opacity=".62"/>`).join('');
+    return `<div class="tw-art"><svg aria-hidden="true" viewBox="0 0 400 150" preserveAspectRatio="none"><defs>
+      <linearGradient id="tw-sky" x2=".16" y2="1"><stop stop-color="#232641"/><stop offset=".45" stop-color="#665582"/><stop offset=".75" stop-color="#e89a80"/></linearGradient>
+      <radialGradient id="tw-sun"><stop stop-color="#ffdb99"/><stop offset=".28" stop-color="#ffa477" stop-opacity=".75"/><stop offset="1" stop-color="#fa737d" stop-opacity="0"/></radialGradient>
+      <linearGradient id="tw-mist" x2="0" y2="1"><stop stop-color="var(--tw-sky)" stop-opacity="0"/><stop offset="1" stop-color="var(--tw-sky)"/></linearGradient></defs>
+      <path fill="url(#tw-sky)" d="M0 0H400V150H0Z"/>${stars}<ellipse cx="284" cy="69" rx="138" ry="111" fill="url(#tw-sun)"/><circle cx="284" cy="63" r="24" fill="#ffe1af"/>${ridges}<path fill="url(#tw-mist)" d="M0 115H400V150H0Z"/></svg></div>`;
+  }
+  function trend() {
+    const data = (source.turnover || []).slice(-period), last = data.length-1;
+    const host = $('tw-trend');
+    for (const b of root.querySelectorAll('[data-period]')) b.setAttribute('aria-pressed',+b.dataset.period===period);
+    if (last < 0) { host.textContent = '暂无成交额记录'; return; }
+    const values = data.map(r=>r[1]), valid = values.filter(Number.isFinite);
+    const lo = Math.min(...valid), hi = Math.max(...valid), dx = 300/Math.max(1,last);
+    const x = i => 308-(last-i)*dx, y = n => hi===lo ? 48 : 15+(hi-n)/(hi-lo)*65;
+    const date = i => data[i][0].slice(5).replace('-','/');
+    // 缺数处断开。使用样本的单调插值，折返点不超出实际成交额。
+    let line = '', area = '', dots = '';
+    for (let i=0;i<=last;i++) {
+      if (!Number.isFinite(values[i])) continue;
+      const start = i, ys = [y(values[i])];
+      while (Number.isFinite(values[i+1])) ys.push(y(values[++i]));
+      if (i===start) { dots+=`<circle cx="${x(i)}" cy="${ys[0]}" r="2" fill="var(--tw-wave)"/>`; continue; }
+      const slope = ys.slice(1).map((v,j)=>v-ys[j]);
+      const tangent = ys.map((v,j)=>{
+        const a=slope[j-1], b=slope[j];
+        return j===0 ? b : j===slope.length ? a : a*b<=0 ? 0 : 2*a*b/(a+b);
+      });
+      let path = `M${x(start)} ${ys[0]}`;
+      for (let j=1;j<ys.length;j++) {
+        const right=x(start+j);
+        path+=`C${right-2*dx/3} ${ys[j-1]+tangent[j-1]/3} ${right-dx/3} ${ys[j]-tangent[j]/3} ${right} ${ys[j]}`;
+      }
+      line+=path; area+=path+`V100H${x(start)}Z`;
+    }
+    const ticks = Array.from({length:Math.min(5,data.length)},(_,i)=>Math.round(i*last/Math.max(1,Math.min(last,4))));
+    host.innerHTML = `<div id="tw-amount"></div><div id="tw-change" class="tw-line"></div>
+      <svg class="tw-chart" viewBox="0 0 320 100" preserveAspectRatio="none" tabindex="0" role="slider" aria-label="主板成交额，按左右键查看" aria-valuemin="0" aria-valuemax="${last}"><defs>
+      <linearGradient id="tw-spectrum" gradientUnits="userSpaceOnUse" x1="8" x2="308"><stop stop-color="var(--tw-lilac)"/><stop offset=".52" stop-color="var(--tw-wave)"/><stop offset="1" stop-color="var(--tw-ice)"/></linearGradient>
+      <linearGradient id="tw-fade" x2="0" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="white" stop-opacity=".36"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+      <mask id="tw-gradient"><rect width="320" height="100" fill="url(#tw-fade)"/></mask>
+      <filter id="tw-bloom" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+      <path stroke="var(--tw-line)" stroke-width="1" stroke-dasharray="2 5" d="M7 15H308M7 50H308M7 85H308"/>
+      <path d="${area}" fill="url(#tw-spectrum)" mask="url(#tw-gradient)" opacity="var(--tw-mist)"/>
+      <path d="${line}" stroke="url(#tw-spectrum)" stroke-width="5" opacity=".24" filter="url(#tw-bloom)"/>
+      <path d="${line}" stroke="url(#tw-spectrum)" stroke-width="2.4" vector-effect="non-scaling-stroke"/>${dots}
+      <g id="tw-cursor"><path stroke="var(--tw-sub)" stroke-width="1" stroke-dasharray="3 4"/><circle r="10" fill="var(--tw-ice)" opacity=".23"/><circle r="4.5" fill="var(--tw-mark)" stroke="var(--tw-ice)"/></g></svg>
+      <div class="tw-line tw-axis">${ticks.map(i=>`<span>${date(i)}</span>`).join('')}</div>`;
+    const svg=host.querySelector('svg'), cursor=$('tw-cursor');
+    let active;
+    function point(i) {
+      if (i===active) return;
+      active=i;
+      const n=values[i], known=Number.isFinite(n), amount=known?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+      $('tw-amount').innerHTML=amount.replace(/\.\d+$/, '<span>$&</span>');
+      const change=base=>known && base>0 ? signed((n/base-1)*100,true) : '—';
+      $('tw-change').innerHTML=`<span>${date(i)}　较上期　${change(i ? values[i-1] : source.turnover.at(-data.length-1)?.[1])}</span><span>较期初　${change(values[0])}</span>`;
+      svg.setAttribute('aria-valuenow',i);
+      svg.setAttribute('aria-valuetext',`${date(i)}，${known?amount+' 亿元':'无数据'}`);
+      cursor.style.display=known?'':'none';
+      if (known) {
+        cursor.setAttribute('transform',`translate(${x(i)} ${y(n)})`);
+        cursor.firstElementChild.setAttribute('d',i===last?'':`M0 ${3-y(n)}V${98-y(n)}`);
+      }
+    }
+    point(last);
+    svg.onpointerdown=svg.onpointermove=e=>{
+      const rect=svg.getBoundingClientRect();
+      point(Math.max(0,Math.min(last,Math.round(((e.clientX-rect.left)*320/rect.width-8)/dx))));
+    };
+    svg.onpointerleave=svg.onpointercancel=svg.onblur=()=>point(last);
+    svg.onkeydown=e=>{
+      const keys={ArrowLeft:active-1,ArrowRight:active+1,Home:0,End:last,Escape:last};
+      if (e.key in keys) { e.preventDefault(); point(Math.max(0,Math.min(last,keys[e.key]))); }
+    };
+  }
+  function portfolio() {
+    const holdings = read(ADV_KEY), rows = unique();
+    const held = Object.keys(holdings).filter(c=>followCode(c) && holdings[c] && typeof holdings[c]==='object');
+    const groups = {持仓:held,自选:watch,名单:rows.map(r=>r.code)};
+    shelf ||= watch.length?'自选':held.length?'持仓':'名单';
+    const codes=groups[shelf].slice(0,3), lookup=c=>rows.find(r=>r.code===c)||directory?.find(r=>r.code===c);
+    const items=codes.map(c=>{
+      const r=lookup(c), cost=holdings[c]?.cost;
+      const end=shelf==='持仓' ? (Number.isFinite(cost)?cost.toFixed(2):'—') : signed(r?.net_main);
+      return `<button class="tw-stock" data-quote="${c}">${company(r||{code:c,name:c.slice(2)})}<span class="tw-value">${Number.isFinite(r?.close)?r.close.toFixed(2):'—'}</span>${signed(r?.pct,true)}<span class="tw-value">${end}</span></button>`;
+    }).join('');
+    $('tw-portfolio').innerHTML=`<div class="tw-line"><div class="tw-shelves">${Object.entries(groups).map(([k,a])=>`<button data-shelf="${k}" aria-pressed="${k===shelf}">${k}<small class="tw-value">${a.length}</small></button>`).join('')}</div>${shelf==='名单'?link('复盘','主板复盘 ›'):link('资产','全部资产 ›')}</div>`+
+      (items?`<div class="tw-stock tw-label"><span>名称</span><span>收盘价</span><span>涨跌幅</span><span>${shelf==='持仓'?'成本价':'主力净额'}</span></div>${items}`:
+      `<p>暂无${shelf}记录　${shelf==='持仓'?link('完整复盘','管理持仓 ›'):link('发现','查找股票 ›')}</p>`)+`<div id="tw-directory" role="status"></div>`;
+    if (!directory && codes.some(c=>!lookup(c))) loadDirectory();
+  }
+  function home() {
+    const count=turns().length, b=source.brief;
+    const comparable=unique().filter(r=>Number.isFinite(r.net_am)&&Number.isFinite(r.net_pm)).length;
+    const headline=comparable ? `名单中 ${count} 只午后资金转向` : '主板收盘回顾';
+    $('tw-body').innerHTML=`<div class="tw-board"><section class="tw-card tw-overview">
+      <div class="tw-line"><span>主板成交额 · 亿元</span><div class="tw-period">${[5,10,20].map(n=>`<button data-period="${n}">${n} 日</button>`).join('')}</div></div><div id="tw-trend" class="tw-value"></div></section>
+      <a class="tw-card tw-brief" href="#v=复盘" data-turn>${sunset()}<div class="tw-note"><strong>AI 收盘简报</strong><h2>${concealed?'主板收盘回顾':headline}</h2>
+      <p>主板上涨 ${b?.up??'—'} 家，下跌 ${b?.down??'—'} 家。${comparable?`名单中有 ${comparable} 只可对照上下午主力净额。`:'半日资金暂缺。'}</p><span>查看半日资金　→</span></div></a>
+      <section id="tw-portfolio" class="tw-card"></section></div>`;
+    trend(); portfolio();
+  }
   function other() {
-    const b = source.brief, note = source.notes;
+    const note = source.notes;
     const report = note?.day === source.day ? note.items : [];
-    if (section === '总览') return metrics()+`<section class="tw-card"><h2>市场概览</h2><p>上涨 ${b?.up ?? '—'} 家，下跌 ${b?.down ?? '—'} 家。名单中有 ${turns().length} 只股票的上下午主力净额方向相反。</p>
-      <div class="tw-menu">${['复盘','盘中','发现','个股分析','历史','体检','规则','因子','模拟'].map(k=>link(k,k==='盘中'?'盘中简报':k)).join('')}</div></section>`;
     if (section === '资产') {
       const holdings = read(ADV_KEY);
       const codes = Object.keys(holdings).filter(c => followCode(c) && holdings[c] && typeof holdings[c] === 'object');
@@ -3919,16 +4089,18 @@ const twilight = (() => {
     if (source !== S.data) { directory = null; offset = 0; }
     source = S.data; section = v;
     if (!temporary) watch = followCodes(read(FOLLOW_KEY));
-    const title = v === '复盘' ? '主板复盘' : v === 'AI助手' ? 'AI 助手' : v;
+    const title = v === '总览' ? '财富总览' : v === '复盘' ? '主板复盘' : v === 'AI助手' ? 'AI 助手' : v;
     const date = new Date(source.day+'T12:00:00+08:00');
     const label = `${Number(source.day.slice(5,7))} 月 ${Number(source.day.slice(8))} 日　周${'日一二三四五六'[date.getUTCDay()]}`;
     root.classList.toggle('tw-mask',concealed);
-    root.innerHTML = `<div class="tw-wrap"><header class="tw-line"><a class="tw-brand" href="#v=总览"><svg viewBox="0 0 36 24" aria-hidden="true"><path d="M0 22 12 1l4 7-8 14ZM11 22 23 1l4 7-8 14ZM22 22l7-12 7 12Z"/></svg>UMA</a>
+    root.innerHTML = `<div class="tw-wrap"><header class="tw-line"><a class="tw-brand" href="#v=总览"><svg viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="tw-logo" x2="1" y2="1"><stop stop-color="#ffe1b7"/><stop offset=".53" stop-color="#c3b6ff"/><stop offset="1" stop-color="#8380ed"/></linearGradient></defs><path fill="url(#tw-logo)" d="M1 27 14 5l4 7-9 15Zm11 0L25 5l4 7-9 15Zm11 0 7.5-12.5L35 27Z"/></svg>UMA</a>
+      <button data-action="tools" aria-haspopup="dialog">更多</button>
       <button class="tw-circle" data-action="mask" aria-label="隐藏数值" aria-pressed="${concealed}">${icon(concealed?'隐藏':'查看')}</button><a class="tw-circle" href="#v=消息" aria-label="消息">${icon('消息')}</a></header>
-      <div class="tw-line tw-heading">${v==='总览'?'':`<a href="#v=总览" aria-label="返回总览">${icon('返回')}</a>`}<h1>${title}</h1><span>${label}　● 已收盘</span></div>
+      <div class="tw-line tw-heading">${v==='总览'?'':`<a href="#v=总览" aria-label="返回总览">${icon('返回')}</a>`}<h1>${title}</h1><span>${label}　${link('盘中','竞价与盘中 ›')}</span></div>
       <div role="status" id="tw-sync" hidden></div><div id="tw-body"></div></div>
       ${navigation(v)}<dialog id="tw-dialog" aria-labelledby="tw-title"></dialog>`;
-    if (v === '复盘') review();
+    if (v === '总览') home();
+    else if (v === '复盘') review();
     else {
       $('tw-body').innerHTML = other();
       if ($('tw-search')) {
@@ -3941,9 +4113,13 @@ const twilight = (() => {
     window.scrollTo(0,0);
   }
   root.addEventListener('click', e => {
+    if (e.target.closest('[data-turn]')) { filter='turn'; offset=0; }
     const btn = e.target.closest('button');
     if (!btn) return;
     const d = btn.dataset;
+    if (d.period) { period=+d.period; trend(); }
+    if (d.shelf) { shelf=d.shelf; portfolio(); root.querySelector(`[data-shelf="${shelf}"]`).focus({preventScroll:true}); }
+    if (d.action === 'tools') dialog('更多栏目',`<div class="tw-menu">${['盘中','发现','个股分析','完整复盘','历史','模拟','体检','规则','因子'].map(k=>link(k)).join('')}</div>`);
     if (d.filter || d.step) {
       if (d.filter) { filter=d.filter; offset=0; } else offset+=Number(d.step);
       review();
@@ -3955,6 +4131,7 @@ const twilight = (() => {
       watch = change.codes; temporary = !change.saved;
       detail(selected,true);
       if (section==='资产') $('tw-body').innerHTML = other();
+      if (section==='总览') portfolio();
     }
     if (d.action === 'analysis') {
       $('tw-dialog').close();
@@ -3968,6 +4145,7 @@ const twilight = (() => {
     if (d.action === 'mask') {
       concealed = root.classList.toggle('tw-mask');
       btn.setAttribute('aria-pressed',String(concealed)); btn.innerHTML = icon(concealed?'隐藏':'查看');
+      if (section==='总览') home();
     }
     if (d.action === 'tomorrow') dialog('竞价核对',`<p>${esc(source.brief?.target || '下一交易日')} 开盘前，先核对竞价日期和覆盖情况，再看名单股的竞价涨幅、竞价成交占昨日成交比例，以及同行业上涨家数。</p>${link('盘中','查看竞价与盘中简报 →')}`);
   });
@@ -4261,8 +4439,7 @@ function viewName() {
   let v = '盘中';
   try { if (m) v = decodeURIComponent(m[1]); } catch (e) { /* 手改坏的网址：回到盘中 */ }
   if (CFG.online && S.data?.lists?.some(r => 'pct' in r)) {
-    const now = bj(Date.now());
-    if (!location.hash && (now.min < 555 || ['closed','post'].includes(phase(now)))) return '复盘';
+    if (!location.hash) return '总览';
     if (['总览','资产','AI助手','消息','完整复盘','完整发现','完整个股分析'].includes(v)) return v;
   }
   return VIEWS.includes(v) ? v : '盘中';
