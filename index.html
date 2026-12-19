@@ -1632,7 +1632,9 @@ body:has(#twilight:not([hidden])) .site{display:none}
     skip.className = 'skip-content';
     skip.textContent = '跳到正文';
     skip.onclick = () => {
-      const content = main.hidden ? document.getElementById('view') : main;
+      const content = [main, document.getElementById('twilight'), document.getElementById('view')]
+        .find(el => el && !el.hidden && el.getClientRects().length);
+      if (!content) return;
       content.tabIndex = -1;
       content.focus();
     };
@@ -2295,7 +2297,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "7b0cdd9211f2"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "10bd132a5b4b"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -4181,7 +4183,7 @@ const twilight = (() => {
   }
   function other() {
     const note = source.notes;
-    const report = note?.day === source.day ? note.items : [];
+    const report = Array.isArray(note?.items) ? note.items : [];
     if (section === '资产') {
       const holdings = read(ADV_KEY);
       const codes = Object.keys(holdings).filter(c => followCode(c) && holdings[c] && typeof holdings[c] === 'object');
@@ -4193,7 +4195,8 @@ const twilight = (() => {
       return group('持仓',codes)+group('自选',watch)+link('完整复盘','打开完整复盘，管理持仓 →');
     }
     if (section === '消息' || section === 'AI助手') return `<section class="tw-card"><h2>盘面点评</h2>`+
-      (report.length ? report.map(n=>`<article><b>${esc(n.slot)} · ${esc(n.at)}</b><p>${esc(n.text)}</p></article>`).join('') : '<p>该交易日暂无点评。</p>')+
+      (report.length ? `<p>点评日期 ${esc(note.day)} · 名单日期 ${esc(source.day)}</p>` +
+        report.map(n=>`<article><b>${esc(n.slot)} · ${esc(n.at)}</b><p>${esc(n.text)}</p></article>`).join('') : '<p>暂无点评。</p>')+
       '<button data-action="tomorrow">明早核对什么？ →</button></section>';
     return `<section class="tw-card"><div class="tw-line"><h2>主板行情</h2>${link('完整'+section,section==='发现'?'完整筛选与历史 →':'完整个股分析 →')}</div>
       <input type="search" id="tw-search" placeholder="名称、代码或行业" aria-label="搜索主板行情"><div id="tw-directory" role="status"></div><div id="tw-results"></div></section>`;
