@@ -2295,7 +2295,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "d8c2c3f38306"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "7b0cdd9211f2"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -4558,7 +4558,7 @@ const pageLoads = new Map();
 let pageIndex = null;
 
 function viewName() {
-  const m = /^#v=(.+)$/.exec(location.hash);
+  const m = /^#v=([^&]+)/.exec(location.hash);
   let v = '盘中';
   try { if (m) v = decodeURIComponent(m[1]); } catch (e) { /* 手改坏的网址：回到盘中 */ }
   if (S.data?.recoveredDay && ['决策','AI研究','事后复盘'].includes(v)) return v;
@@ -4675,6 +4675,9 @@ async function route() {
     if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   const view = $('view'), f = $('view-f'), msg = $('view-msg');
+  const list = /&list=(\d{4}-\d\d-\d\d\/(?:picks|replay))$/.exec(location.hash)?.[1];
+  if (f.dataset?.destination && f.dataset.destination!==v) delete f.dataset.fragment;
+  if (list && ['决策','AI研究'].includes(v)) f.dataset.fragment = list;
   const quick = CFG.online && S.data?.lists?.some(r => 'pct' in r) &&
     ['总览','资产','复盘','AI助手','消息','发现','个股分析'].includes(target) && !(target === '个股分析' && f.dataset.stock);
   if (CFG.online) {
@@ -4693,6 +4696,11 @@ async function route() {
   if (v === '盘中') { briefView(); return; }
   if (S.view === v && !S.pagesStale && !f.hidden) {
     if (v === '个股分析' && f.dataset.stock) f.contentWindow.dispatchEvent(new Event('hashchange'));
+    if (f.dataset?.fragment) {
+      f.contentWindow.location.hash = f.dataset.fragment;
+      delete f.dataset.fragment;
+      delete f.dataset.destination;
+    }
     return;
   }
   // iframe 里的页面自带栏目，显示时铺满窗口；取数中或取不到时让出外层的栏目，好切到别处
@@ -4737,8 +4745,8 @@ if (CFG.online) {
     const frame = $('view-f'), doc = frame.contentDocument;
     const nav = doc.querySelector('.site .views');
     if (!nav) return;
-    if (S.data?.recoveredDay && ['决策','AI研究','事后复盘'].includes(S.view)) {
-      const routes = {决策:'决策',AI研究:'AI研究',个股分析:'个股分析',发现:'完整发现',历史:'历史',盘中:'盘中',
+    if (S.data?.recoveredDay && ['决策','AI研究','事后复盘','复盘'].includes(S.view)) {
+      const routes = {最新:'完整复盘',决策:'决策',AI研究:'AI研究',个股分析:'个股分析',发现:'完整发现',历史:'历史',盘中:'盘中',模拟:'模拟',
         [S.data.recoveredDay+'-事后复盘']:'事后复盘'};
       // srcdoc 中普通相对链接会在子框里重新打开站点。页内路由只改子框的 hash。
       doc.addEventListener('click', e => {
@@ -4751,8 +4759,12 @@ if (CFG.online) {
         } else if (Object.hasOwn(routes, name)) {
           e.preventDefault();
           if (hash && name === '个股分析') frame.dataset.stock = hash;
-          else if (hash) frame.dataset.fragment = hash;
-          location.hash = '#v=' + routes[name];
+          else if (hash && name !== '盘中') {
+            frame.dataset.fragment = hash;
+            frame.dataset.destination = routes[name].replace(/^完整/,'');
+          }
+          const list = /^\d{4}-\d\d-\d\d\/(picks|replay)$/.test(hash) ? '&list='+hash : '';
+          location.hash = '#v=' + routes[name] + list;
         }
       });
       doc.getElementById('study-link')?.remove();
@@ -4764,7 +4776,8 @@ if (CFG.online) {
     if (frame.dataset.fragment) {
       const hash = frame.dataset.fragment;
       delete frame.dataset.fragment;
-      if (S.view === '事后复盘') doc.getElementById(hash)?.scrollIntoView();
+      delete frame.dataset.destination;
+      if (['事后复盘','复盘'].includes(S.view)) doc.getElementById(hash)?.scrollIntoView();
       else frame.contentWindow.location.hash = hash;
     }
     if (S.data?.lists?.some(r => 'pct' in r)) twilight.connect(nav.ownerDocument, S.view);
