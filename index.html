@@ -854,6 +854,7 @@ font-size:11px;font-weight:500;line-height:1.1;-webkit-tap-highlight-color:trans
 .views a[data-v="消息中心"]{--tile:#0066cc}
 .views a[data-v="盘中跟踪"]{--tile:#5e5ce6}
 .views a[data-v="自动运行"]{--tile:#018578}
+.views a[data-v="每日精选"]{--tile:#d9480f}
 @media (min-width:641px) and (hover:hover) and (pointer:fine){
 html{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.26) transparent}
 .tbl,.hchart,.site,.side-toc{scrollbar-width:thin}
@@ -999,6 +1000,7 @@ dialog.card .card-top{position:sticky;top:0;z-index:4;background:var(--panel);pa
 .wrap :is(.all-columns,.check){align-items:center}
 .wrap :is(input[type=search],input[type=number],input[type=text],textarea,select){font-size:16px}
 }
+.views a[data-v="每日精选"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20d%3D%27M12%203l2.8%205.8%206.2.9-4.5%204.4%201.1%206.3-5.6-3-5.6%203%201.1-6.3L3%209.7l6.2-.9z%27/%3E%3C/svg%3E")}
 .views a[data-v="行情问答"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20d%3D%27M3%204h18v13H10l-5%204v-4H3zM7%209h10m-10%204h6%27/%3E%3C/svg%3E")}
 .views a[data-v="盘中跟踪"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20d%3D%27M2%2012h5l3-8%204%2016%203-8h5%27/%3E%3C/svg%3E")}
 .views a[data-v="消息中心"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27%20d%3D%27M5%2011a7%207%200%200%201%2014%200v3l2%203H3l2-3zM10%2020q2%202%204%200%27/%3E%3C/svg%3E")}
@@ -1535,7 +1537,7 @@ body:has(#twilight:not([hidden])) .site{display:none}
 </style>
 </head>
 <body>
-<nav class="site" aria-label="栏目"><div class="site-in"><p class="brand">沪深主板</p><p class="side-h">日常</p><div class="views"><a href="#v=复盘" data-v="复盘">复盘</a><a href="#v=盘中" data-v="盘中" aria-current=page>盘中</a><a href="#v=发现" data-v="发现">发现</a><a href="#v=历史" data-v="历史">历史</a><a href="#v=个股分析" data-v="个股分析">个股分析</a><a href="#v=模拟" data-v="模拟">模拟</a><a href="#v=体检" data-v="体检">体检</a><a href="#v=规则" data-v="规则">规则</a><a href="#v=因子" data-v="因子">因子</a></div><button type="button" class="toc-btn" aria-expanded="false" aria-controls="side-toc">本页</button><div class="side-toc" id="side-toc"><p class="side-h">本页</p><a href="#brief">行业观察</a><a href="#now">现在的盘面</a><a href="#comments">点评</a><a href="#flow">主板主力资金</a><a href="#pools">涨停和炸板</a><a href="#list">名单股</a><a href="#links">数据链路</a><a href="#notes">说明</a></div></div></nav>
+<nav class="site" aria-label="栏目"><div class="site-in"><p class="brand">沪深主板</p><p class="side-h">日常</p><div class="views"><a href="#v=复盘" data-v="复盘">复盘</a><a href="#v=每日精选" data-v="每日精选">每日精选</a><a href="#v=盘中" data-v="盘中" aria-current=page>盘中</a><a href="#v=发现" data-v="发现">发现</a><a href="#v=历史" data-v="历史">历史</a><a href="#v=个股分析" data-v="个股分析">个股分析</a><a href="#v=模拟" data-v="模拟">模拟</a><a href="#v=体检" data-v="体检">体检</a><a href="#v=规则" data-v="规则">规则</a><a href="#v=因子" data-v="因子">因子</a></div><button type="button" class="toc-btn" aria-expanded="false" aria-controls="side-toc">本页</button><div class="side-toc" id="side-toc"><p class="side-h">本页</p><a href="#brief">行业观察</a><a href="#now">现在的盘面</a><a href="#comments">点评</a><a href="#flow">主板主力资金</a><a href="#pools">涨停和炸板</a><a href="#list">名单股</a><a href="#links">数据链路</a><a href="#notes">说明</a></div></div></nav>
 <main class="wrap" id="main">
 <header class="top"><div><h1 id="brief-title">每日简报</h1></div><p class="meta"><span id="made"></span></p></header>
 <div id="opening" role="status"><span id="opening-text">正在打开简报…</span>
@@ -2313,7 +2315,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "4ee5627ade92"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "f98064417823"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -4646,7 +4648,7 @@ const twilight = (() => {
     if (d.shelf) { shelf=d.shelf; portfolio(); root.querySelector(`[data-shelf="${shelf}"]`).focus({preventScroll:true}); }
     if (d.action === 'tools') {
       const research = S.data.recoveredDay ? link('决策','投资决策')+link('AI研究','逐股研究')+link('事后复盘') : '';
-      dialog('更多栏目',`<div class="tw-menu"><h3>行情与跟踪</h3>${link('盘中','竞价与盘中')}${link('发现','查找股票')}${link('个股分析')}${link('消息','盘面点评')}
+      dialog('更多栏目',`<div class="tw-menu"><h3>行情与跟踪</h3>${link('每日精选')}${link('盘中','竞价与盘中')}${link('发现','查找股票')}${link('个股分析')}${link('消息','盘面点评')}
         <h3>复盘与研究</h3>${link('完整复盘')}${link('历史','历史记录')}${research}${link('因子','因子研究')}
         <h3>模拟与验证</h3>${link('模拟','模拟账户')}${link('体检','名单体检')}${link('规则','规则实验')}</div>`);
       $('tw-dialog').querySelector('.tw-menu').onclick = event => { if (event.target.closest('a')) $('tw-dialog').close(); };
@@ -4727,7 +4729,7 @@ async function unseal(box, raw, progress) {
   }
   let plain = ct;
   if (progress) progress('正在展开行情');
-  if (box.z === 'gzip') {     // pages.json 加密前先压缩过（iPhone 要 iOS 16.4 起才有 DecompressionStream）
+  if (box.z === 'gzip') {     // 栏目加密前先压缩过（iPhone 要 iOS 16.4 起才有 DecompressionStream）
     if (typeof DecompressionStream !== 'function') throw new Error('gzip');
     const s = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
     plain = new Uint8Array(await new Response(s).arrayBuffer());
@@ -4894,7 +4896,7 @@ function take(box, data, cached = false) {
   if (index) { pageIndex = index; data = index.home; }
   const codes = d => d && Array.isArray(d.lists) ? d.lists.map(r => r.code).join() : '';
   const changed = S.ready && codes(S.data) !== codes(data);
-  const pagesChanged = !S.data || S.data.pages_v !== data.pages_v;   // pages_v：pages.json 内容的摘要
+  const pagesChanged = !S.data || S.data.pages_v !== data.pages_v;   // pages_v：全部栏目内容的摘要
   Object.assign(S, {box, data, dataError: '', sent: box.sent, cached});
   if ($('brief-sync')) $('brief-sync').hidden = true;
   if (!cached) cachedBox(index ? ENTRY : 'data.json', box);
@@ -5003,10 +5005,10 @@ function viewName() {
 
 function pagesWhy(e) {
   if (e && e.message === 'HTTP 404') return '网站上还没有这一页，等下一次更新';
-  if (e && e.message === 'tag') return 'pages.json 校验不过';
+  if (e && e.message === 'tag') return '栏目校验不过';
   if (e && e.message === 'old') return '栏目还是上一版的，网站正在更新，过一两分钟再试';
   if (e && e.message === 'gzip') return '这个浏览器太旧，解不开栏目（iPhone 要 iOS 16.4 以上）';
-  return dataWhy(e).replace('data.json', 'pages.json');
+  return dataWhy(e).replace('data.json', '栏目文件');
 }
 
 function sharedLoad(id, load) {
@@ -5083,24 +5085,17 @@ async function getPages(v, expectedTag) {
           if (index.v === version && index.tags) return index;
         } catch (e) { /* 换密或损坏时取线上索引 */ }
       }
-      let box;
-      try { box = await fetchBox('pages-index.json'); }
-      catch (e) {
-        // 回到只提供旧整包的站点时仍能阅读。新版分栏缺失不触发整包下载。
-        if (e.message !== 'HTTP 404' || S.data?.shell === CFG.shell) throw e;
-        box = await fetchBox('pages.json');
-      }
+      const box = await fetchBox('pages-index.json');
       const index = await openPageBox(box, key);
       if (index.v !== version) throw new Error('old');
-      if (!index.tags && !index.pages) throw new Error('format');
-      if (index.tags && current()) cachedBox('pages-index.json', box);
+      if (!index.tags) throw new Error('format');
+      if (current()) cachedBox('pages-index.json', box);
       return index;
     });
     if (owner !== destination) throw Error('left');
     if (!current()) throw new Error('old');
     pageIndex = next;
   }
-  if (pageIndex.pages) return pageIndex.pages;
   const tag = pageIndex.tags[v];
   if (expectedTag && expectedTag !== tag) throw new Error('old');
   if (!tag) return {};
