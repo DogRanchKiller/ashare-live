@@ -840,6 +840,10 @@ font-size:11px;font-weight:500;line-height:1.1;-webkit-tap-highlight-color:trans
 @media (min-width:800px){
 .views a{gap:10px}
 .views a::before{content:"";flex:none;width:18px;height:18px;background:var(--accent);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}}
+.shelf{margin-left:auto}.shelf a{display:flex;gap:7px;align-items:center;min-height:44px;padding-inline:8px}
+.shelf a:before{content:"";box-sizing:border-box;width:14px;height:11px;border:1.5px solid;border-top-width:3px;border-radius:2px}
+@media(min-width:800px){.shelf{border-top:1px solid var(--line2);margin:22px 0 0;padding-top:6px}.shelf a{color:var(--text2)}}
+.views a[data-v="今天"]{--tile:#0a84ff}.views a[data-v="持仓"]{--tile:#bf5af2}.views a[data-v="机会"]{--tile:#018578}.views a[data-v="成绩"]{--tile:#0066cc}
 
 /* 电脑上（宽 ≥641px、用鼠标或触控板）照 macOS：更紧的密度、方角控件、侧栏图标。
    颜色一律走 site.css / site-light.css 的变量，这里只管几何和桌面专属的那几处写死值 */
@@ -1016,6 +1020,10 @@ dialog.card .card-top{position:sticky;top:0;z-index:4;background:var(--panel);pa
 .views a[data-v="规则"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M3%205.2c2.9-1.4%205.9-1.3%208.1.5v14.1c-2.3-1.5-5.2-1.6-8.1-.5zM21%205.2c-2.9-1.4-5.9-1.3-8.1.5v14.1c2.3-1.5%205.2-1.6%208.1-.5z%27/%3E%3C/svg%3E")}
 .views a[data-v="模拟"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3.5%206h17a2%202%200%200%201%202%202v8a2%202%200%200%201-2%202h-17a2%202%200%200%201-2-2V8a2%202%200%200%201%202-2zM12%209.2a2.8%202.8%200%201%200%200%205.6%202.8%202.8%200%200%200%200-5.6zM5.5%2011a1%201%200%201%200%200%202%201%201%200%200%200%200-2zm13%200a1%201%200%201%200%200%202%201%201%200%200%200%200-2z%27/%3E%3C/svg%3E")}
 .views a[data-v="因子"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.5%27%20stroke-linecap%3D%27round%27%20d%3D%27M5%2019V9M12%2019V4M19%2019v-6%27/%3E%3C/svg%3E")}
+.views a[data-v="今天"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M7.5%202.5h9A2.5%202.5%200%200%201%2019%205v14a2.5%202.5%200%200%201-2.5%202.5h-9A2.5%202.5%200%200%201%205%2019V5a2.5%202.5%200%200%201%202.5-2.5zM8.5%207.2h7v1.7h-7zm0%204h7v1.7h-7zm0%204h4.5v1.7H8.5z%27/%3E%3C/svg%3E")}
+.views a[data-v="持仓"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M3.5%206h17a2%202%200%200%201%202%202v8a2%202%200%200%201-2%202h-17a2%202%200%200%201-2-2V8a2%202%200%200%201%202-2zM12%209.2a2.8%202.8%200%201%200%200%205.6%202.8%202.8%200%200%200%200-5.6zM5.5%2011a1%201%200%201%200%200%202%201%201%200%200%200%200-2zm13%200a1%201%200%201%200%200%202%201%201%200%200%200%200-2z%27/%3E%3C/svg%3E")}
+.views a[data-v="机会"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.1%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279.2%27/%3E%3Cpath%20d%3D%27M16.9%207.1l-3.1%206.7-6.7%203.1%203.1-6.7z%27/%3E%3C/g%3E%3C/svg%3E")}
+.views a[data-v="成绩"]{--ico:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273.5%27%20stroke-linecap%3D%27round%27%20d%3D%27M5%2019V9M12%2019V4M19%2019v-6%27/%3E%3C/svg%3E")}
 /* 轻量入口、完整报告和本机单页共用同一组暮光颜色。 */
 :root{--tw-bg:#0d101a;--tw-card:#161a28;--tw-ink:#f5f5fc;--tw-sub:#a2a9be;--tw-line:#ffffff14;--tw-soft:#ffffff09;--tw-accent:#b7baff;--tw-glow:#554a9b22;--tw-up:#ff858d;--tw-down:#59d9ad;--tw-gold:#f7cca2;--tw-dim:#07091888;--pri:#6056bc;--tw-focus:color-mix(in srgb,var(--tw-accent) 11%,var(--tw-card))}
 @media(prefers-color-scheme:light){:root{--tw-bg:#f3f4f9;--tw-card:#fff;--tw-ink:#171933;--tw-sub:#64697e;--tw-line:#1a173014;--tw-soft:#2529680a;--tw-accent:#5752c6;--tw-glow:#b7b3fc33;--tw-up:#c3354b;--tw-down:#08785c;--tw-gold:#8c4f24}}
@@ -1537,7 +1545,7 @@ body:has(#twilight:not([hidden])) .site{display:none}
 </style>
 </head>
 <body>
-<nav class="site" aria-label="栏目"><div class="site-in"><p class="brand">沪深主板</p><p class="side-h">日常</p><div class="views"><a href="#v=复盘" data-v="复盘">复盘</a><a href="#v=每日精选" data-v="每日精选">每日精选</a><a href="#v=盘中" data-v="盘中" aria-current=page>盘中</a><a href="#v=发现" data-v="发现">发现</a><a href="#v=历史" data-v="历史">历史</a><a href="#v=个股分析" data-v="个股分析">个股分析</a><a href="#v=模拟" data-v="模拟">模拟</a><a href="#v=体检" data-v="体检">体检</a><a href="#v=规则" data-v="规则">规则</a><a href="#v=因子" data-v="因子">因子</a></div><button type="button" class="toc-btn" aria-expanded="false" aria-controls="side-toc">本页</button><div class="side-toc" id="side-toc"><p class="side-h">本页</p><a href="#brief">行业观察</a><a href="#now">现在的盘面</a><a href="#comments">点评</a><a href="#flow">主板主力资金</a><a href="#pools">涨停和炸板</a><a href="#list">名单股</a><a href="#links">数据链路</a><a href="#notes">说明</a></div></div></nav>
+<nav class="site" aria-label="栏目"><div class="site-in"><p class="brand">沪深主板</p><p class="side-h">日常</p><div class="views"><a href="#v=今天" data-v="今天" aria-current="page">今天</a><a href="#v=持仓" data-v="持仓">标记的股票</a><a href="#v=机会" data-v="机会">机会</a><a href="#v=成绩" data-v="成绩">成绩</a></div><div class="shelf"><a href="#v=归档" data-v="归档">归档</a></div><div class="routes" hidden><a href="#v=复盘" data-v="复盘">复盘</a><a href="#v=每日精选" data-v="每日精选">每日精选</a><a href="#v=盘中" data-v="盘中" aria-current=page>盘中</a><a href="#v=发现" data-v="发现">发现</a><a href="#v=历史" data-v="历史">历史</a><a href="#v=个股分析" data-v="个股分析">个股分析</a><a href="#v=模拟" data-v="模拟">模拟</a><a href="#v=体检" data-v="体检">体检</a><a href="#v=规则" data-v="规则">规则</a><a href="#v=因子" data-v="因子">因子</a></div><button type="button" class="toc-btn" aria-expanded="false" aria-controls="side-toc">本页</button><div class="side-toc" id="side-toc"><p class="side-h">本页</p><a href="#brief">行业观察</a><a href="#now">现在的盘面</a><a href="#comments">点评</a><a href="#flow">主板主力资金</a><a href="#pools">涨停和炸板</a><a href="#list">名单股</a><a href="#links">数据链路</a><a href="#notes">说明</a></div></div></nav>
 <main class="wrap" id="main">
 <header class="top"><div><h1 id="brief-title">每日简报</h1></div><p class="meta"><span id="made"></span></p></header>
 <div id="opening" role="status"><span id="opening-text">正在打开简报…</span>
@@ -1597,7 +1605,7 @@ body:has(#twilight:not([hidden])) .site{display:none}
   extra.innerHTML = '<summary>更多</summary><div class="tool-list"></div>';
   const tools = extra.lastElementChild;
   const names = {盘中:'简报', 历史:'历史', 个股分析:'个股分析', 行情问答:'行情问答', 盘中跟踪:'盘中跟踪', 消息中心:'消息中心', 自动运行:'自动运行',
-    明日:'明日候选', 决策:'投资决策', 模拟:'模拟账户', 体检:'名单体检', 规则:'规则实验', 因子:'因子研究'};
+    明日:'明日候选', 决策:'投资决策', 体检:'名单体检', 规则:'规则实验', 因子:'因子研究'};
   const wide = matchMedia('(min-width:800px)');
   const home = views.querySelector('a[data-v="盘中"]');
   if (home) views.prepend(home);
@@ -1644,7 +1652,7 @@ body:has(#twilight:not([hidden])) .site{display:none}
   extra.addEventListener('focusout', e => {
     if (e.relatedTarget && !extra.contains(e.relatedTarget) && !wide.matches) extra.open = false;
   });
-  const page = views.querySelector('[aria-current=page]')?.dataset.v;
+  const page = nav.querySelector('.routes [aria-current=page]')?.dataset.v || views.querySelector('[aria-current=page]')?.dataset.v;
   const main = document.querySelector('main');
   if (main) {
     const skip = document.createElement('button');
@@ -1661,7 +1669,7 @@ body:has(#twilight:not([hidden])) .site{display:none}
   }
   // 手机上滚过标题后，顶栏仍能辨认当前栏目，尤其是从「更多」打开的页面。
   const brand = nav.querySelector('.brand');
-  if (brand && page) {
+  if (brand && page && !nav.querySelector('.shelf')) {
     const label = () => {
       const current = views.querySelector('[aria-current=page]')?.dataset.v || page;
       const name = current === '复盘' ? '完整复盘' : names[current] || current;
@@ -2315,7 +2323,7 @@ setInterval(() => {
 }, 60e3);
 })();
 </script>
-<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "f98064417823"};
+<script>const CFG = {"main": [["sh", 600000, 602000], ["sh", 603000, 604000], ["sh", 605000, 606000], ["sz", 0, 4000]], "mood": {"strong": [2, 0.3], "weak": [0, 0.45]}, "turn": 20, "flat": 5, "back": 10, "trig_note": "\u89e6\u53d1\u4ef7\u662f\u6b21\u65e5\u56de\u843d 3% \u7684\u4f4e\u5438\u6302\u5355\u4ef7\uff08\u6536\u76d8\u4ef7 \u00d7 0.97\uff09\uff0c\u7a7f\u4ef7\u662f\u89e6\u53d1\u4ef7 \u00d7 0.997\uff0c\u90fd\u56db\u820d\u4e94\u5165\u5230\u5206\uff1b\u6b21\u65e5\u8981\u662f\u9664\u6743\uff0c\u6309\u9664\u6743\u540e\u7684\u6628\u6536\u91cd\u7b97\u3002\u6b21\u65e5\u6700\u4f4e\u4ef7\u5230\u7a7f\u4ef7\u6216\u66f4\u4f4e\uff0c\u6216\u5f00\u76d8\u5c31\u4f4e\u4e8e\u89e6\u53d1\u4ef7\uff0c\u624d\u7b97\u5230\u300212-06 \u51bb\u7ed3\u7684\u89c2\u5bdf\u5bf9\u8c61\u6ca1\u901a\u8fc7\u4fdd\u5b88\u68c0\u9a8c\uff0c\u53ea\u8bb0\u5f55\u5230\u6ca1\u5230\uff0c\u4e0d\u662f\u4e70\u5165\u4fe1\u53f7\u3002", "online": true, "shell": "2aad7e3f592b"};
 
 'use strict';
 const FLOW_API = 'https://push2.eastmoney.com/api/qt/stock/fflow/kline/get';
@@ -2621,14 +2629,17 @@ function autoRun(k, now = Date.now()) {
 }
 
 // 每 5 秒看一眼到没到点：电脑睡眠、标签页切到后台再回来都能接上；后台时不取
-function tick() {
+function tick(event) {
   lockButton();
+  const resumed = event?.type === 'visibilitychange' && !document.hidden;
+  if (CFG.online && resumed) S.shownAt = Date.now();
   if (document.hidden || !S.ready) return;
   if (upgrade()) return;          // 线上页正在换新版（live-boot.js）：这一轮不再取数
   const now = Date.now(), clock = bj(now), marketOpen = Object.keys(LOADERS).some(k => S[k].day === clock.day);
   if (S.book) bookBox();
   const minute = Math.floor(now / MIN);
   if (minute !== S.statusMinute) { S.statusMinute = minute; statusBox(); S.watch?.render(); briefView(); }
+  else if (S.quotes.at && ['am', 'pm'].includes(phase(clock))) quoteStatus();
   if (marketOpen && ['am','pm'].includes(phase(clock))) {
     for (const k in LOADERS) {
       const s = S[k];
@@ -2637,7 +2648,9 @@ function tick() {
     }
   }
   for (const k in LOADERS) if (S[k].next) autoRun(k, now);
-  if (CFG.online && S.key && Date.now() - S.dataAt > dataEvery(Date.now())) reloadData();
+  // 切回前台优先核对已发布的栏目索引，行情仍由 autoRun 按各自的时间表采集。
+  const resume = resumed && ['am', 'pm'].includes(phase(clock));
+  if (CFG.online && S.key && now - S.dataAt > (resume ? MIN : dataEvery(now))) reloadData();
 }
 
 // 线上版多久重取一次 data.json：平时 5 分钟；周一到周五 9:25–9:35（电脑推竞价表）每分钟一次。
@@ -2999,6 +3012,31 @@ function changeLines() {
 
 const srcKeys = () => Object.keys(LOADERS).filter(k => k !== 'quotes' || allRows().length || S.watch?.codes.length);
 
+// 首页和盘中页共用当前批次。资金、池子的接收时间不能替代名单报价时间。
+function quoteStatus() {
+  const [state, detail] = linkState('quotes', true);
+  const q = S.quotes, now = bj(Date.now()), pause = PAUSE[phase(now)];
+  const parts = [];
+  if (pause) parts.push(phase(now) === 'pre' && now.min >= 565 && q.day === now.day ? '集合竞价' : pause);
+  if (state === 'err') parts.push('报价更新失败');
+  else if (state === 'warn') parts.push('报价待核对');
+  else if (q.day && q.day < now.day) parts.push('上次行情');
+  parts.push(detail);
+  if (srcKeys().includes('quotes') && q.next > Date.now() && bj(q.next).day === now.day && !q.busy)
+    parts.push((q.error ? '再试 ' : '下次取数 ') + hms(q.next));
+  const text = parts.join(' · ');
+  const at = $('status-at');
+  if (at.textContent !== '名单行情 · ' + text) at.textContent = '名单行情 · ' + text;
+  if (CFG.online && S.view === '今天') {
+    const line = $('view-f').contentDocument?.getElementById('today-quotes');
+    if (line) {
+      const summary = (staleList() ? '名单日期待核 · ' : '') + text;
+      if (line.textContent !== summary) line.textContent = summary;
+      line.dataset.state = state;
+    }
+  }
+}
+
 function statusBox() {
   const now = bj(Date.now()), p = phase(now), trading = p === 'am' || p === 'pm', keys = srcKeys();
   const latest = keys.map(k => S[k].day).filter(Boolean).sort().pop() || '', live = latest === now.day;
@@ -3025,8 +3063,7 @@ function statusBox() {
   if (errs.length) errs.push('<li class="go"><a href="#links">看数据链路</a></li>');
   $('status').className = 'status ' + (errs.length ? 'bad' : live && trading ? 'live' : 'idle');
   $('status-text').textContent = text;
-  const at = Math.max(0, ...keys.map(k => S[k].at));
-  $('status-at').textContent = at ? '最近取数 ' + (bj(at).day === now.day ? hms(at) : stamp(at)) : '';
+  quoteStatus();
   $('status-errs').innerHTML = errs.join('');
   $('status-errs').hidden = !errs.length;
   linksBox(stale, late, states);
@@ -3070,7 +3107,7 @@ function quoteCoverage(s, opened, late) {
   const incomplete = good + (opened ? 0 : count.尚无成交) < total;
   return {state: incomplete ? 'warn' : good ? 'ok' : 'idle', detail: parts.join(' · ')};
 }
-function linkState(k) {
+function linkState(k, compact = false) {
   const s = S[k], ms = Date.now(), now = bj(ms), p = phase(now);
   if (k === 'quotes' && !allRows().length && !S.watch?.codes.length) return ['idle', '名单是空的，没有要取的股票'];
   if (s.error) return ['err', s.error + (s.at ? '；显示的是 ' + (bj(s.at).day === now.day ? '' : md(bj(s.at).day) + ' ') + hm(s.at) + ' 取到的数' : '')];
@@ -3100,7 +3137,7 @@ function linkState(k) {
     return ['warn', (opened ? '仍是旧数据' : '未见今日数据，休市日除外') + ' · ' + detail];
   if (state !== 'ok') return [state, detail];
   if (late(time)) return ['warn', '数据已落后 · ' + detail];
-  return ['ok', detail + ' · ' + LINK_RATE[k]];
+  return ['ok', compact ? detail : detail + ' · ' + LINK_RATE[k]];
 }
 function linksBox(stale, late, states = {}) {
   const box = $('links-3d');
@@ -4993,9 +5030,10 @@ let pageIndex = null;
 
 function viewName() {
   const m = /^#v=([^&]+)/.exec(location.hash);
+  if (!location.hash && S.data?.entry) return S.data.entry;
   let v = '盘中';
   try { if (m) v = decodeURIComponent(m[1]); } catch (e) { /* 手改坏的网址：回到盘中 */ }
-  if (S.data?.recoveredDay && ['决策','AI研究','事后复盘'].includes(v)) return v;
+  if ((S.data?.recoveredDay || S.data?.channels?.includes(v)) && ['决策','AI研究','事后复盘'].includes(v)) return v;
   if (CFG.online && S.data?.lists?.some(r => 'pct' in r)) {
     if (!location.hash) return '总览';
     if (['总览','资产','AI助手','消息','完整复盘','完整发现','完整个股分析'].includes(v)) return v;
@@ -5132,12 +5170,13 @@ async function route() {
   const list = /&list=(\d{4}-\d\d-\d\d\/(?:picks|replay))$/.exec(location.hash)?.[1];
   if (f.dataset?.destination && f.dataset.destination!==v) delete f.dataset.fragment;
   if (list && ['决策','AI研究'].includes(v)) f.dataset.fragment = list;
-  const quick = CFG.online && S.data?.lists?.some(r => 'pct' in r) &&
+  const legacy = ['总览','资产','AI助手','消息'].includes(target);
+  const quick = CFG.online && (legacy || !S.data?.entry) && S.data?.lists?.some(r => 'pct' in r) &&
     ['总览','资产','复盘','AI助手','消息','发现','个股分析'].includes(target) && !(target === '个股分析' && f.dataset.stock);
   if (CFG.online) {
     if (!quick && $('tw-dialog')?.open) $('tw-dialog').close();
     $('twilight').hidden = !quick;
-    if (!quick && S.data?.lists?.some(r => 'pct' in r)) twilight.connect(document, '盘中');
+    if (!quick && !S.data?.entry && S.data?.lists?.some(r => 'pct' in r)) twilight.connect(document, '盘中');
   }
   $('main').hidden = v !== '盘中';
   view.hidden = v === '盘中';
@@ -5197,9 +5236,10 @@ if (CFG.online) {
   // 存档的复盘等页面可能早于新增栏目。只给嵌入页补缺少的入口和图标。
   $('view-f').addEventListener('load', () => {
     const frame = $('view-f'), doc = frame.contentDocument;
+    if (S.view === '今天') quoteStatus();
     const nav = doc.querySelector('.site .views');
     if (!nav) return;
-    if (S.data?.recoveredDay && ['决策','AI研究','事后复盘','复盘'].includes(S.view)) {
+    if ((S.data?.recoveredDay || S.data?.entry) && ['决策','AI研究','事后复盘','复盘'].includes(S.view)) {
       const routes = {最新:'完整复盘',决策:'决策',AI研究:'AI研究',个股分析:'个股分析',发现:'完整发现',历史:'历史',盘中:'盘中',模拟:'模拟',
         [S.data.recoveredDay+'-事后复盘']:'事后复盘'};
       // srcdoc 中普通相对链接会在子框里重新打开站点。页内路由只改子框的 hash。
@@ -5234,6 +5274,13 @@ if (CFG.online) {
       if (['事后复盘','复盘'].includes(S.view)) doc.getElementById(hash)?.scrollIntoView();
       else frame.contentWindow.location.hash = hash;
     }
+    if (S.data?.entry) {
+      if (!nav.querySelector('[data-v="今天"]')) {
+        nav.replaceChildren(...viewLinks.filter(a=>a.closest('.views')).map(a=>a.cloneNode(true)));
+        nav.after(document.querySelector('.site .shelf').cloneNode(true));
+      }
+      return;
+    }
     if (S.data?.lists?.some(r => 'pct' in r)) twilight.connect(nav.ownerDocument, S.view);
     for (const a of viewLinks) {
       if (nav.querySelector(`[data-v="${a.dataset.v}"]`)) continue;
@@ -5266,7 +5313,6 @@ if (CFG.online) {
   });
   // 刚打开、刚切回这一页的时刻：交易时间里只在这之后 1 分钟内换新版（upgrade）
   S.shownAt = Date.now();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) S.shownAt = Date.now(); });
 }
 
 async function boot() {
